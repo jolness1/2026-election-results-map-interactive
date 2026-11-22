@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/mtfreepress/sos-election-data-interface",
+  "commit": "f265c997357082f30e3ca7dd680376c8bb19517d",
+  "snapshot": "sos-data/2026/general/2026-11-20-live",
+  "processedAt": "2026-11-20T21:02:37.420031+00:00",
+  "files": [
+    "cleaned/2026/general/precinct-results.csv",
+    "cleaned/2026/general/county-results.csv",
+    "cleaned/2026/general/validation.json",
+    "outputs/2026/general/2026-general-legislative-vote-counts.csv",
+    "outputs/2026/general/2026-statewide-general-by-party-vote.csv",
+    "outputs/2026/general/2026-general-statewide-vote-counts.csv",
+    "outputs/2026/general/2026-legislative-general-by-party-vote.csv"
+  ]
+}

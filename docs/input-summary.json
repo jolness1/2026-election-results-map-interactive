@@ -1,0 +1,3629 @@
+{
+  "rows": 23743,
+  "counties": 56,
+  "precincts": 728,
+  "types": {
+    "statewide": 6124,
+    "judicial": 2483,
+    "legislative": 1958,
+    "unmapped": 8810,
+    "ballot": 4368
+  },
+  "races": [
+    {
+      "id": "HD-1",
+      "type": "legislative",
+      "rows": 24,
+      "counties": 1
+    },
+    {
+      "id": "HD-10",
+      "type": "legislative",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "HD-100",
+      "type": "legislative",
+      "rows": 18,
+      "counties": 1
+    },
+    {
+      "id": "HD-11",
+      "type": "legislative",
+      "rows": 14,
+      "counties": 1
+    },
+    {
+      "id": "HD-12",
+      "type": "legislative",
+      "rows": 18,
+      "counties": 2
+    },
+    {
+      "id": "HD-13",
+      "type": "legislative",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "HD-14",
+      "type": "legislative",
+      "rows": 14,
+      "counties": 1
+    },
+    {
+      "id": "HD-15",
+      "type": "legislative",
+      "rows": 18,
+      "counties": 4
+    },
+    {
+      "id": "HD-16",
+      "type": "legislative",
+      "rows": 13,
+      "counties": 1
+    },
+    {
+      "id": "HD-17",
+      "type": "legislative",
+      "rows": 18,
+      "counties": 2
+    },
+    {
+      "id": "HD-18",
+      "type": "legislative",
+      "rows": 14,
+      "counties": 3
+    },
+    {
+      "id": "HD-19",
+      "type": "legislative",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "HD-2",
+      "type": "legislative",
+      "rows": 10,
+      "counties": 2
+    },
+    {
+      "id": "HD-20",
+      "type": "legislative",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "HD-21",
+      "type": "legislative",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "HD-22",
+      "type": "legislative",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "HD-23",
+      "type": "legislative",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "HD-24",
+      "type": "legislative",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "HD-25",
+      "type": "legislative",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "HD-26",
+      "type": "legislative",
+      "rows": 20,
+      "counties": 2
+    },
+    {
+      "id": "HD-27",
+      "type": "legislative",
+      "rows": 20,
+      "counties": 1
+    },
+    {
+      "id": "HD-28",
+      "type": "legislative",
+      "rows": 15,
+      "counties": 5
+    },
+    {
+      "id": "HD-29",
+      "type": "legislative",
+      "rows": 32,
+      "counties": 4
+    },
+    {
+      "id": "HD-3",
+      "type": "legislative",
+      "rows": 14,
+      "counties": 1
+    },
+    {
+      "id": "HD-30",
+      "type": "legislative",
+      "rows": 26,
+      "counties": 2
+    },
+    {
+      "id": "HD-31",
+      "type": "legislative",
+      "rows": 10,
+      "counties": 4
+    },
+    {
+      "id": "HD-32",
+      "type": "legislative",
+      "rows": 11,
+      "counties": 5
+    },
+    {
+      "id": "HD-33",
+      "type": "legislative",
+      "rows": 20,
+      "counties": 2
+    },
+    {
+      "id": "HD-34",
+      "type": "legislative",
+      "rows": 50,
+      "counties": 7
+    },
+    {
+      "id": "HD-35",
+      "type": "legislative",
+      "rows": 38,
+      "counties": 5
+    },
+    {
+      "id": "HD-36",
+      "type": "legislative",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "HD-37",
+      "type": "legislative",
+      "rows": 30,
+      "counties": 2
+    },
+    {
+      "id": "HD-38",
+      "type": "legislative",
+      "rows": 11,
+      "counties": 3
+    },
+    {
+      "id": "HD-39",
+      "type": "legislative",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "HD-4",
+      "type": "legislative",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "HD-40",
+      "type": "legislative",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "HD-41",
+      "type": "legislative",
+      "rows": 14,
+      "counties": 2
+    },
+    {
+      "id": "HD-42",
+      "type": "legislative",
+      "rows": 22,
+      "counties": 2
+    },
+    {
+      "id": "HD-43",
+      "type": "legislative",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "HD-44",
+      "type": "legislative",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "HD-45",
+      "type": "legislative",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "HD-46",
+      "type": "legislative",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "HD-47",
+      "type": "legislative",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "HD-48",
+      "type": "legislative",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "HD-49",
+      "type": "legislative",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "HD-5",
+      "type": "legislative",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "HD-50",
+      "type": "legislative",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "HD-51",
+      "type": "legislative",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "HD-52",
+      "type": "legislative",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "HD-53",
+      "type": "legislative",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "HD-54",
+      "type": "legislative",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "HD-55",
+      "type": "legislative",
+      "rows": 26,
+      "counties": 1
+    },
+    {
+      "id": "HD-56",
+      "type": "legislative",
+      "rows": 11,
+      "counties": 2
+    },
+    {
+      "id": "HD-57",
+      "type": "legislative",
+      "rows": 16,
+      "counties": 2
+    },
+    {
+      "id": "HD-58",
+      "type": "legislative",
+      "rows": 14,
+      "counties": 1
+    },
+    {
+      "id": "HD-59",
+      "type": "legislative",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "HD-6",
+      "type": "legislative",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "HD-60",
+      "type": "legislative",
+      "rows": 12,
+      "counties": 2
+    },
+    {
+      "id": "HD-61",
+      "type": "legislative",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "HD-62",
+      "type": "legislative",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "HD-63",
+      "type": "legislative",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "HD-64",
+      "type": "legislative",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "HD-65",
+      "type": "legislative",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "HD-66",
+      "type": "legislative",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "HD-67",
+      "type": "legislative",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "HD-68",
+      "type": "legislative",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "HD-69",
+      "type": "legislative",
+      "rows": 12,
+      "counties": 3
+    },
+    {
+      "id": "HD-7",
+      "type": "legislative",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "HD-70",
+      "type": "legislative",
+      "rows": 40,
+      "counties": 2
+    },
+    {
+      "id": "HD-71",
+      "type": "legislative",
+      "rows": 18,
+      "counties": 2
+    },
+    {
+      "id": "HD-72",
+      "type": "legislative",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "HD-73",
+      "type": "legislative",
+      "rows": 18,
+      "counties": 1
+    },
+    {
+      "id": "HD-74",
+      "type": "legislative",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "HD-75",
+      "type": "legislative",
+      "rows": 30,
+      "counties": 1
+    },
+    {
+      "id": "HD-76",
+      "type": "legislative",
+      "rows": 40,
+      "counties": 5
+    },
+    {
+      "id": "HD-77",
+      "type": "legislative",
+      "rows": 7,
+      "counties": 2
+    },
+    {
+      "id": "HD-78",
+      "type": "legislative",
+      "rows": 32,
+      "counties": 6
+    },
+    {
+      "id": "HD-79",
+      "type": "legislative",
+      "rows": 10,
+      "counties": 2
+    },
+    {
+      "id": "HD-8",
+      "type": "legislative",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "HD-80",
+      "type": "legislative",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "HD-81",
+      "type": "legislative",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "HD-82",
+      "type": "legislative",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "HD-83",
+      "type": "legislative",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "HD-84",
+      "type": "legislative",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "HD-85",
+      "type": "legislative",
+      "rows": 14,
+      "counties": 1
+    },
+    {
+      "id": "HD-86",
+      "type": "legislative",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "HD-87",
+      "type": "legislative",
+      "rows": 14,
+      "counties": 1
+    },
+    {
+      "id": "HD-88",
+      "type": "legislative",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "HD-89",
+      "type": "legislative",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "HD-9",
+      "type": "legislative",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "HD-90",
+      "type": "legislative",
+      "rows": 11,
+      "counties": 3
+    },
+    {
+      "id": "HD-91",
+      "type": "legislative",
+      "rows": 14,
+      "counties": 3
+    },
+    {
+      "id": "HD-92",
+      "type": "legislative",
+      "rows": 7,
+      "counties": 1
+    },
+    {
+      "id": "HD-93",
+      "type": "legislative",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "HD-94",
+      "type": "legislative",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "HD-95",
+      "type": "legislative",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "HD-96",
+      "type": "legislative",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "HD-97",
+      "type": "legislative",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "HD-98",
+      "type": "legislative",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "HD-99",
+      "type": "legislative",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "SD-1",
+      "type": "legislative",
+      "rows": 34,
+      "counties": 2
+    },
+    {
+      "id": "SD-10",
+      "type": "legislative",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "SD-11",
+      "type": "legislative",
+      "rows": 14,
+      "counties": 1
+    },
+    {
+      "id": "SD-12",
+      "type": "legislative",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "SD-14",
+      "type": "legislative",
+      "rows": 50,
+      "counties": 5
+    },
+    {
+      "id": "SD-18",
+      "type": "legislative",
+      "rows": 50,
+      "counties": 6
+    },
+    {
+      "id": "SD-19",
+      "type": "legislative",
+      "rows": 52,
+      "counties": 5
+    },
+    {
+      "id": "SD-22",
+      "type": "legislative",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "SD-23",
+      "type": "legislative",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "SD-25",
+      "type": "legislative",
+      "rows": 14,
+      "counties": 1
+    },
+    {
+      "id": "SD-28",
+      "type": "legislative",
+      "rows": 48,
+      "counties": 3
+    },
+    {
+      "id": "SD-29",
+      "type": "legislative",
+      "rows": 30,
+      "counties": 2
+    },
+    {
+      "id": "SD-31",
+      "type": "legislative",
+      "rows": 14,
+      "counties": 1
+    },
+    {
+      "id": "SD-32",
+      "type": "legislative",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "SD-34",
+      "type": "legislative",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "SD-4",
+      "type": "legislative",
+      "rows": 20,
+      "counties": 1
+    },
+    {
+      "id": "SD-41",
+      "type": "legislative",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "SD-42",
+      "type": "legislative",
+      "rows": 18,
+      "counties": 1
+    },
+    {
+      "id": "SD-43",
+      "type": "legislative",
+      "rows": 26,
+      "counties": 1
+    },
+    {
+      "id": "SD-48",
+      "type": "legislative",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "SD-49",
+      "type": "legislative",
+      "rows": 18,
+      "counties": 1
+    },
+    {
+      "id": "SD-50",
+      "type": "legislative",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "SD-6",
+      "type": "legislative",
+      "rows": 32,
+      "counties": 2
+    },
+    {
+      "id": "SD-8",
+      "type": "legislative",
+      "rows": 44,
+      "counties": 4
+    },
+    {
+      "id": "SD-9",
+      "type": "legislative",
+      "rows": 46,
+      "counties": 4
+    },
+    {
+      "id": "ci-132",
+      "type": "ballot",
+      "rows": 1456,
+      "counties": 56
+    },
+    {
+      "id": "ci-133",
+      "type": "ballot",
+      "rows": 1456,
+      "counties": 56
+    },
+    {
+      "id": "district-court-judge-district-1-dept-3",
+      "type": "judicial",
+      "rows": 37,
+      "counties": 2
+    },
+    {
+      "id": "district-court-judge-district-7-dept-2",
+      "type": "judicial",
+      "rows": 58,
+      "counties": 5
+    },
+    {
+      "id": "i-194",
+      "type": "ballot",
+      "rows": 1456,
+      "counties": 56
+    },
+    {
+      "id": "psc-1",
+      "type": "statewide",
+      "rows": 358,
+      "counties": 26
+    },
+    {
+      "id": "psc-5",
+      "type": "statewide",
+      "rows": 284,
+      "counties": 13
+    },
+    {
+      "id": "shall-judge-brett-linneweber-of-the-district-court-judge-district-13-dept-4-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "judicial",
+      "rows": 118,
+      "counties": 1
+    },
+    {
+      "id": "shall-judge-ed-zink-of-the-district-court-judge-district-13-dept-10-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "judicial",
+      "rows": 118,
+      "counties": 1
+    },
+    {
+      "id": "shall-judge-jennifer-lint-of-the-district-court-judge-district-21-dept-2-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "judicial",
+      "rows": 50,
+      "counties": 1
+    },
+    {
+      "id": "shall-judge-john-a-mercer-of-the-district-court-judge-district-20-dept-2-unexpired-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "judicial",
+      "rows": 62,
+      "counties": 2
+    },
+    {
+      "id": "shall-judge-john-w-parker-of-the-district-court-judge-district-8-dept-4-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "judicial",
+      "rows": 52,
+      "counties": 1
+    },
+    {
+      "id": "shall-judge-molly-owen-of-the-district-court-judge-district-20-dept-1-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "judicial",
+      "rows": 62,
+      "counties": 2
+    },
+    {
+      "id": "shall-judge-rienne-h-mcelyea-of-the-district-court-judge-district-18-dept-2-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "judicial",
+      "rows": 92,
+      "counties": 1
+    },
+    {
+      "id": "shall-judge-rod-souza-of-the-district-court-judge-district-13-dept-5-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "judicial",
+      "rows": 118,
+      "counties": 1
+    },
+    {
+      "id": "shall-judge-seth-cunningham-of-the-district-court-judge-district-13-dept-9-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "judicial",
+      "rows": 118,
+      "counties": 1
+    },
+    {
+      "id": "shall-judge-shane-a-vannatta-of-the-district-court-judge-district-4-dept-5-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "judicial",
+      "rows": 142,
+      "counties": 2
+    },
+    {
+      "id": "sos-04017-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-04018-county-clerk-recorder",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04019-county-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-04020-county-attorney",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04021-county-treasurer",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04022-justice-of-the-peace",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-04046-county-clerk-recorder",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-04047-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-04048-county-attorney",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-04049-county-treasurer-superintendent-of-schools-assessor",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-04050-justice-of-the-peace",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04051-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-04052-county-clerk-of-district-court-unexpired-term",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04053-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "sos-04054-county-clerk-recorder-surveyor",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04055-county-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 15,
+      "counties": 1
+    },
+    {
+      "id": "sos-04057-county-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04059-county-treasurer",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04060-shall-judge-pete-rasmussen-of-the-county-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "sos-04061-county-commissioner-1",
+      "type": "unmapped",
+      "rows": 26,
+      "counties": 1
+    },
+    {
+      "id": "sos-04062-county-clerk-recorder",
+      "type": "unmapped",
+      "rows": 26,
+      "counties": 1
+    },
+    {
+      "id": "sos-04063-county-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 26,
+      "counties": 1
+    },
+    {
+      "id": "sos-04064-county-attorney",
+      "type": "unmapped",
+      "rows": 26,
+      "counties": 1
+    },
+    {
+      "id": "sos-04065-county-treasurer-supt-of-schools",
+      "type": "unmapped",
+      "rows": 13,
+      "counties": 1
+    },
+    {
+      "id": "sos-04066-county-justice-of-the-peace",
+      "type": "unmapped",
+      "rows": 13,
+      "counties": 1
+    },
+    {
+      "id": "sos-04087-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04088-county-commissioner-district-2",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04089-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04090-county-attorney",
+      "type": "unmapped",
+      "rows": 24,
+      "counties": 1
+    },
+    {
+      "id": "sos-04091-county-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04092-county-public-administrator",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04093-county-treasurer-assessor",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04094-county-justice-of-the-peace",
+      "type": "unmapped",
+      "rows": 24,
+      "counties": 1
+    },
+    {
+      "id": "sos-04095-county-clerk-recorder",
+      "type": "unmapped",
+      "rows": 24,
+      "counties": 1
+    },
+    {
+      "id": "sos-04096-clerk-of-court",
+      "type": "unmapped",
+      "rows": 11,
+      "counties": 1
+    },
+    {
+      "id": "sos-04099-clerk-recorder",
+      "type": "unmapped",
+      "rows": 11,
+      "counties": 1
+    },
+    {
+      "id": "sos-04100-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 11,
+      "counties": 1
+    },
+    {
+      "id": "sos-04101-county-attorney",
+      "type": "unmapped",
+      "rows": 11,
+      "counties": 1
+    },
+    {
+      "id": "sos-04102-treasurer-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 11,
+      "counties": 1
+    },
+    {
+      "id": "sos-04103-shall-judge-jordan-allhands-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 22,
+      "counties": 1
+    },
+    {
+      "id": "sos-04104-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-04105-county-clerk-and-recorder-assessor-election-administrator",
+      "type": "unmapped",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "sos-04106-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-04107-county-attorney",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-04108-county-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-04109-county-treasurer",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-04110-justice-of-the-peace",
+      "type": "unmapped",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "sos-04149-clerk-of-the-district-court-unexpired",
+      "type": "unmapped",
+      "rows": 7,
+      "counties": 1
+    },
+    {
+      "id": "sos-04150-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 7,
+      "counties": 1
+    },
+    {
+      "id": "sos-04151-county-clerk-recorder",
+      "type": "unmapped",
+      "rows": 7,
+      "counties": 1
+    },
+    {
+      "id": "sos-04152-sheriff",
+      "type": "unmapped",
+      "rows": 7,
+      "counties": 1
+    },
+    {
+      "id": "sos-04153-coroner",
+      "type": "unmapped",
+      "rows": 7,
+      "counties": 1
+    },
+    {
+      "id": "sos-04154-county-attorney-public-administrator",
+      "type": "unmapped",
+      "rows": 7,
+      "counties": 1
+    },
+    {
+      "id": "sos-04155-county-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 7,
+      "counties": 1
+    },
+    {
+      "id": "sos-04156-county-treasurer",
+      "type": "unmapped",
+      "rows": 7,
+      "counties": 1
+    },
+    {
+      "id": "sos-04157-shall-judge-stacey-nerison-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 14,
+      "counties": 1
+    },
+    {
+      "id": "sos-04160-county-attorney",
+      "type": "unmapped",
+      "rows": 92,
+      "counties": 1
+    },
+    {
+      "id": "sos-04161-county-auditor",
+      "type": "unmapped",
+      "rows": 46,
+      "counties": 1
+    },
+    {
+      "id": "sos-04162-county-clerk-recorder-surveyor",
+      "type": "unmapped",
+      "rows": 92,
+      "counties": 1
+    },
+    {
+      "id": "sos-04163-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 92,
+      "counties": 1
+    },
+    {
+      "id": "sos-04164-county-commissioner-district-3-unexpired-term",
+      "type": "unmapped",
+      "rows": 46,
+      "counties": 1
+    },
+    {
+      "id": "sos-04165-shall-judge-rick-west-of-the-justice-of-the-peace-department-1-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 92,
+      "counties": 1
+    },
+    {
+      "id": "sos-04167-shall-judge-bryan-adams-of-the-justice-of-the-peace-department-2-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 92,
+      "counties": 1
+    },
+    {
+      "id": "sos-04168-county-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 46,
+      "counties": 1
+    },
+    {
+      "id": "sos-04169-county-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 46,
+      "counties": 1
+    },
+    {
+      "id": "sos-04170-county-treasurer-assessor",
+      "type": "unmapped",
+      "rows": 92,
+      "counties": 1
+    },
+    {
+      "id": "sos-04172-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 22,
+      "counties": 1
+    },
+    {
+      "id": "sos-04173-county-clerk-recorder-surveyor-auditor-public-administrator",
+      "type": "unmapped",
+      "rows": 22,
+      "counties": 1
+    },
+    {
+      "id": "sos-04174-county-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 22,
+      "counties": 1
+    },
+    {
+      "id": "sos-04175-county-attorney",
+      "type": "unmapped",
+      "rows": 22,
+      "counties": 1
+    },
+    {
+      "id": "sos-04176-county-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 22,
+      "counties": 1
+    },
+    {
+      "id": "sos-04177-county-treasurer-assessor",
+      "type": "unmapped",
+      "rows": 22,
+      "counties": 1
+    },
+    {
+      "id": "sos-04178-shall-judge-rick-schoening-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 44,
+      "counties": 1
+    },
+    {
+      "id": "sos-04179-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 32,
+      "counties": 1
+    },
+    {
+      "id": "sos-04180-clerk-and-recorder",
+      "type": "unmapped",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "sos-04181-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 32,
+      "counties": 1
+    },
+    {
+      "id": "sos-04182-county-attorney",
+      "type": "unmapped",
+      "rows": 32,
+      "counties": 1
+    },
+    {
+      "id": "sos-04183-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "sos-04184-public-administrator",
+      "type": "unmapped",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "sos-04185-treasurer",
+      "type": "unmapped",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "sos-04186-shall-judge-kelly-mantooth-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 32,
+      "counties": 1
+    },
+    {
+      "id": "sos-04187-county-commissioner-district-3",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04188-county-clerk-recorder-county-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-04189-county-sheriff",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-04190-county-coroner",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-04191-county-attorney-public-administrator",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-04192-county-treasurer",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-04193-justice-of-the-peace",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-04197-county-soil-conservation-supervisor",
+      "type": "unmapped",
+      "rows": 18,
+      "counties": 1
+    },
+    {
+      "id": "sos-04202-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 1,
+      "counties": 1
+    },
+    {
+      "id": "sos-04203-county-clerk-and-recorder-superintendent-of-school",
+      "type": "unmapped",
+      "rows": 1,
+      "counties": 1
+    },
+    {
+      "id": "sos-04204-county-treasurer-assessor",
+      "type": "unmapped",
+      "rows": 1,
+      "counties": 1
+    },
+    {
+      "id": "sos-04205-county-sheriff",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-04206-shall-judge-linda-switzer-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-04207-county-coroner",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-04211-county-clerk-recorder-superintendent-of-schools-surveyor",
+      "type": "unmapped",
+      "rows": 1,
+      "counties": 1
+    },
+    {
+      "id": "sos-04212-county-attorney-public-administrator",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04213-county-clerk-and-recorder-county-assessor-surveyor",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04214-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 36,
+      "counties": 1
+    },
+    {
+      "id": "sos-04215-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 1,
+      "counties": 1
+    },
+    {
+      "id": "sos-04216-county-commissioner-district-2",
+      "type": "unmapped",
+      "rows": 24,
+      "counties": 1
+    },
+    {
+      "id": "sos-04217-shall-judge-steve-andersen-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 24,
+      "counties": 1
+    },
+    {
+      "id": "sos-04218-county-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04219-county-treasurer",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04220-county-attorney",
+      "type": "unmapped",
+      "rows": 1,
+      "counties": 1
+    },
+    {
+      "id": "sos-04222-shall-judge-anna-k-straub-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-04223-little-beaver-conservation-district-supervisor-i",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-04250-county-commissioner-i",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-04253-county-treasurer-assessor",
+      "type": "unmapped",
+      "rows": 1,
+      "counties": 1
+    },
+    {
+      "id": "sos-04274-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "sos-04275-clerk-recorder-auditor-assessor-surveyor",
+      "type": "unmapped",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "sos-04276-sheriff",
+      "type": "unmapped",
+      "rows": 32,
+      "counties": 1
+    },
+    {
+      "id": "sos-04277-coroner",
+      "type": "unmapped",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "sos-04278-county-attorney",
+      "type": "unmapped",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "sos-04279-lincoln-county-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "sos-04280-public-administrator",
+      "type": "unmapped",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "sos-04281-treasurer",
+      "type": "unmapped",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "sos-04315-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "sos-04317-county-clerk-recorder",
+      "type": "unmapped",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "sos-04318-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "sos-04319-county-attorney",
+      "type": "unmapped",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "sos-04320-county-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "sos-04322-county-treasurer-assessor",
+      "type": "unmapped",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "sos-04323-shall-judge-randi-braddock-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 32,
+      "counties": 1
+    },
+    {
+      "id": "sos-04324-county-commissioner-district-2",
+      "type": "unmapped",
+      "rows": 96,
+      "counties": 1
+    },
+    {
+      "id": "sos-04325-county-treasurer-clerk-and-recorder",
+      "type": "unmapped",
+      "rows": 32,
+      "counties": 1
+    },
+    {
+      "id": "sos-04326-county-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 64,
+      "counties": 1
+    },
+    {
+      "id": "sos-04327-county-attorney-public-administrator",
+      "type": "unmapped",
+      "rows": 32,
+      "counties": 1
+    },
+    {
+      "id": "sos-04328-county-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 32,
+      "counties": 1
+    },
+    {
+      "id": "sos-04329-justice-of-the-peace",
+      "type": "unmapped",
+      "rows": 64,
+      "counties": 1
+    },
+    {
+      "id": "sos-04330-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 34,
+      "counties": 1
+    },
+    {
+      "id": "sos-04331-county-clerk-and-recorder",
+      "type": "unmapped",
+      "rows": 17,
+      "counties": 1
+    },
+    {
+      "id": "sos-04332-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 17,
+      "counties": 1
+    },
+    {
+      "id": "sos-04333-county-attorney",
+      "type": "unmapped",
+      "rows": 17,
+      "counties": 1
+    },
+    {
+      "id": "sos-04334-county-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 17,
+      "counties": 1
+    },
+    {
+      "id": "sos-04335-county-auditor",
+      "type": "unmapped",
+      "rows": 17,
+      "counties": 1
+    },
+    {
+      "id": "sos-04336-county-treasurer-assessor",
+      "type": "unmapped",
+      "rows": 17,
+      "counties": 1
+    },
+    {
+      "id": "sos-04337-justice-of-the-peace",
+      "type": "unmapped",
+      "rows": 17,
+      "counties": 1
+    },
+    {
+      "id": "sos-04338-county-commissioner-district-3-unexpired-term",
+      "type": "unmapped",
+      "rows": 34,
+      "counties": 1
+    },
+    {
+      "id": "sos-04339-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04340-shall-judge-kathleen-kathy-rosencranz-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-04341-county-clerk-and-recorder-surveyor",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04342-county-attorney-public-administrator",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04343-county-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-04344-county-treasurer-assessor",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04354-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04355-county-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04357-county-treasurer-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04358-shall-judge-mary-bucher-of-the-county-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-04359-county-auditor",
+      "type": "unmapped",
+      "rows": 65,
+      "counties": 1
+    },
+    {
+      "id": "sos-04360-clerk-and-recorder-treasurer",
+      "type": "unmapped",
+      "rows": 65,
+      "counties": 1
+    },
+    {
+      "id": "sos-04361-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 65,
+      "counties": 1
+    },
+    {
+      "id": "sos-04362-county-attorney",
+      "type": "unmapped",
+      "rows": 65,
+      "counties": 1
+    },
+    {
+      "id": "sos-04364-shall-judge-alex-beal-of-the-justice-of-the-peace-department-1-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 130,
+      "counties": 1
+    },
+    {
+      "id": "sos-04365-justice-of-the-peace-department-2",
+      "type": "unmapped",
+      "rows": 130,
+      "counties": 1
+    },
+    {
+      "id": "sos-04366-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 65,
+      "counties": 1
+    },
+    {
+      "id": "sos-04367-county-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 65,
+      "counties": 1
+    },
+    {
+      "id": "sos-04368-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 25,
+      "counties": 1
+    },
+    {
+      "id": "sos-04369-county-commissioner-western-district",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-04370-county-clerk-and-recorder",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-04371-county-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-04372-county-attorney-public-administrator",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-04373-county-treasurer-assessor-superintendent-of-school",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-04374-shall-judge-cody-j-shaw-of-the-county-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "sos-04375-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04376-clerk-recorder",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04377-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04378-county-attorney",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04379-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04380-public-administrator",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04381-treasurer",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04382-justice-of-the-peace",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04383-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04384-county-clerk-recorder",
+      "type": "unmapped",
+      "rows": 9,
+      "counties": 1
+    },
+    {
+      "id": "sos-04385-county-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 9,
+      "counties": 1
+    },
+    {
+      "id": "sos-04386-county-attorney",
+      "type": "unmapped",
+      "rows": 9,
+      "counties": 1
+    },
+    {
+      "id": "sos-04387-county-treasurer-assessor",
+      "type": "unmapped",
+      "rows": 9,
+      "counties": 1
+    },
+    {
+      "id": "sos-04388-shall-judge-seth-w-broesder-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 18,
+      "counties": 1
+    },
+    {
+      "id": "sos-04389-county-commissioner-district-c",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04390-county-clerk-and-recorder-surveyor-auditor",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04391-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04392-county-attorney",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04393-county-treasurer-assessor-supt-of-schools",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04394-shall-judge-wade-riden-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-04395-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 15,
+      "counties": 1
+    },
+    {
+      "id": "sos-04396-commissioner-dist-1",
+      "type": "unmapped",
+      "rows": 1,
+      "counties": 1
+    },
+    {
+      "id": "sos-04397-commissioner-dist-2",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-04398-commissioner-dist-7",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-04399-commissioner-dist-9",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-04400-commissioner-dist-10",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-04401-commissioner-dist-11",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04405-county-attorney",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-04407-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 112,
+      "counties": 1
+    },
+    {
+      "id": "sos-04408-clerk-recorder-surveyor",
+      "type": "unmapped",
+      "rows": 56,
+      "counties": 1
+    },
+    {
+      "id": "sos-04410-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 56,
+      "counties": 1
+    },
+    {
+      "id": "sos-04411-county-attorney",
+      "type": "unmapped",
+      "rows": 56,
+      "counties": 1
+    },
+    {
+      "id": "sos-04413-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 56,
+      "counties": 1
+    },
+    {
+      "id": "sos-04415-county-treasurer-assessor",
+      "type": "unmapped",
+      "rows": 56,
+      "counties": 1
+    },
+    {
+      "id": "sos-04417-shall-judge-eric-s-hummel-of-the-justice-of-the-peace-dept-1-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 112,
+      "counties": 1
+    },
+    {
+      "id": "sos-04418-clerk-and-recorder",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04419-justice-of-the-peace-dept-2",
+      "type": "unmapped",
+      "rows": 112,
+      "counties": 1
+    },
+    {
+      "id": "sos-04420-sheriff",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04421-coroner",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04422-county-attorney",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04423-treasurer",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04424-justice-of-the-peace",
+      "type": "unmapped",
+      "rows": 24,
+      "counties": 1
+    },
+    {
+      "id": "sos-04428-county-commissioner-district-2",
+      "type": "unmapped",
+      "rows": 52,
+      "counties": 1
+    },
+    {
+      "id": "sos-04429-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-04438-clerk-recorder-auditor-surveyor",
+      "type": "unmapped",
+      "rows": 26,
+      "counties": 1
+    },
+    {
+      "id": "sos-04439-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 26,
+      "counties": 1
+    },
+    {
+      "id": "sos-04440-county-attorney",
+      "type": "unmapped",
+      "rows": 26,
+      "counties": 1
+    },
+    {
+      "id": "sos-04441-public-administrator",
+      "type": "unmapped",
+      "rows": 26,
+      "counties": 1
+    },
+    {
+      "id": "sos-04442-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 14,
+      "counties": 1
+    },
+    {
+      "id": "sos-04443-county-clerk-and-recorder",
+      "type": "unmapped",
+      "rows": 14,
+      "counties": 1
+    },
+    {
+      "id": "sos-04444-sheriff",
+      "type": "unmapped",
+      "rows": 14,
+      "counties": 1
+    },
+    {
+      "id": "sos-04445-coroner",
+      "type": "unmapped",
+      "rows": 14,
+      "counties": 1
+    },
+    {
+      "id": "sos-04446-county-attorney",
+      "type": "unmapped",
+      "rows": 14,
+      "counties": 1
+    },
+    {
+      "id": "sos-04447-county-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 14,
+      "counties": 1
+    },
+    {
+      "id": "sos-04448-public-administrator",
+      "type": "unmapped",
+      "rows": 14,
+      "counties": 1
+    },
+    {
+      "id": "sos-04449-county-treasurer-assessor",
+      "type": "unmapped",
+      "rows": 14,
+      "counties": 1
+    },
+    {
+      "id": "sos-04450-shall-judge-luke-savage-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 28,
+      "counties": 1
+    },
+    {
+      "id": "sos-04452-treasurer-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 26,
+      "counties": 1
+    },
+    {
+      "id": "sos-04453-justice-of-the-peace-dept-1",
+      "type": "unmapped",
+      "rows": 52,
+      "counties": 1
+    },
+    {
+      "id": "sos-04454-shall-judge-steven-fagenstrom-of-the-justice-of-the-peace-dept-2-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 52,
+      "counties": 1
+    },
+    {
+      "id": "sos-04455-county-clerk-recorder-clerk-of-district-court",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-04456-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-04457-county-treasurer-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-04458-shall-judge-brandon-b-carpenter-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04460-county-commissioner-central-district-unexpired-term",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04461-county-clerk-and-recorder-assessor-surveyor",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04462-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04463-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04464-county-attorney",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04465-public-administrator",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04466-county-treasurer",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-04467-justice-of-the-peace",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-04468-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04469-county-clerk-recorder",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04470-sheriff",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04471-county-coroner",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04472-county-attorney",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04473-public-administrator",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04474-treasurer-assessor-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04475-justice-of-the-peace",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04477-clerk-of-the-district-court",
+      "type": "unmapped",
+      "rows": 9,
+      "counties": 1
+    },
+    {
+      "id": "sos-04478-county-clerk-recorder",
+      "type": "unmapped",
+      "rows": 9,
+      "counties": 1
+    },
+    {
+      "id": "sos-04479-county-sheriff",
+      "type": "unmapped",
+      "rows": 18,
+      "counties": 1
+    },
+    {
+      "id": "sos-04480-county-coroner",
+      "type": "unmapped",
+      "rows": 9,
+      "counties": 1
+    },
+    {
+      "id": "sos-04481-county-attorney-public-administrator",
+      "type": "unmapped",
+      "rows": 9,
+      "counties": 1
+    },
+    {
+      "id": "sos-04482-county-treasurer-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 9,
+      "counties": 1
+    },
+    {
+      "id": "sos-04483-justice-of-the-peace",
+      "type": "unmapped",
+      "rows": 18,
+      "counties": 1
+    },
+    {
+      "id": "sos-04484-conservation-district-supervisor-4-year-term",
+      "type": "unmapped",
+      "rows": 20,
+      "counties": 1
+    },
+    {
+      "id": "sos-04485-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 22,
+      "counties": 1
+    },
+    {
+      "id": "sos-04536-county-sheriff",
+      "type": "unmapped",
+      "rows": 46,
+      "counties": 1
+    },
+    {
+      "id": "sos-04545-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 118,
+      "counties": 1
+    },
+    {
+      "id": "sos-04546-county-clerk-and-recorder-auditor-surveyor",
+      "type": "unmapped",
+      "rows": 59,
+      "counties": 1
+    },
+    {
+      "id": "sos-04547-county-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 118,
+      "counties": 1
+    },
+    {
+      "id": "sos-04548-county-attorney-public-administrator",
+      "type": "unmapped",
+      "rows": 59,
+      "counties": 1
+    },
+    {
+      "id": "sos-04549-county-superintendent-of-schools-assessor-treasurer",
+      "type": "unmapped",
+      "rows": 59,
+      "counties": 1
+    },
+    {
+      "id": "sos-04550-shall-judge-david-carter-of-the-justice-of-the-peace-dept-1-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 118,
+      "counties": 1
+    },
+    {
+      "id": "sos-04551-shall-judge-jeanne-m-walker-of-the-justice-of-the-peace-dept-2-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 118,
+      "counties": 1
+    },
+    {
+      "id": "sos-04568-county-commissioner-west-end",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-04569-county-clerk-recorder",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-04570-county-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-04571-county-attorney",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-04572-county-treasurer-supt-of-schools",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-04573-justice-of-the-peace",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04574-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04575-clerk-and-recorder",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04576-sheriff",
+      "type": "unmapped",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "sos-04577-county-attorney",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04578-shall-judge-sheila-crow-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "sos-04579-county-treasurer",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04580-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04581-shall-judge-john-g-lesofski-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-04582-coroner-unexpired-2-yr-term",
+      "type": "unmapped",
+      "rows": 31,
+      "counties": 1
+    },
+    {
+      "id": "sos-04583-shall-judge-ben-f-pezdark-of-the-justice-of-the-peace-court-1-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 62,
+      "counties": 1
+    },
+    {
+      "id": "sos-04584-county-commissioner-district-2",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04585-county-clerk-and-recorder-election-administrator",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04586-county-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-04587-county-attorney",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04588-county-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04589-county-treasurer-clerk-of-court",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04590-county-justice-of-the-peace",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04591-county-commissioner-district-4",
+      "type": "unmapped",
+      "rows": 1,
+      "counties": 1
+    },
+    {
+      "id": "sos-04592-county-commissioner-district-5",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04594-county-commissioner-district-3",
+      "type": "unmapped",
+      "rows": 25,
+      "counties": 1
+    },
+    {
+      "id": "sos-04595-clerk-recorder-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 25,
+      "counties": 1
+    },
+    {
+      "id": "sos-04596-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 25,
+      "counties": 1
+    },
+    {
+      "id": "sos-04597-county-attorney-public-administrator",
+      "type": "unmapped",
+      "rows": 25,
+      "counties": 1
+    },
+    {
+      "id": "sos-04598-treasurer-assessor-surveyor",
+      "type": "unmapped",
+      "rows": 25,
+      "counties": 1
+    },
+    {
+      "id": "sos-04599-justice-of-the-peace-dept-1",
+      "type": "unmapped",
+      "rows": 50,
+      "counties": 1
+    },
+    {
+      "id": "sos-04600-shall-judge-scott-burlingham-of-the-justice-of-the-peace-dept-2-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 50,
+      "counties": 1
+    },
+    {
+      "id": "sos-04602-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 13,
+      "counties": 1
+    },
+    {
+      "id": "sos-04603-county-clerk-recorder-assessor",
+      "type": "unmapped",
+      "rows": 13,
+      "counties": 1
+    },
+    {
+      "id": "sos-04604-county-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 13,
+      "counties": 1
+    },
+    {
+      "id": "sos-04605-county-attorney",
+      "type": "unmapped",
+      "rows": 13,
+      "counties": 1
+    },
+    {
+      "id": "sos-04606-county-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 13,
+      "counties": 1
+    },
+    {
+      "id": "sos-04608-county-treasurer",
+      "type": "unmapped",
+      "rows": 13,
+      "counties": 1
+    },
+    {
+      "id": "sos-04609-shall-judge-melissa-gallagher-of-the-county-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 26,
+      "counties": 1
+    },
+    {
+      "id": "sos-04612-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "sos-04613-clerk-and-recorder-elections-administrator-county-surveyor",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04614-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "sos-04615-county-attorney",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04616-treasurer-county-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 15,
+      "counties": 1
+    },
+    {
+      "id": "sos-04617-shall-judge-kirk-flynn-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "sos-04618-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 9,
+      "counties": 1
+    },
+    {
+      "id": "sos-04619-county-clerk-recorder-surveyor",
+      "type": "unmapped",
+      "rows": 9,
+      "counties": 1
+    },
+    {
+      "id": "sos-04620-county-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 9,
+      "counties": 1
+    },
+    {
+      "id": "sos-04621-county-attorney-public-administrator",
+      "type": "unmapped",
+      "rows": 9,
+      "counties": 1
+    },
+    {
+      "id": "sos-04622-county-superintendent-of-schools-1-2-time",
+      "type": "unmapped",
+      "rows": 9,
+      "counties": 1
+    },
+    {
+      "id": "sos-04623-county-treasurer-assessor",
+      "type": "unmapped",
+      "rows": 9,
+      "counties": 1
+    },
+    {
+      "id": "sos-04624-county-justice-of-the-peace",
+      "type": "unmapped",
+      "rows": 18,
+      "counties": 1
+    },
+    {
+      "id": "sos-04625-county-commissioner-district-2",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-04627-shall-judge-william-menager-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-04635-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04636-county-clerk-and-recorder",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04637-sheriff-coroner-public-administrator",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04638-county-attorney",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04640-county-treasurer-assessor-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04641-shall-judge-christopher-case-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-04642-county-commissioner",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04643-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-04645-county-treasurer-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-04646-county-attorney",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-04647-public-administrator",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-04648-county-clerk-and-recorder",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-04652-justice-of-the-peace",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04653-county-attorney",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04654-clerk-recorder-surveyor-assessor",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04655-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04656-county-treasurer-superintendent-of-schools-public-administrator",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04657-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04659-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 24,
+      "counties": 1
+    },
+    {
+      "id": "sos-04660-county-clerk-and-recorder-surveyor",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04661-sheriff",
+      "type": "unmapped",
+      "rows": 24,
+      "counties": 1
+    },
+    {
+      "id": "sos-04662-coroner",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04663-county-attorney",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04664-county-treasurer",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04665-justice-of-the-peace",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04666-clerk-of-the-district-court",
+      "type": "unmapped",
+      "rows": 24,
+      "counties": 1
+    },
+    {
+      "id": "sos-04667-clerk-of-the-district-court-unexpired-term",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04668-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-04669-county-clerk-recorder-supt-of-schools",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04670-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04671-county-attorney",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04672-public-administrator",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04673-county-treasurer",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04674-justice-of-the-peace",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-04675-county-commissioner-dist-2",
+      "type": "unmapped",
+      "rows": 32,
+      "counties": 1
+    },
+    {
+      "id": "sos-04676-county-clerk-recorder-supt-of-schools",
+      "type": "unmapped",
+      "rows": 32,
+      "counties": 1
+    },
+    {
+      "id": "sos-04677-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 48,
+      "counties": 1
+    },
+    {
+      "id": "sos-04678-county-attorney",
+      "type": "unmapped",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "sos-04679-county-treasurer",
+      "type": "unmapped",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "sos-04680-shall-judge-carolyn-berkram-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 32,
+      "counties": 1
+    },
+    {
+      "id": "sos-04681-attorney",
+      "type": "unmapped",
+      "rows": 46,
+      "counties": 1
+    },
+    {
+      "id": "sos-04682-clerk-recorder",
+      "type": "unmapped",
+      "rows": 23,
+      "counties": 1
+    },
+    {
+      "id": "sos-04683-treasurer",
+      "type": "unmapped",
+      "rows": 23,
+      "counties": 1
+    },
+    {
+      "id": "sos-04684-coroner",
+      "type": "unmapped",
+      "rows": 23,
+      "counties": 1
+    },
+    {
+      "id": "sos-04685-mile-high-conservation-dist-supervisor",
+      "type": "unmapped",
+      "rows": 62,
+      "counties": 1
+    },
+    {
+      "id": "sos-04686-justice-of-the-peace",
+      "type": "unmapped",
+      "rows": 46,
+      "counties": 1
+    },
+    {
+      "id": "sos-04687-county-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 46,
+      "counties": 1
+    },
+    {
+      "id": "sos-04688-county-commissioner-district-2",
+      "type": "unmapped",
+      "rows": 3,
+      "counties": 1
+    },
+    {
+      "id": "sos-04689-clerk-and-recorder-assessor",
+      "type": "unmapped",
+      "rows": 3,
+      "counties": 1
+    },
+    {
+      "id": "sos-04690-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 3,
+      "counties": 1
+    },
+    {
+      "id": "sos-04691-county-attorney-public-administrator",
+      "type": "unmapped",
+      "rows": 3,
+      "counties": 1
+    },
+    {
+      "id": "sos-04692-treasurer-supt-of-schools",
+      "type": "unmapped",
+      "rows": 3,
+      "counties": 1
+    },
+    {
+      "id": "sos-04693-shall-judge-perry-breitbach-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-04694-soil-conservation-district-supervisor-district-2",
+      "type": "unmapped",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "sos-04695-county-commissioner-district-3-unexpired-term",
+      "type": "unmapped",
+      "rows": 13,
+      "counties": 1
+    },
+    {
+      "id": "sos-04696-soil-conservation-district-supervisor-district-5",
+      "type": "unmapped",
+      "rows": 5,
+      "counties": 1
+    },
+    {
+      "id": "sos-04697-town-of-pinesdale-selectman",
+      "type": "unmapped",
+      "rows": 1,
+      "counties": 1
+    },
+    {
+      "id": "sos-04698-county-commissioner-district-3",
+      "type": "unmapped",
+      "rows": 18,
+      "counties": 1
+    },
+    {
+      "id": "sos-04705-county-commissioner-district-1",
+      "type": "unmapped",
+      "rows": 1,
+      "counties": 1
+    },
+    {
+      "id": "sos-04706-sheriff-coroner",
+      "type": "unmapped",
+      "rows": 1,
+      "counties": 1
+    },
+    {
+      "id": "sos-04707-county-attorney",
+      "type": "unmapped",
+      "rows": 1,
+      "counties": 1
+    },
+    {
+      "id": "sos-04714-clerk-recorder-election-administrator-clerk-of-district-court",
+      "type": "unmapped",
+      "rows": 1,
+      "counties": 1
+    },
+    {
+      "id": "sos-04715-treasurer-superintendent-of-schools",
+      "type": "unmapped",
+      "rows": 1,
+      "counties": 1
+    },
+    {
+      "id": "sos-04717-shall-judge-jay-sheffield-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 32,
+      "counties": 1
+    },
+    {
+      "id": "sos-04718-shall-judge-kenneth-walund-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04719-shall-judge-catherine-a-landa-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-04720-shall-judge-erin-dellera-fink-of-the-justice-of-the-peace-of-the-state-of-montana-be-retained-in-office-for-another-term",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-04721-county-commissioner-district-3-unexpired-term",
+      "type": "unmapped",
+      "rows": 16,
+      "counties": 1
+    },
+    {
+      "id": "sos-04722-commission-dist-2",
+      "type": "unmapped",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "sos-04723-commissioner-dist-3",
+      "type": "unmapped",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "sos-05091-gallatin-nonpartisan-elections",
+      "type": "unmapped",
+      "rows": 92,
+      "counties": 1
+    },
+    {
+      "id": "sos-05092-monforton-bond",
+      "type": "unmapped",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "sos-05093-bozeman-gov-study-proposed-amendments",
+      "type": "unmapped",
+      "rows": 54,
+      "counties": 1
+    },
+    {
+      "id": "sos-05094-amending-the-polson-city-charter",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-05095-proposed-change-to-the-plan-of-county-government",
+      "type": "unmapped",
+      "rows": 14,
+      "counties": 1
+    },
+    {
+      "id": "sos-05096-ballot-on-the-amended-plan-of-roundup-city-government",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-05097-proposed-change-to-form-of-local-government-city-of-glendive",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-05098-proposed-change-to-form-of-local-government-city-of-glendive",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-05100-rollins-rural-fire-district-levy",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-05101-library-levy-2026-13",
+      "type": "unmapped",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "sos-05102-alternative-form-of-local-government",
+      "type": "unmapped",
+      "rows": 32,
+      "counties": 1
+    },
+    {
+      "id": "sos-05103-amended-plan-of-dillon-government",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-05104-boz-gov-study-sub-op-1",
+      "type": "unmapped",
+      "rows": 54,
+      "counties": 1
+    },
+    {
+      "id": "sos-05105-boz-gov-study-sup-op-2",
+      "type": "unmapped",
+      "rows": 54,
+      "counties": 1
+    },
+    {
+      "id": "sos-05106-boz-gov-study-sub-op-3",
+      "type": "unmapped",
+      "rows": 54,
+      "counties": 1
+    },
+    {
+      "id": "sos-05110-prairie-county-road-levy",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-05111-public-safety-mill-levy",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-05112-resolution-3696",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-05113-law-enforcement-services-levy-ballot-issue-no-wh2026-01",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-05114-plan-of-local-government",
+      "type": "unmapped",
+      "rows": 22,
+      "counties": 1
+    },
+    {
+      "id": "sos-05115-number-of-county-commissioners",
+      "type": "unmapped",
+      "rows": 22,
+      "counties": 1
+    },
+    {
+      "id": "sos-05116-county-officials-elected-as-partisan-or-non-partisan",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-05117-establishing-the-form-of-government-for-daniels-county",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-05118-term-of-office-of-county-commissioner",
+      "type": "unmapped",
+      "rows": 22,
+      "counties": 1
+    },
+    {
+      "id": "sos-05119-ennis-proposed-form-or-plan-of-government",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-05120-terry-school-bond-issue",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-05121-billings-sd-2-proposition",
+      "type": "unmapped",
+      "rows": 98,
+      "counties": 1
+    },
+    {
+      "id": "sos-05122-sorrel-springs-water-district",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-05123-desmet-school-bond",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-05124-change-to-an-at-large-city-council-election",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-05126-cw-26-5",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-05127-county-government-review",
+      "type": "unmapped",
+      "rows": 32,
+      "counties": 1
+    },
+    {
+      "id": "sos-05128-city-of-libby-government-review",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-05129-amending-form-of-government-for-ravalli-county",
+      "type": "unmapped",
+      "rows": 50,
+      "counties": 1
+    },
+    {
+      "id": "sos-05130-k-12-school-dist-9-bond",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-05131-fire-district-levy",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-05132-powell-county-mill-levy",
+      "type": "unmapped",
+      "rows": 26,
+      "counties": 1
+    },
+    {
+      "id": "sos-05133-stevensville-hs-levy",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-05134-stevensville-elem-levy",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-05135-city-of-sidney-local-government-review-study-question",
+      "type": "unmapped",
+      "rows": 12,
+      "counties": 1
+    },
+    {
+      "id": "sos-05136-three-mile-fire-district-levy",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-05137-general-obligation-bond",
+      "type": "unmapped",
+      "rows": 118,
+      "counties": 1
+    },
+    {
+      "id": "sos-05138-public-safety-levy",
+      "type": "unmapped",
+      "rows": 118,
+      "counties": 1
+    },
+    {
+      "id": "sos-05139-local-government-review",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-05141-town-of-philipsburg-government-study-commission-proposal-for-the-adoption-of-self-governing-powers",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-05142-proposed-form-of-local-government-granite-county",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-05143-revised-plan-of-local-government-granite-county-sub-option-1",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-05144-revised-plan-of-local-government-granite-county-sub-option-2",
+      "type": "unmapped",
+      "rows": 8,
+      "counties": 1
+    },
+    {
+      "id": "sos-05145-city-of-columbia-falls-proposed-change-to-the-existing-plan-of-government",
+      "type": "unmapped",
+      "rows": 10,
+      "counties": 1
+    },
+    {
+      "id": "sos-05146-proposed-revisions-to-the-charter-form-of-local-government",
+      "type": "unmapped",
+      "rows": 62,
+      "counties": 1
+    },
+    {
+      "id": "sos-05147-revised-executive-branch-sub-option-2",
+      "type": "unmapped",
+      "rows": 62,
+      "counties": 1
+    },
+    {
+      "id": "sos-05148-revised-council-of-commissioners-sub-option-3",
+      "type": "unmapped",
+      "rows": 62,
+      "counties": 1
+    },
+    {
+      "id": "sos-05149-revised-fire-services-sub-option-4",
+      "type": "unmapped",
+      "rows": 62,
+      "counties": 1
+    },
+    {
+      "id": "sos-05150-revised-fire-services-sub-option-5",
+      "type": "unmapped",
+      "rows": 62,
+      "counties": 1
+    },
+    {
+      "id": "sos-05151-neighborhood-councils-sub-option-6",
+      "type": "unmapped",
+      "rows": 62,
+      "counties": 1
+    },
+    {
+      "id": "sos-05152-reclamation-and-environmental-services-department-sub-option-7",
+      "type": "unmapped",
+      "rows": 62,
+      "counties": 1
+    },
+    {
+      "id": "sos-05154-walkerville-study-commission-recommendation-1",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-05155-walkerville-study-commission-recommendation-2",
+      "type": "unmapped",
+      "rows": 4,
+      "counties": 1
+    },
+    {
+      "id": "sos-05157-racetrack-valley-fire-district-mill-levy",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "sos-05159-amended-plan-of-the-city-of-hardin-government",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-05161911-911-mill-levy",
+      "type": "unmapped",
+      "rows": 6,
+      "counties": 1
+    },
+    {
+      "id": "sos-05162-partisan-non-partisan",
+      "type": "unmapped",
+      "rows": 2,
+      "counties": 1
+    },
+    {
+      "id": "supreme-court-4",
+      "type": "judicial",
+      "rows": 1456,
+      "counties": 56
+    },
+    {
+      "id": "us-house-east",
+      "type": "statewide",
+      "rows": 1532,
+      "counties": 41
+    },
+    {
+      "id": "us-house-west",
+      "type": "statewide",
+      "rows": 1038,
+      "counties": 16
+    },
+    {
+      "id": "us-senate",
+      "type": "statewide",
+      "rows": 2912,
+      "counties": 56
+    }
+  ],
+  "samples": [
+    {
+      "election": "2026-gen",
+      "type": "statewide",
+      "race": "us-senate",
+      "key": "BLAINE-BIG FLAT 1",
+      "county": "BLAINE",
+      "precinct": "BIG FLAT 1",
+      "party": "Republican",
+      "candidate": "KURT ALME",
+      "votes": "155"
+    },
+    {
+      "election": "2026-gen",
+      "type": "statewide",
+      "race": "us-senate",
+      "key": "MISSOULA-BONNER 92",
+      "county": "MISSOULA",
+      "precinct": "BONNER 92",
+      "party": "Republican",
+      "candidate": "KURT ALME",
+      "votes": "265"
+    },
+    {
+      "election": "2026-gen",
+      "type": "ballot",
+      "race": "ci-132",
+      "key": "YELLOWSTONE-1",
+      "county": "YELLOWSTONE",
+      "precinct": "1",
+      "party": "",
+      "candidate": "Yes",
+      "votes": "59"
+    },
+    {
+      "election": "2026-gen",
+      "type": "judicial",
+      "race": "supreme-court-4",
+      "key": "GALLATIN-57A",
+      "county": "GALLATIN",
+      "precinct": "57A",
+      "party": "Non-Partisan",
+      "candidate": "AMY EDDY",
+      "votes": "465"
+    },
+    {
+      "election": "2026-gen",
+      "type": "legislative",
+      "race": "HD-1",
+      "key": "LINCOLN-CITY OF TROY 7",
+      "county": "LINCOLN",
+      "precinct": "CITY OF TROY 7",
+      "party": "Democrat",
+      "candidate": "DAKOTA V ADAMS",
+      "votes": "136"
+    }
+  ]
+}
