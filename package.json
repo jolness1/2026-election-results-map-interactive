@@ -1,5 +1,5 @@
 {
-  "name": "pipeline-map-interactive",
+  "name": "mtfp-2026-precinct-election-map",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -11,12 +11,13 @@
     "build:production": "node scripts/build-production.mjs",
     "deploy:plan": "node scripts/deploy.mjs",
     "deploy:apply": "node scripts/deploy.mjs --apply",
-    "photos:import": "node scripts/import-photos.mjs",
-    "test:photos": "node --test scripts/import-photos.test.mjs",
-    "captions:import": "node scripts/import-captions.mjs",
-    "captions:check": "node scripts/import-captions.mjs --check",
-    "test:captions": "node --test scripts/import-captions.test.mjs",
-    "test:deployment": "node --test scripts/deploy.test.mjs"
+    "test:deployment": "node --test scripts/deploy.test.mjs",
+    "geometry:build": "node scripts/prepare-geometry.mjs",
+    "data:build": "node scripts/build-election-data.mjs",
+    "data:validate": "node scripts/validate-election-data.mjs",
+    "test:data": "node --test scripts/election.test.mjs",
+    "test:unit": "node --test scripts/election.test.mjs scripts/deploy.test.mjs",
+    "prebuild:production": "npm run data:validate"
   },
   "engines": {
     "node": ">=22.12.0"
@@ -26,6 +27,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
+    "mapshaper": "^0.8.7",
     "vite": "^8.3.2"
   }
 }

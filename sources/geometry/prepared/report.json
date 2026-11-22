@@ -1,0 +1,73 @@
+{
+  "source": "Montana State Library MSDI Administrative Boundaries MapServer",
+  "vintage": "2026-05-06",
+  "retrieved": "2026-11-22",
+  "sourceCRS": "EPSG:6514",
+  "outputCRS": "EPSG:4326",
+  "transform": "ArcGIS query outSR=4326",
+  "simplification": "Mapshaper shared topology weighted interval=25 meters, keep-shapes, automatic intersection repair; 6 decimal places",
+  "layers": [
+    {
+      "name": "precincts",
+      "sourceBytes": 30111691,
+      "compressedSourceBytes": 11130037,
+      "outputBytes": 4767859,
+      "featureCount": 728,
+      "geometryTypes": [
+        "MultiPolygon",
+        "Polygon"
+      ]
+    },
+    {
+      "name": "counties",
+      "sourceBytes": 9887907,
+      "compressedSourceBytes": 3769426,
+      "outputBytes": 1512612,
+      "featureCount": 56,
+      "geometryTypes": [
+        "Polygon"
+      ]
+    },
+    {
+      "name": "state",
+      "sourceBytes": 1067565,
+      "compressedSourceBytes": 411510,
+      "outputBytes": 195927,
+      "featureCount": 4,
+      "geometryTypes": [
+        "LineString"
+      ]
+    },
+    {
+      "name": "districts",
+      "sourceBytes": 2287172,
+      "compressedSourceBytes": 873055,
+      "outputBytes": 381319,
+      "featureCount": 2,
+      "geometryTypes": [
+        "Polygon"
+      ]
+    },
+    {
+      "name": "reservations",
+      "sourceBytes": 1775799,
+      "compressedSourceBytes": 672573,
+      "outputBytes": 246405,
+      "featureCount": 7,
+      "geometryTypes": [
+        "Polygon",
+        "MultiPolygon"
+      ]
+    },
+    {
+      "name": "psc",
+      "sourceBytes": 5403249,
+      "compressedSourceBytes": 2033359,
+      "outputBytes": 780012,
+      "featureCount": 5,
+      "geometryTypes": [
+        "Polygon"
+      ]
+    }
+  ]
+}

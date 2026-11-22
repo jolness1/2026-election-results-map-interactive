@@ -1,0 +1,374 @@
+{
+ "currentVersion": 11.5,
+ "cimVersion": "3.5.0",
+ "id": 10,
+ "name": "Voting Precincts",
+ "type": "Feature Layer",
+ "description": "The Montana Voting Precincts have been updated as part of redistricting in 2023. Thirty-four (34 counties) of the fifty-six (56) counties were updated following the creation of the new Montana legislative districts. Voting Precinct boundaries have been aligned to MSDI administrative boundaries, PLSS, and parcels and projected to the Montana State Plane. Initially, the voting or election precincts were obtained from the local county offices by the Montana Department of Commerce through an FY2019 Montana Land Information Act (MLIA) Grant. The contractor used data (obtained from the counties) to digitize voting district boundaries following the recommendations of the U.S. Census Bureau Redistricting Data Program. Source data may be GIS digital data or manually digitized from maps. Key fields included 2-digit state FIPS, 3-digit county FIPS, Precinct Number, Precinct Name, County Name, and Data Date. The Voting Precincts along with the Montana Legislative Districts for 2014-2023 are available for download here: https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/AdministrativeBoundaries/Historic/According to MCA 13-3-101 the governing body of each county shall establish a convenient number of election precincts, equalizing the number of electors in each precinct as nearly as possible. According to MCA 13-3-102 the county governing body may change the boundaries of precincts, but not within 100 days before any primary or between a general election and the primary for that election. When changes are required to make precinct boundaries conform to legislative district boundaries following the adoption of a districting and apportionment plan under Article V, section 14, of the Montana constitution or other district boundaries changed by the districting and apportionment plan, the changing of precinct boundaries must be accomplished within 45 days of the filing of the final plan. View the MCA 2023 for Precincts and Polling Places here: https://leg.mt.gov/bills/mca/title_0130/chapter_0030/part_0010/sections_index.html",
+ "geometryType": "esriGeometryPolygon",
+ "sourceSpatialReference": {
+  "wkid": 103093,
+  "latestWkid": 6514,
+  "xyTolerance": 0.001,
+  "zTolerance": 0.001,
+  "mTolerance": 0.001,
+  "falseX": -35666000,
+  "falseY": -30006900,
+  "xyUnits": 10000,
+  "falseZ": 0,
+  "zUnits": 1,
+  "falseM": 0,
+  "mUnits": 1
+ },
+ "spatialReference": {
+  "wkid": 103093,
+  "latestWkid": 6514,
+  "xyTolerance": 0.001,
+  "zTolerance": 0.001,
+  "mTolerance": 0.001,
+  "falseX": -35666000,
+  "falseY": -30006900,
+  "xyUnits": 10000,
+  "falseZ": -100000,
+  "zUnits": 10000,
+  "falseM": -100000,
+  "mUnits": 10000
+ },
+ "copyrightText": "US Census Bureau, Local Montana County Offices, Montana State Library, Montana Department of Commerce Census and Economic Information Center, U.S. Census Bureau",
+ "parentLayer": null,
+ "subLayers": [],
+ "minScale": 0,
+ "maxScale": 0,
+ "referenceScale": 0.0,
+ "drawingInfo": {
+  "renderer": {
+   "type": "simple",
+   "symbol": {
+    "type": "esriSFS",
+    "style": "esriSFSSolid",
+    "color": [
+     130,
+     130,
+     130,
+     0
+    ],
+    "outline": {
+     "type": "esriSLS",
+     "style": "esriSLSSolid",
+     "color": [
+      0,
+      0,
+      0,
+      255
+     ],
+     "width": 1
+    }
+   }
+  },
+  "scaleSymbols": true,
+  "transparency": 0,
+  "labelingInfo": null
+ },
+ "defaultVisibility": false,
+ "extent": {
+  "xmin": 111848.44129999727,
+  "ymin": 17695.301399998367,
+  "xmax": 1030197.813000001,
+  "ymax": 547983.4384000003,
+  "spatialReference": {
+   "wkid": 103093,
+   "latestWkid": 6514,
+   "xyTolerance": 0.001,
+   "zTolerance": 0.001,
+   "mTolerance": 0.001,
+   "falseX": -35666000,
+   "falseY": -30006900,
+   "xyUnits": 10000,
+   "falseZ": -100000,
+   "zUnits": 10000,
+   "falseM": -100000,
+   "mUnits": 10000
+  }
+ },
+ "hasAttachments": false,
+ "htmlPopupType": "esriServerHTMLPopupTypeAsHTMLText",
+ "displayField": "NAME",
+ "typeIdField": null,
+ "subtypeFieldName": null,
+ "subtypeField": null,
+ "defaultSubtypeCode": null,
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID",
+   "alias": "OBJECTID",
+   "domain": null
+  },
+  {
+   "name": "NUMBER",
+   "type": "esriFieldTypeString",
+   "alias": "VTD CODE",
+   "length": 10,
+   "domain": null
+  },
+  {
+   "name": "NAME",
+   "type": "esriFieldTypeString",
+   "alias": "VTD NAME",
+   "length": 100,
+   "domain": null
+  },
+  {
+   "name": "HOUSE",
+   "type": "esriFieldTypeString",
+   "alias": "HOUSE DISTRICT",
+   "length": 5,
+   "domain": null
+  },
+  {
+   "name": "SENATE",
+   "type": "esriFieldTypeString",
+   "alias": "SENATE DISTRICT",
+   "length": 10,
+   "domain": null
+  },
+  {
+   "name": "POLLCODE",
+   "type": "esriFieldTypeString",
+   "alias": "POLLCODE",
+   "length": 10,
+   "domain": null
+  },
+  {
+   "name": "POLLINGPLACE",
+   "type": "esriFieldTypeString",
+   "alias": "POLLING PLACE",
+   "length": 100,
+   "domain": null
+  },
+  {
+   "name": "COUNTY",
+   "type": "esriFieldTypeString",
+   "alias": "COUNTY NAME",
+   "length": 32,
+   "domain": null
+  },
+  {
+   "name": "COUNTYCODE",
+   "type": "esriFieldTypeString",
+   "alias": "COUNTY CODE",
+   "length": 5,
+   "domain": null
+  },
+  {
+   "name": "SOSPRECINCT",
+   "type": "esriFieldTypeString",
+   "alias": "SOS PRECINCT NAME",
+   "length": 100,
+   "domain": null
+  },
+  {
+   "name": "SOURCE",
+   "type": "esriFieldTypeString",
+   "alias": "DATA SOURCE",
+   "length": 100,
+   "domain": null
+  },
+  {
+   "name": "LAST_UPDATE",
+   "type": "esriFieldTypeDate",
+   "alias": "LAST UPDATE DATE",
+   "length": 8,
+   "domain": null
+  },
+  {
+   "name": "PRECINCT_ID",
+   "type": "esriFieldTypeString",
+   "alias": "SOS PRECINCT ID",
+   "length": 10,
+   "domain": null
+  },
+  {
+   "name": "PRECINCT_CODE",
+   "type": "esriFieldTypeString",
+   "alias": "SOS PRECINCT CODE",
+   "length": 25,
+   "domain": null
+  },
+  {
+   "name": "COUNTY_ID",
+   "type": "esriFieldTypeString",
+   "alias": "COUNTY NUMBER",
+   "length": 2,
+   "domain": null
+  },
+  {
+   "name": "ID_UK",
+   "type": "esriFieldTypeString",
+   "alias": "UNIQUE ID",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "STATEFP20",
+   "type": "esriFieldTypeString",
+   "alias": "STATE CODE",
+   "length": 2,
+   "domain": null
+  },
+  {
+   "name": "COUNTYFP20",
+   "type": "esriFieldTypeString",
+   "alias": "COUNTY FIPS CODE",
+   "length": 3,
+   "domain": null
+  },
+  {
+   "name": "PrecinctName",
+   "type": "esriFieldTypeString",
+   "alias": "SOS Precinct Name",
+   "length": 100,
+   "domain": null
+  },
+  {
+   "name": "Acres",
+   "type": "esriFieldTypeDouble",
+   "alias": "Acres",
+   "domain": null
+  },
+  {
+   "name": "Shape",
+   "type": "esriFieldTypeGeometry",
+   "alias": "Shape",
+   "domain": null
+  },
+  {
+   "name": "AreaSqMi",
+   "type": "esriFieldTypeDouble",
+   "alias": "Square Miles",
+   "domain": null
+  },
+  {
+   "name": "PrecinctNumber",
+   "type": "esriFieldTypeString",
+   "alias": "Precinct Number",
+   "length": 10,
+   "domain": null
+  },
+  {
+   "name": "CntyPN",
+   "type": "esriFieldTypeString",
+   "alias": "County - Precinct",
+   "length": 255,
+   "domain": null
+  },
+  {
+   "name": "Shape_Length",
+   "type": "esriFieldTypeDouble",
+   "alias": "Shape_Length",
+   "domain": null
+  },
+  {
+   "name": "Shape_Area",
+   "type": "esriFieldTypeDouble",
+   "alias": "Shape_Area",
+   "domain": null
+  }
+ ],
+ "geometryField": {
+  "name": "Shape",
+  "type": "esriFieldTypeGeometry",
+  "alias": "Shape"
+ },
+ "indexes": [
+  {
+   "name": "FDO_OBJECTID",
+   "fields": "OBJECTID",
+   "isAscending": true,
+   "isUnique": true,
+   "description": ""
+  },
+  {
+   "name": "FDO_Shape",
+   "fields": "Shape",
+   "isAscending": true,
+   "isUnique": false,
+   "description": ""
+  },
+  {
+   "name": "I134CntyPN",
+   "fields": "CntyPN",
+   "isAscending": true,
+   "isUnique": false,
+   "description": ""
+  }
+ ],
+ "subtypes": [],
+ "relationships": [],
+ "canModifyLayer": true,
+ "canScaleSymbols": false,
+ "hasLabels": false,
+ "capabilities": "Map,Query,Data",
+ "maxRecordCount": 2000,
+ "maxSelectionCount": 2000,
+ "supportsStatistics": true,
+ "supportsExceedsLimitStatistics": true,
+ "supportsAdvancedQueries": true,
+ "supportedQueryFormats": "JSON, geoJSON, PBF",
+ "isDataVersioned": false,
+ "ownershipBasedAccessControlForFeatures": {"allowOthersToQuery": true},
+ "useStandardizedQueries": true,
+ "supportedSpatialRelationships": [
+  "esriSpatialRelIntersects",
+  "esriSpatialRelContains",
+  "esriSpatialRelCrosses",
+  "esriSpatialRelEnvelopeIntersects",
+  "esriSpatialRelIndexIntersects",
+  "esriSpatialRelOverlaps",
+  "esriSpatialRelTouches",
+  "esriSpatialRelWithin",
+  "esriSpatialRelRelation"
+ ],
+ "advancedQueryCapabilities": {
+  "useStandardizedQueries": true,
+  "supportsStatistics": true,
+  "supportsPercentileStatistics": true,
+  "supportsHavingClause": true,
+  "supportsOrderBy": true,
+  "supportsDistinct": true,
+  "supportsCountDistinct": true,
+  "supportsAdvancedQueryRelated": true,
+  "supportsQueryRelatedPagination": true,
+  "supportsPagination": true,
+  "supportsLod": false,
+  "supportsQueryWithLodSR": false,
+  "supportsTrueCurve": true,
+  "supportsQueryWithDatumTransformation": true,
+  "supportsReturningQueryExtent": true,
+  "supportsQueryWithDistance": true,
+  "supportsSqlExpression": true,
+  "supportsTimeRelation": true,
+  "supportsSqlFormat": false,
+  "supportsQueryAnalytic": false,
+  "supportsCurrentUserQueries": true
+ },
+ "supportsDatumTransformation": true,
+ "dateFieldsTimeReference": null,
+ "preferredTimeReference": null,
+ "datesInUnknownTimezone": false,
+ "hasGeometryProperties": true,
+ "geometryProperties": {
+  "shapeAreaFieldName": "Shape_Area",
+  "shapeLengthFieldName": "Shape_Length",
+  "units": "esriMeters",
+  "mapUnits": {"uwkid": 9001}
+ },
+ "hasMetadata": true,
+ "isDataArchived": false,
+ "archivingInfo": {
+  "supportsQueryWithHistoricMoment": false,
+  "startArchivingMoment": -1
+ },
+ "supportsCoordinatesQuantization": true,
+ "supportsDynamicLegends": true
+}

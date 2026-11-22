@@ -1,0 +1,583 @@
+[
+  {
+    "countyFips": "077",
+    "resultPrecinct": "PCT 01",
+    "geometryNumber": "000001",
+    "geometryName": "PRECINCT #1.80",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "077",
+    "resultPrecinct": "PCT 02",
+    "geometryNumber": "000002",
+    "geometryName": "PRECINCT #2.80",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "077",
+    "resultPrecinct": "PCT 03",
+    "geometryNumber": "000003",
+    "geometryName": "PRECINCT #3.78",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "077",
+    "resultPrecinct": "PCT 04",
+    "geometryNumber": "000004",
+    "geometryName": "PRECINCT #4.78",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "077",
+    "resultPrecinct": "PCT 05",
+    "geometryNumber": "000005",
+    "geometryName": "PRECINCT #5.78",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "077",
+    "resultPrecinct": "PCT 06",
+    "geometryNumber": "000006",
+    "geometryName": "PRECINCT #6.78",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "077",
+    "resultPrecinct": "PCT 07",
+    "geometryNumber": "000007",
+    "geometryName": "PRECINCT #7.78",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "077",
+    "resultPrecinct": "PCT 08",
+    "geometryNumber": "000008",
+    "geometryName": "PRECINCT #8.80",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "077",
+    "resultPrecinct": "PCT 10",
+    "geometryNumber": "000010",
+    "geometryName": "PRECINCT #10.80",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "077",
+    "resultPrecinct": "PCT 11",
+    "geometryNumber": "000011",
+    "geometryName": "PRECINCT #11.80",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "077",
+    "resultPrecinct": "PCT 12",
+    "geometryNumber": "000012",
+    "geometryName": "PRECINCT #12.80",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "077",
+    "resultPrecinct": "PCT 14",
+    "geometryNumber": "000014",
+    "geometryName": "PRECINCT #14.80",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "077",
+    "resultPrecinct": "PCT 16",
+    "geometryNumber": "000016",
+    "geometryName": "PRECINCT #16.78",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 07",
+    "geometryNumber": "000007",
+    "geometryName": "PRECINCT 7",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 35",
+    "geometryNumber": "000035",
+    "geometryName": "PRECINCT 35",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 46",
+    "geometryNumber": "000046",
+    "geometryName": "PRECINCT 46",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 41",
+    "geometryNumber": "000041",
+    "geometryName": "PRECINCT 41",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 25",
+    "geometryNumber": "000025",
+    "geometryName": "PRECINCT 25",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 30",
+    "geometryNumber": "000030",
+    "geometryName": "PRECINCT 30",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 19",
+    "geometryNumber": "000019",
+    "geometryName": "PRECINCT 19",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 14",
+    "geometryNumber": "000014",
+    "geometryName": "PRECINCT 14",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 02",
+    "geometryNumber": "000002",
+    "geometryName": "PRECINCT 2",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 01",
+    "geometryNumber": "000001",
+    "geometryName": "PRECINCT 1",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 56",
+    "geometryNumber": "000056",
+    "geometryName": "PRECINCT 56",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 26",
+    "geometryNumber": "000026",
+    "geometryName": "PRECINCT 26",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 27",
+    "geometryNumber": "000027",
+    "geometryName": "PRECINCT 27",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 28",
+    "geometryNumber": "000028",
+    "geometryName": "PRECINCT 28",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 29",
+    "geometryNumber": "000029",
+    "geometryName": "PRECINCT 29",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 42",
+    "geometryNumber": "000042",
+    "geometryName": "PRECINCT 42",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 43",
+    "geometryNumber": "000043",
+    "geometryName": "PRECINCT 43",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 44",
+    "geometryNumber": "000044",
+    "geometryName": "PRECINCT 44",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 45",
+    "geometryNumber": "000045",
+    "geometryName": "PRECINCT 45",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 36",
+    "geometryNumber": "000036",
+    "geometryName": "PRECINCT 36",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 37",
+    "geometryNumber": "000037",
+    "geometryName": "PRECINCT 37",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 38",
+    "geometryNumber": "000038",
+    "geometryName": "PRECINCT 38",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 39",
+    "geometryNumber": "000039",
+    "geometryName": "PRECINCT 39",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 40",
+    "geometryNumber": "000040",
+    "geometryName": "PRECINCT 40",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 54",
+    "geometryNumber": "000054",
+    "geometryName": "PRECINCT 54",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 55",
+    "geometryNumber": "000055",
+    "geometryName": "PRECINCT 55",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 47",
+    "geometryNumber": "000047",
+    "geometryName": "PRECINCT 47",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 48",
+    "geometryNumber": "000048",
+    "geometryName": "PRECINCT 48",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 49",
+    "geometryNumber": "000049",
+    "geometryName": "PRECINCT 49",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 50",
+    "geometryNumber": "000050",
+    "geometryName": "PRECINCT 50",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 51",
+    "geometryNumber": "000051",
+    "geometryName": "PRECINCT 51",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 52",
+    "geometryNumber": "000052",
+    "geometryName": "PRECINCT 52",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 31",
+    "geometryNumber": "000031",
+    "geometryName": "PRECINCT 31",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 32",
+    "geometryNumber": "000032",
+    "geometryName": "PRECINCT 32",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 33",
+    "geometryNumber": "000033",
+    "geometryName": "PRECINCT 33",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 20",
+    "geometryNumber": "000020",
+    "geometryName": "PRECINCT 20",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 21",
+    "geometryNumber": "000021",
+    "geometryName": "PRECINCT 21",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 22",
+    "geometryNumber": "000022",
+    "geometryName": "PRECINCT 22",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 09",
+    "geometryNumber": "000009",
+    "geometryName": "PRECINCT 9",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 10",
+    "geometryNumber": "000010",
+    "geometryName": "PRECINCT 10",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 11",
+    "geometryNumber": "000011",
+    "geometryName": "PRECINCT 11",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 12",
+    "geometryNumber": "000012",
+    "geometryName": "PRECINCT 12",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 13",
+    "geometryNumber": "000013",
+    "geometryName": "PRECINCT 13",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 15",
+    "geometryNumber": "000015",
+    "geometryName": "PRECINCT 15",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 16",
+    "geometryNumber": "000016",
+    "geometryName": "PRECINCT 16",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 17",
+    "geometryNumber": "000017",
+    "geometryName": "PRECINCT 17",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 18",
+    "geometryNumber": "000018",
+    "geometryName": "PRECINCT 18",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 03",
+    "geometryNumber": "000003",
+    "geometryName": "PRECINCT 3",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 04",
+    "geometryNumber": "000004",
+    "geometryName": "PRECINCT 4",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 05",
+    "geometryNumber": "000005",
+    "geometryName": "PRECINCT 5",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 06",
+    "geometryNumber": "000006",
+    "geometryName": "PRECINCT 6",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 08",
+    "geometryNumber": "000008",
+    "geometryName": "PRECINCT 8",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 34",
+    "geometryNumber": "000034",
+    "geometryName": "PRECINCT 34",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 23",
+    "geometryNumber": "000023",
+    "geometryName": "PRECINCT 23",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 53",
+    "geometryNumber": "000053",
+    "geometryName": "PRECINCT 53",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "097",
+    "resultPrecinct": "PCT 05",
+    "geometryNumber": "000005",
+    "geometryName": "PRECINCT 5",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "097",
+    "resultPrecinct": "PCT 04",
+    "geometryNumber": "000004",
+    "geometryName": "PRECINCT 4",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "097",
+    "resultPrecinct": "PCT 02",
+    "geometryNumber": "000002",
+    "geometryName": "PRECINCT 2",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "049",
+    "resultPrecinct": "PRECINCT 9",
+    "geometryNumber": "000009",
+    "geometryName": "PRECINCT 09",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "049",
+    "resultPrecinct": "PRECINCT 6",
+    "geometryNumber": "000006",
+    "geometryName": "PRECINCT 06",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "049",
+    "resultPrecinct": "PRECINCT 2",
+    "geometryNumber": "000002",
+    "geometryName": "PRECINCT 02",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "049",
+    "resultPrecinct": "PRECINCT 1",
+    "geometryNumber": "000001",
+    "geometryName": "PRECINCT 01",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "049",
+    "resultPrecinct": "PRECINCT 4",
+    "geometryNumber": "000004",
+    "geometryName": "PRECINCT 04",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "049",
+    "resultPrecinct": "PRECINCT 3",
+    "geometryNumber": "000003",
+    "geometryName": "PRECINCT 03",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "049",
+    "resultPrecinct": "PRECINCT 5",
+    "geometryNumber": "000005",
+    "geometryName": "PRECINCT 05",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "049",
+    "resultPrecinct": "PRECINCT 8",
+    "geometryNumber": "000008",
+    "geometryName": "PRECINCT 08",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "049",
+    "resultPrecinct": "PRECINCT 7",
+    "geometryNumber": "000007",
+    "geometryName": "PRECINCT 07",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "097",
+    "resultPrecinct": "PCT 03",
+    "geometryNumber": "000003",
+    "geometryName": "PRECINCT 3",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "029",
+    "resultPrecinct": "PCT 24",
+    "geometryNumber": "000024",
+    "geometryName": "PRECINCT 24",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  },
+  {
+    "countyFips": "097",
+    "resultPrecinct": "PCT 01",
+    "geometryNumber": "000001",
+    "geometryName": "PRECINCT 1",
+    "reason": "Explicit county-scoped number match to MSL NUMBER; abbreviation and padding differ. Powell suffix is historical district annotation; district eligibility validated separately."
+  }
+]
