@@ -1,0 +1,43 @@
+# Interface and performance revision
+
+## Sidebar behavior
+
+The initial card shows **Montana totals** for the selected contest, calculated from independent county totals, including unmapped precinct votes. For district contests it is labeled contest-wide instead of implying every Montana voter was eligible.
+
+At overview scale, hovering a county temporarily previews its county totals; leaving restores the pinned selection or Montana totals. Clicking/tapping a county pins it. The county dropdown provides the same keyboard path. At close zoom, clicking a precinct shows its record. Explicitly choosing a precinct in the native control also opens it at any map zoom. Zooming back out changes a pinned precinct's card to its county totals. Clearing selection returns to Montana totals. Every scope updates on contest changes without moving the camera.
+
+The county/precinct cutoff remains zoom 6 for map viewports wider than 600px, otherwise 4.5. Higher map zoom numbers mean a closer precinct view; “overview” here means the view of the whole state. County summaries never replace the precinct choropleth.
+
+## Less work during interaction
+
+The earlier implementation queried geographic features, reset outline filters and rebuilt the entire tooltip table on every mousemove. The revised map coalesces moves into one callback per animation frame, changes outline filters only when the geographic target changes and reuses tooltip content for the same target/contest. County hit-testing at overview uses the county layer directly. The sidebar changes only when the hovered county changes. County/statewide calculations and number formatting are cached.
+
+Precinct highlights now filter to the relevant feature instead of running an opacity-zero outline over every precinct. Worker GeoJSON contains only the properties required for rendering; full source identifiers/audit fields remain in the published files. Sources use a smaller tile buffer (16 pixels) and stop generating new source tiles above zoom 12, overscaling to the existing maximum zoom 14. No source votes or published geographic coordinates were changed.
+
+The default contest starts downloading as soon as its index arrives, alongside geometry. Congressional and PSC polygons load only when a relevant contest is first selected, then remain cached. A late outline request cannot overwrite the current race filter or results. Approximately 1.8 MB of uncompressed district geometry is deferred from the initial request set (exact sizes are determined by current artifacts).
+
+Before/after local profiles are in `performance-before.json` and `performance-after.json`. With 60 same-feature mousemove events in a burst, the repeated geographic queries and table rebuilds fall from 60 each to 1 each. These are local Chromium fixture measurements, not a guarantee for all devices or networks. The profile waits for the initial map to finish drawing; first-load timings remain sensitive to caches and browser startup.
+
+Reproduce using the local dev server with a fixture token, and a separate terminal:
+
+```sh
+VITE_MAPBOX_TOKEN=pk.local-test-placeholder npm run dev -- --port 4175 --strictPort
+node scripts/profile-interaction.mjs docs/performance-before.json --baseline
+node scripts/profile-interaction.mjs docs/performance-after.json
+```
+
+Baseline mode reads commit `3c8be3d` through Git without changing the checkout. The profiler substitutes a local style and never sends the placeholder token to Mapbox. Dev serves large JSON without the production CDN's compression/cache behavior, so publication may improve loading; the interaction fixes apply in both development and production.
+
+## Editorial color changes
+
+Margin thresholds and 60% fill opacity are unchanged. Independent candidates now use a purple ramp anchored at **#6e5cb6**, and Libertarians a gold ramp anchored at **#d8a627**. The requested base is the 20–<30-point margin bin; lighter bins tint toward white, stronger bins darken. All legend, map and result-table colors share the same configuration in `src/election/colors.js`.
+
+Reservation boundaries use **#075b60** deep teal, a dashed stroke and a white casing. The line pattern and casing distinguish reservations from candidate fills and the county/state/contest outlines. The legend reproduces the treatment. These are deliberate editorial changes from the original notebook palette.
+
+## Boundary review
+
+See [boundary-review.md](boundary-review.md) for each affected county, precinct, source district, conflicting MSL field and the precise evidence needed to resolve it. No review flags were bypassed during this interface revision.
+
+The local before/after burst profile recorded about 59.4 ms versus 35.9 ms through the next two animation frames. This is a narrow interaction check; the after profile's initial-load time was longer in that individual run, so no overall startup-speed claim is made. The deterministic loading improvement is deferring 1,765,021 bytes (about 14% of the initial uncompressed project-data request set). A token-enabled local render benchmark also showed a median feature-state color update of about 17 ms in the revised renderer, versus about 65.9 ms in the prior recorded run; results vary by device/load.
+
+Verification: 25 unit/deployment tests and 30 Playwright tests passed after the revision. Updated desktop/mobile, statewide and county screenshots are in `docs/screenshots/`. The local static build and read-only deployment plan were regenerated; no deployment occurred.

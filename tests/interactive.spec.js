@@ -13,7 +13,7 @@ const race = (id) => index.races.find((r) => r.id === id);
 const readResults = (id) =>
   JSON.parse(readFileSync(`public/data/results/${id}.json`, "utf8"));
 async function fixture(page) {
-  await page.route("**/src/map.js", async (route) => {
+  await page.route("**/src/map.js*", async (route) => {
     const response = await route.fetch();
     const body = (await response.text())
       .replace(
@@ -271,7 +271,7 @@ test("keyboard selection, dismissal, search and map navigation are accessible", 
   await page.locator("#details").focus();
   await page.keyboard.press("Escape");
   await expect(page.locator("#close-details")).toBeHidden();
-  await expect(page.locator("#precinct")).toBeFocused();
+  await expect(page.locator("#county")).toBeFocused();
   const before = await page.evaluate(() => window.__testMap.getCenter().lng);
   await page.locator(".mapboxgl-canvas").focus();
   await page.keyboard.press("ArrowRight");
@@ -292,7 +292,7 @@ test("invalid and missing data produce useful errors without old result counts",
   );
   await page.locator("#race").selectOption("ci-132");
   await expect(page.locator("#status")).toContainText("Invalid results");
-  await expect(page.locator("#details")).toContainText("results unavailable");
+  await expect(page.locator("#details")).toContainText(/results unavailable/i);
   await expect(page.locator("#details")).not.toContainText("KURT ALME");
   await page.route("**/data/results/ci-133.json", (route) =>
     route.fulfill({ status: 404, body: "missing" }),
@@ -577,4 +577,134 @@ test("article-width iframe demonstration retains usable controls without horizon
     .evaluate((e) => e.clientHeight);
   const content = await frame.locator("html").evaluate((e) => e.scrollHeight);
   expect(content).toBeLessThanOrEqual(allocated);
+});
+
+test("sidebar starts with statewide totals including unmapped votes, selects counties and clears to statewide", async ({
+  page,
+}) => {
+  await openMap(page);
+  await expect(page.locator("#details-label")).toHaveText("Statewide results");
+  await expect(page.locator("#details h2")).toHaveText("Montana totals");
+  await expect(page.locator("#details")).toContainText(
+    "489,269 candidate votes",
+  );
+  await page.screenshot({path:"docs/screenshots/election-statewide.png",fullPage:true});
+  await page.locator("#county").selectOption("009");
+  await expect(page.locator("#details h2")).toHaveText("Carbon County");
+  const total = calculate(senate.counties["009"].votes).totalCandidateVotes;
+  await expect(page.locator("#details")).toContainText(
+    `${total.toLocaleString("en-US")} candidate votes`,
+  );
+  await page.screenshot({path:"docs/screenshots/election-county.png",fullPage:true});
+  await change(page, "ci-132");
+  await expect(page.locator("#details h2")).toHaveText("Carbon County");
+  await expect(page.locator("#details")).toContainText("CI-132");
+  await page.locator("#close-details").click();
+  await expect(page.locator("#details h2")).toHaveText("Montana totals");
+  await expect(page.locator("#details")).toContainText(
+    "481,028 candidate votes",
+  );
+});
+
+test("overview hover previews county results in the sidebar and leaving restores statewide totals", async ({
+  page,
+}) => {
+  await openMap(page);
+  const point = await visiblePoint(page);
+  const bounds = await page.locator("#map").boundingBox();
+  await page.mouse.move(bounds.x + point.x, bounds.y + point.y);
+  await expect(page.locator("#details-label")).toHaveText("County results");
+  await expect(page.locator("#details h2")).toContainText("County");
+  await page.mouse.move(1, 1);
+  await expect(page.locator("#details h2")).toHaveText("Montana totals");
+});
+
+test("zooming out from a selected precinct shows its county totals", async ({
+  page,
+}) => {
+  await openMap(page);
+  await page.evaluate(() =>
+    window.__testMap.jumpTo({ center: [-109.3, 47.2], zoom: 7 }),
+  );
+  await select(page, "30005-000001");
+  await expect(page.locator("#details-label")).toHaveText("Precinct results");
+  await page.evaluate(() => window.__testMap.jumpTo({ zoom: 4 }));
+  await expect(page.locator("#details-label")).toHaveText("County results");
+  await expect(page.locator("#details h2")).toHaveText("Blaine County");
+  await expect(page.locator("#details")).toContainText(
+    `${calculate(senate.counties["005"].votes).totalCandidateVotes.toLocaleString("en-US")} candidate votes`,
+  );
+});
+
+test("district geography loads only for relevant contests and reservation outlines use a contrasting casing", async ({
+  page,
+}) => {
+  const loaded = [];
+  page.on("request", (r) => loaded.push(new URL(r.url()).pathname));
+  await openMap(page);
+  expect(
+    loaded.some(
+      (p) => p.endsWith("/districts.geojson") || p.endsWith("/psc.geojson"),
+    ),
+  ).toBe(false);
+  await change(page, "us-house-west");
+  await expect
+    .poll(() => loaded.some((p) => p.endsWith("/districts.geojson")))
+    .toBe(true);
+  expect(loaded.some((p) => p.endsWith("/psc.geojson"))).toBe(false);
+  expect(
+    await page.evaluate(() =>
+      window.__testMap.getPaintProperty("reservation-boundaries", "line-color"),
+    ),
+  ).toBe("#075b60");
+  expect(
+    await page.evaluate(() =>
+      window.__testMap.getPaintProperty(
+        "reservation-boundary-casing",
+        "line-color",
+      ),
+    ),
+  ).toBe("#ffffff");
+});
+
+test("same-feature hover events are coalesced and tooltip content is reused", async ({
+  page,
+}) => {
+  await openMap(page);
+  const counts = await page.evaluate(async () => {
+    const map = window.__testMap;
+    let queries = 0;
+    const query = map.queryRenderedFeatures.bind(map);
+    map.queryRenderedFeatures = (...args) => {
+      queries++;
+      return query(...args);
+    };
+    let mutations = 0;
+    const observer = new MutationObserver((records) => {
+      mutations += records.filter(
+        (r) => r.target.id === "tooltip" && r.addedNodes.length,
+      ).length;
+    });
+    observer.observe(document.querySelector("#tooltip"), { childList: true });
+    for (let i = 0; i < 60; i++)
+      map.fire("mousemove", {
+        point: map.project([-109.3 + i / 100000, 47.2]),
+      });
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve)),
+    );
+    const first = mutations;
+    for (let i = 0; i < 10; i++)
+      map.fire("mousemove", {
+        point: map.project([-109.3 + i / 100000, 47.2]),
+      });
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve)),
+    );
+    observer.disconnect();
+    return { queries, first, mutations };
+  });
+  expect(counts.queries).toBeLessThanOrEqual(2);
+  expect(counts.first).toBeGreaterThan(0);
+  expect(counts.mutations).toBe(counts.first);
 });

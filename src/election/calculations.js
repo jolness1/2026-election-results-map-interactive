@@ -49,3 +49,18 @@ export function calculate(votes) {
     })),
   };
 }
+
+// Sum independent county totals, including precincts that could not be mapped.
+export function aggregateVotes(records) {
+  const totals = new Map();
+  for (const record of records)
+    for (const vote of record.votes) {
+      totals.set(
+        vote.candidateId,
+        (totals.get(vote.candidateId) || 0) + voteCount(vote.votes),
+      );
+    }
+  return calculate(
+    [...totals].map(([candidateId, votes]) => ({ candidateId, votes })),
+  );
+}

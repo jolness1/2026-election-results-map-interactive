@@ -1,6 +1,7 @@
 import { calculate } from "../election/calculations.js";
 import { palettes } from "../election/colors.js";
-export const number = (n) => new Intl.NumberFormat("en-US").format(n);
+const numberFormatter = new Intl.NumberFormat("en-US");
+export const number = (n) => numberFormatter.format(n);
 export const percent = (n) => (n == null ? "—" : `${(n * 100).toFixed(1)}%`);
 export const messages = {
   missing:
@@ -31,7 +32,13 @@ export function presentation(record, feature, race) {
 }
 export function resultContent(
   container,
-  { title, race, result, county = false },
+  {
+    title,
+    race,
+    result,
+    county = false,
+    scope = county ? "County" : "Precinct",
+  },
 ) {
   container.replaceChildren();
   const h = document.createElement("h2");
@@ -54,7 +61,7 @@ export function resultContent(
   if (result.totalCandidateVotes != null) {
     const table = document.createElement("table");
     const caption = document.createElement("caption");
-    caption.textContent = `${county ? "County" : "Precinct"} candidate votes`;
+    caption.textContent = `${scope} candidate votes`;
     table.append(caption);
     const head = document.createElement("thead");
     const tr = document.createElement("tr");

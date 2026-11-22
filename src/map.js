@@ -1,23 +1,36 @@
 import mapboxgl from "mapbox-gl";
 import { config } from "./config.js";
-import { states } from "./election/colors.js";
+import { states, reservationStyle } from "./election/colors.js";
+import { fetchJSON } from "./data/load.js";
+import { validateBoundaries } from "./data.js";
+const empty = () => ({ type: "FeatureCollection", features: [] });
 
 export function createElectionMap({
   token,
   geography,
   onSelect,
+  onSelectCounty,
+  onScaleChange,
   onHover,
   onStatus,
 }) {
   const stage = document.querySelector(".map-viewport");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const canHover = matchMedia("(hover: hover)");
   let ready = false,
     settled = false,
     selected = null,
-    hovered = null,
-    overview = true,
+    selectedCounty = null,
+    hoveredKey = null;
+  let overview = true,
     colors = new Map(),
-    race = null;
+    race = null,
+    hoverFrame = 0,
+    pendingPoint = null;
+  const appliedColors = new Map(),
+    boundaryLoads = new Map();
+  const cutoff = () => (stage.clientWidth > 600 ? 6 : 4.5);
+  const scale = () => (map.getZoom() < cutoff() ? "county" : "precinct");
   const map = new mapboxgl.Map({
     container: "map",
     accessToken: token,
@@ -45,12 +58,12 @@ export function createElectionMap({
     .getCanvas()
     .setAttribute(
       "aria-label",
-      "Montana election map. Arrow keys pan; plus and minus zoom. County and precinct controls below provide a keyboard alternative.",
+      "Montana election map. Arrow keys pan; plus and minus zoom. Select a county at overview or a precinct when zoomed in. County and precinct controls below provide a keyboard alternative.",
     );
   const timer = setTimeout(() => {
     if (!settled)
       onStatus(
-        "The map is taking longer than expected. Check your connection and Mapbox token. Results remain available in the controls below.",
+        "The map is taking longer than expected. Check your connection and Mapbox token. Text results remain available below.",
       );
   }, 15000);
   map.on("error", () =>
@@ -58,15 +71,39 @@ export function createElectionMap({
       "Map content could not load. Check the connection and VITE_MAPBOX_TOKEN configuration. Text results remain available below.",
     ),
   );
-  function setState(id, state) {
-    if (ready && id) map.setFeatureState({ source: "precincts", id }, state);
+  function filter(id, property, value) {
+    map.setFilter(id, ["==", ["get", property], value || ""]);
   }
   function clearHover() {
-    if (hovered) setState(hovered, { hover: false });
-    hovered = null;
-    if (ready) map.setFilter("county-hover", ["==", ["get", "FIPS"], ""]);
+    cancelAnimationFrame(hoverFrame);
+    hoverFrame = 0;
+    pendingPoint = null;
+    if (ready && hoveredKey) {
+      filter("precinct-hover", "id", "");
+      filter("county-hover", "FIPS", "");
+    }
+    hoveredKey = null;
     map.getCanvas().style.cursor = "";
     onHover(null);
+  }
+  function loadBoundary(name) {
+    if (!boundaryLoads.has(name))
+      boundaryLoads.set(
+        name,
+        fetchJSON(`${name}.geojson`)
+          .then(validateBoundaries)
+          .then((data) => {
+            // A late outline load never changes the selected contest or its filter.
+            if (!destroyed) map.getSource(name)?.setData(data);
+          })
+          .catch(() => {
+            boundaryLoads.delete(name);
+            if (!destroyed)
+              onStatus(
+                "The selected contest boundary could not load. Results remain available.",
+              );
+          }),
+      );
   }
   function borders() {
     if (!ready) return;
@@ -76,35 +113,79 @@ export function createElectionMap({
         : race?.id === "us-house-east"
           ? "2"
           : "";
-    map.setFilter("contest-congress-outline", [
-      "==",
-      ["get", "DistrictNumber"],
-      congress,
-    ]);
-    map.setFilter("contest-psc-outline", [
-      "==",
-      ["get", "DistrictNumber"],
-      race?.id.startsWith("psc-") ? race.id.slice(4) : "",
-    ]);
+    const psc = race?.id.startsWith("psc-") ? race.id.slice(4) : "";
+    filter("contest-congress-outline", "DistrictNumber", congress);
+    filter("contest-psc-outline", "DistrictNumber", psc);
+    if (congress) loadBoundary("districts");
+    if (psc) loadBoundary("psc");
   }
   function applyColors() {
     if (!ready) return;
-    for (const f of geography.precincts.features)
-      setState(f.id, { color: colors.get(f.id) || states.missing });
+    for (const f of geography.precincts.features) {
+      const color = colors.get(f.id) || states.missing;
+      if (appliedColors.get(f.id) !== color) {
+        map.setFeatureState({ source: "precincts", id: f.id }, { color });
+        appliedColors.set(f.id, color);
+      }
+    }
     borders();
   }
+  function hit(point) {
+    const kind = scale();
+    const f = map.queryRenderedFeatures(point, {
+      layers: [kind === "county" ? "county-hit-areas" : "precinct-fills"],
+    })[0];
+    return f
+      ? { kind, id: kind === "county" ? f.properties.FIPS : f.id, point }
+      : null;
+  }
+  function renderHover() {
+    hoverFrame = 0;
+    if (!pendingPoint || map.isMoving() || !canHover.matches) return;
+    const info = hit(pendingPoint);
+    if (!info) {
+      clearHover();
+      return;
+    }
+    const key = `${info.kind}:${info.id}`;
+    if (key !== hoveredKey) {
+      filter("precinct-hover", "id", info.kind === "precinct" ? info.id : "");
+      filter("county-hover", "FIPS", info.kind === "county" ? info.id : "");
+      hoveredKey = key;
+    }
+    map.getCanvas().style.cursor = "pointer";
+    onHover(info);
+  }
   map.on("load", () => {
-    // Keep geographic labels and water; suppress competing transport/POI detail.
-    for (const layer of map.getStyle().layers || []) {
+    for (const layer of map.getStyle().layers || [])
       if (/road|bridge|tunnel|poi|transit|airport|building/i.test(layer.id))
         map.setLayoutProperty(layer.id, "visibility", "none");
-    }
-    for (const [name, data] of Object.entries(geography))
+    for (const [name, data] of Object.entries({
+      ...geography,
+      districts: empty(),
+      psc: empty(),
+    })) {
+      // Keep complete audit properties in published files; send only render keys to the tile worker.
+      const compact = {
+        ...data,
+        features: data.features.map((f) => ({
+          ...f,
+          properties:
+            name === "precincts"
+              ? { id: f.id, countyFips: f.properties.countyFips }
+              : name === "counties"
+                ? { FIPS: f.properties.FIPS }
+                : f.properties,
+        })),
+      };
       map.addSource(name, {
         type: "geojson",
-        data,
+        data: compact,
+        buffer: 16,
+        maxzoom: 12,
         ...(name === "precincts" ? { promoteId: "id" } : {}),
       });
+    }
     const before = map
       .getStyle()
       .layers.find(
@@ -139,35 +220,23 @@ export function createElectionMap({
         ],
       },
     });
+    // Filter highlights to the actual feature instead of drawing every vertex with zero opacity.
+    for (const [id, width] of [
+      ["precinct-hover", 2],
+      ["precinct-selected", 3],
+    ])
+      add({
+        id,
+        type: "line",
+        source: "precincts",
+        filter: ["==", ["get", "id"], ""],
+        paint: { "line-color": "#111111", "line-width": width },
+      });
     add({
-      id: "precinct-hover",
-      type: "line",
-      source: "precincts",
-      paint: {
-        "line-color": "#111111",
-        "line-width": 2,
-        "line-opacity": [
-          "case",
-          ["boolean", ["feature-state", "hover"], false],
-          1,
-          0,
-        ],
-      },
-    });
-    add({
-      id: "precinct-selected",
-      type: "line",
-      source: "precincts",
-      paint: {
-        "line-color": "#111111",
-        "line-width": 3,
-        "line-opacity": [
-          "case",
-          ["boolean", ["feature-state", "selected"], false],
-          1,
-          0,
-        ],
-      },
+      id: "county-hit-areas",
+      type: "fill",
+      source: "counties",
+      paint: { "fill-opacity": 0, "fill-color": "#ffffff" },
     });
     add({
       id: "county-boundaries",
@@ -175,18 +244,35 @@ export function createElectionMap({
       source: "counties",
       paint: { "line-color": "#ffffff", "line-width": 1 },
     });
+    for (const id of ["county-hover", "county-selected"])
+      add({
+        id,
+        type: "line",
+        source: "counties",
+        filter: ["==", ["get", "FIPS"], ""],
+        paint: {
+          "line-color": "#111111",
+          "line-width": id === "county-selected" ? 3 : 2,
+        },
+      });
     add({
-      id: "county-hover",
+      id: "reservation-boundary-casing",
       type: "line",
-      source: "counties",
-      filter: ["==", ["get", "FIPS"], ""],
-      paint: { "line-color": "#111111", "line-width": 2 },
+      source: "reservations",
+      paint: {
+        "line-color": reservationStyle.casing,
+        "line-width": reservationStyle.width + 2,
+      },
     });
     add({
       id: "reservation-boundaries",
       type: "line",
       source: "reservations",
-      paint: { "line-color": "#e6ab02", "line-width": 1.5 },
+      paint: {
+        "line-color": reservationStyle.color,
+        "line-width": reservationStyle.width,
+        "line-dasharray": reservationStyle.dash,
+      },
     });
     add({
       id: "state-boundary",
@@ -207,42 +293,25 @@ export function createElectionMap({
       });
     ready = true;
     applyColors();
-    if (selected) setState(selected, { selected: true });
+    select(selected);
+    selectCounty(selectedCounty);
+    onScaleChange?.(scale());
     map.once("idle", () => {
       settled = true;
       clearTimeout(timer);
       onStatus("");
     });
-    map.on("click", "precinct-fills", (e) => {
+    map.on("click", (e) => {
+      const info = hit(e.point);
       clearHover();
-      if (e.features[0]) onSelect(e.features[0].id, map.getCanvas());
+      if (!info) return;
+      if (info.kind === "county") onSelectCounty(info.id, map.getCanvas());
+      else onSelect(info.id, map.getCanvas());
     });
     map.on("mousemove", (e) => {
-      if (map.isMoving() || !matchMedia("(hover: hover)").matches) return;
-      const cutoff = stage.clientWidth > 600 ? 6 : 4.5;
-      const precinct = map.queryRenderedFeatures(e.point, {
-        layers: ["precinct-fills"],
-      })[0];
-      if (!precinct) {
-        clearHover();
-        return;
-      }
-      if (map.getZoom() < cutoff) {
-        if (hovered) setState(hovered, { hover: false });
-        hovered = null;
-        const county = precinct.properties.countyFips;
-        map.setFilter("county-hover", ["==", ["get", "FIPS"], county]);
-        onHover({ kind: "county", id: county, point: e.point });
-      } else {
-        map.setFilter("county-hover", ["==", ["get", "FIPS"], ""]);
-        if (hovered !== precinct.id) {
-          setState(hovered, { hover: false });
-          hovered = precinct.id;
-          setState(hovered, { hover: true });
-        }
-        onHover({ kind: "precinct", id: precinct.id, point: e.point });
-      }
-      map.getCanvas().style.cursor = "pointer";
+      if (!canHover.matches || map.isMoving()) return;
+      pendingPoint = e.point;
+      if (!hoverFrame) hoverFrame = requestAnimationFrame(renderHover);
     });
   });
   map.getCanvas().addEventListener("mouseleave", clearHover);
@@ -250,6 +319,17 @@ export function createElectionMap({
     clearHover();
     if (e.originalEvent) overview = false;
   });
+  map.on("zoomend", () => {
+    if (ready) onScaleChange?.(scale());
+  });
+  function select(id) {
+    selected = id;
+    if (ready) filter("precinct-selected", "id", id);
+  }
+  function selectCounty(id) {
+    selectedCounty = id;
+    if (ready) filter("county-selected", "FIPS", id);
+  }
   function resetView() {
     overview = true;
     map.fitBounds(config.bounds, {
@@ -258,14 +338,23 @@ export function createElectionMap({
       retainPadding: false,
     });
   }
+  let resizeFrame = 0,
+    destroyed = false;
   const observer = new ResizeObserver(() => {
-    map.resize();
-    if (ready && overview)
-      map.fitBounds(config.bounds, {
-        padding: stage.clientWidth < 400 ? 12 : 24,
-        duration: 0,
-        retainPadding: false,
-      });
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(() => {
+      if (destroyed) return;
+      map.resize();
+      if (ready) {
+        if (overview)
+          map.fitBounds(config.bounds, {
+            padding: stage.clientWidth < 400 ? 12 : 24,
+            duration: 0,
+            retainPadding: false,
+          });
+        onScaleChange?.(scale());
+      }
+    });
   });
   observer.observe(stage);
   return {
@@ -275,14 +364,14 @@ export function createElectionMap({
       clearHover();
       applyColors();
     },
-    select(id) {
-      setState(selected, { selected: false });
-      selected = id;
-      setState(selected, { selected: true });
-    },
+    select,
+    selectCounty,
     resetView,
     destroy() {
+      destroyed = true;
       clearTimeout(timer);
+      cancelAnimationFrame(hoverFrame);
+      cancelAnimationFrame(resizeFrame);
       observer.disconnect();
       map.remove();
     },

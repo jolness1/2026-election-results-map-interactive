@@ -2,6 +2,8 @@ M	.gitignore
 M	README.md
 M	deployment/newspack-embed.html
 M	deployment/target.json
+A	docs/boundary-review.md
+A	docs/changed-files.txt
 A	docs/data-audit.md
 A	docs/deployment-plan.txt
 A	docs/deployment.md
@@ -10,17 +12,22 @@ A	docs/editorial-spot-checks.md
 A	docs/geometry-spatial-audit.json
 A	docs/handoff.md
 A	docs/input-summary.json
+A	docs/interface-updates.md
 A	docs/methodology.md
 A	docs/notebook-metric-verification.json
 A	docs/observable-1200.png
 A	docs/observable-390.png
 A	docs/observable-map-1200.png
 A	docs/observable-map-390.png
+A	docs/performance-after.json
+A	docs/performance-before.json
 A	docs/rendering-benchmark.json
 A	docs/screenshots/election-1200.png
 A	docs/screenshots/election-320.png
 A	docs/screenshots/election-390.png
 A	docs/screenshots/election-760.png
+A	docs/screenshots/election-county.png
+A	docs/screenshots/election-statewide.png
 A	docs/screenshots/nested-production.png
 A	docs/source-audit.md
 M	index.html
@@ -323,6 +330,7 @@ D	scripts/import-captions.test.mjs
 D	scripts/import-photos.mjs
 D	scripts/import-photos.test.mjs
 A	scripts/prepare-geometry.mjs
+A	scripts/profile-interaction.mjs
 A	scripts/validate-election-data.mjs
 A	sources/election/2026-general-legislative-vote-counts.csv
 A	sources/election/2026-general-statewide-vote-counts.csv
@@ -375,4 +383,3 @@ D	tests/fixtures/people.geojson
 D	tests/fixtures/people.js
 M	tests/interactive.spec.js
 M	tests/serve-build.js
-A	docs/changed-files.txt

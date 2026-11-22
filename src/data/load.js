@@ -56,8 +56,13 @@ export function validateResults(data, race, precinctIds) {
   }
   return data;
 }
-export function resultLoader(precinctIds) {
+export function resultLoader(precinctIds, initial = null) {
   const cache = new Map();
+  if (initial)
+    cache.set(
+      initial.race.id,
+      Promise.resolve(validateResults(initial.data, initial.race, precinctIds)),
+    );
   return (race) => {
     if (!cache.has(race.id))
       cache.set(

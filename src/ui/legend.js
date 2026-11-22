@@ -1,4 +1,9 @@
-import { palettes, binLabels, states } from "../election/colors.js";
+import {
+  palettes,
+  binLabels,
+  states,
+  reservationStyle,
+} from "../election/colors.js";
 import { calculate } from "../election/calculations.js";
 import { percent } from "./results.js";
 export function renderLegend(container, race, data) {
@@ -72,6 +77,7 @@ export function renderLegend(container, race, data) {
   const reservation = document.createElement("span");
   reservation.textContent = "Reservation boundary";
   reservation.className = "reservation-key";
+  reservation.style.setProperty("--reservation-color", reservationStyle.color);
   keys.append(reservation);
   container.append(keys);
 }

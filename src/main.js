@@ -3,7 +3,7 @@ import "./style.css";
 import { config } from "./config.js";
 import { fetchJSON, validateIndex, resultLoader } from "./data/load.js";
 import { validateBoundaries, validatePrecincts } from "./data.js";
-import { calculate } from "./election/calculations.js";
+import { calculate, aggregateVotes } from "./election/calculations.js";
 import { colorFor, states } from "./election/colors.js";
 import { renderLegend } from "./ui/legend.js";
 import { resultContent, presentation } from "./ui/results.js";
@@ -16,6 +16,12 @@ let electionMap,
   currentRace,
   currentData,
   selectedId = null,
+  selectedCounty = null,
+  hoveredCounty = null,
+  detailMode = "county",
+  explicitPrecinct = false,
+  summaries = new Map(),
+  tooltipKey = null,
   revision = 0,
   selectionOrigin;
 const announce = (text) => {
@@ -62,49 +68,113 @@ function renderRaceOptions(query = "") {
 function titleFor(feature) {
   return `${feature.properties.county} County · ${feature.properties.resultPrecinct || feature.properties.name}`;
 }
+function countyName(id) {
+  const county = geography?.counties.features.find(
+    (f) => f.properties.FIPS === id,
+  );
+  return county?.properties.NAMELABEL || county?.properties.NAME || "Unknown";
+}
 function renderDetails() {
-  if (!selectedId) return;
-  const f = features.get(selectedId);
+  if (!currentRace) return;
+  const showPrecinct =
+    selectedId && (detailMode === "precinct" || explicitPrecinct);
+  const county = showPrecinct
+    ? null
+    : hoveredCounty ||
+      selectedCounty ||
+      (selectedId ? features.get(selectedId).properties.countyFips : null);
+  const scope = showPrecinct
+    ? "Precinct"
+    : county
+      ? "County"
+      : currentRace.jurisdictionCounties.length === 56
+        ? "Statewide"
+        : "Contest-wide";
+  const title = showPrecinct
+    ? titleFor(features.get(selectedId))
+    : county
+      ? `${countyName(county)} County`
+      : "Montana totals";
+  $("#details-label").textContent = `${scope} results`;
+  $("#close-details").hidden = !(selectedId || selectedCounty);
   const container = $("#details");
   if (!currentData) {
     container.replaceChildren();
     const h = document.createElement("h2");
-    h.textContent = titleFor(f);
+    h.textContent = title;
     const p = document.createElement("p");
     p.textContent = `Loading ${currentRace.label}…`;
     container.append(h, p);
     return;
   }
-  resultContent(container, {
-    title: titleFor(f),
-    race: currentRace,
-    result: presentation(currentData.records[selectedId], f, currentRace),
-  });
+  const result = showPrecinct
+    ? presentation(
+        currentData.records[selectedId],
+        features.get(selectedId),
+        currentRace,
+      )
+    : summaries.get(county || "statewide") || calculate(null);
+  resultContent(container, { title, race: currentRace, result, scope });
+}
+function updateSelectionOutline() {
+  const precinct =
+    selectedId && (detailMode === "precinct" || explicitPrecinct);
+  electionMap?.select(precinct ? selectedId : null);
+  electionMap?.selectCounty(
+    precinct
+      ? null
+      : selectedCounty ||
+          (selectedId ? features.get(selectedId).properties.countyFips : null),
+  );
 }
 function selectPrecinct(id, origin) {
   if (!features.has(id)) return;
   selectedId = id;
+  selectedCounty = null;
+  hoveredCounty = null;
+  explicitPrecinct = true;
   selectionOrigin = origin || $("#precinct");
   const f = features.get(id);
   $("#county").value = f.properties.countyFips;
   populatePrecincts();
   $("#precinct").value = id;
-  $("#close-details").hidden = false;
-  electionMap?.select(id);
+  updateSelectionOutline();
   renderDetails();
   announce(
-    `${titleFor(f)} selected. ${currentRace.label} results are below the map.`,
+    `${titleFor(f)} selected. ${currentRace.label} precinct results are available.`,
+  );
+}
+function selectCounty(id, origin) {
+  selectedId = null;
+  selectedCounty = id || null;
+  hoveredCounty = null;
+  explicitPrecinct = false;
+  selectionOrigin = origin || $("#county");
+  $("#county").value = id || "";
+  populatePrecincts();
+  updateSelectionOutline();
+  renderDetails();
+  announce(
+    id
+      ? `${countyName(id)} County selected. ${currentRace.label} county results are available.`
+      : `${currentRace.label} Montana totals displayed.`,
   );
 }
 function clearSelection() {
   selectedId = null;
-  electionMap?.select(null);
-  $("#close-details").hidden = true;
-  $("#precinct").value = "";
-  $("#details").innerHTML =
-    "<p>Tap a precinct, or use the county and precinct controls to read its results.</p>";
-  announce("Precinct selection cleared.");
-  (selectionOrigin?.isConnected ? selectionOrigin : $("#precinct")).focus({
+  selectedCounty = null;
+  hoveredCounty = null;
+  explicitPrecinct = false;
+  $("#county").value = "";
+  populatePrecincts();
+  updateSelectionOutline();
+  renderDetails();
+  hideTooltip();
+  announce("Selection cleared. Montana totals displayed.");
+  (selectionOrigin?.isConnected && !selectionOrigin.disabled
+    ? selectionOrigin
+    : $("#county")
+  ).focus({
     preventScroll: true,
   });
 }
@@ -130,34 +200,34 @@ function populatePrecincts() {
 }
 function hideTooltip() {
   $("#tooltip").hidden = true;
+  tooltipKey = null;
 }
 function hover(info) {
+  const nextCounty = info?.kind === "county" ? info.id : null;
+  if (nextCounty !== hoveredCounty) {
+    hoveredCounty = nextCounty;
+    if (detailMode === "county" && !explicitPrecinct) renderDetails();
+  }
   if (!info || !currentData) {
     hideTooltip();
     return;
   }
-  const f = info.kind === "precinct" ? features.get(info.id) : null;
-  const county =
-    info.kind === "county"
-      ? geography.counties.features.find((f) => f.properties.FIPS === info.id)
-      : null;
-  const record =
-    info.kind === "county"
-      ? currentData.counties[info.id]
-      : currentData.records[info.id];
-  const result =
-    info.kind === "county"
-      ? calculate(record?.votes)
-      : presentation(record, f, currentRace);
+  const key = `${currentRace.id}:${info.kind}:${info.id}`;
   const tooltip = $("#tooltip");
-  resultContent(tooltip, {
-    title: f
-      ? titleFor(f)
-      : `${county?.properties.NAMELABEL || county?.properties.NAME} County`,
-    race: currentRace,
-    result,
-    county: info.kind === "county",
-  });
+  if (tooltipKey !== key) {
+    const f = info.kind === "precinct" ? features.get(info.id) : null;
+    const result =
+      info.kind === "county"
+        ? summaries.get(info.id) || calculate(null)
+        : presentation(currentData.records[info.id], f, currentRace);
+    resultContent(tooltip, {
+      title: f ? titleFor(f) : `${countyName(info.id)} County`,
+      race: currentRace,
+      result,
+      scope: info.kind === "county" ? "County" : "Precinct",
+    });
+    tooltipKey = key;
+  }
   tooltip.hidden = false;
   const stage = $(".map-viewport");
   tooltip.style.left = `${Math.max(8, Math.min(info.point.x + 16, stage.clientWidth - tooltip.offsetWidth - 8))}px`;
@@ -180,6 +250,13 @@ async function changeRace(id) {
     const data = await loadResults(race);
     if (request !== revision) return;
     currentData = data;
+    summaries = new Map(
+      Object.entries(data.counties).map(([id, record]) => [
+        id,
+        calculate(record.votes),
+      ]),
+    );
+    summaries.set("statewide", aggregateVotes(Object.values(data.counties)));
     const colors = new Map();
     for (const f of geography.precincts.features) {
       const result = presentation(data.records[f.id], f, race);
@@ -200,48 +277,49 @@ async function changeRace(id) {
     if (request !== revision) return;
     status(`${e.message} Select another contest or reload to retry.`);
     $("#legend").textContent = `${race.label}: results unavailable.`;
-    if (selectedId) {
-      $("#details").textContent =
-        `${titleFor(features.get(selectedId))}: results unavailable for ${race.label}.`;
-    }
+    $("#details").textContent = `Results unavailable for ${race.label}.`;
   } finally {
     if (request === revision) $("#legend").setAttribute("aria-busy", "false");
   }
 }
 async function start() {
   status("Loading election data…");
+  const indexPromise = fetchJSON("races.json").then(validateIndex);
+  // Start the default contest request as soon as its index arrives, alongside geography.
+  const defaultResultsPromise = indexPromise.then((index) =>
+    fetchJSON(index.races.find((r) => r.id === index.defaultRace).resultsPath),
+  );
   const [
     rawIndex,
+    defaultResults,
     precincts,
     counties,
     state,
-    districts,
     reservations,
-    psc,
     provenance,
-  ] = await Promise.all(
-    [
-      "races.json",
+  ] = await Promise.all([
+    indexPromise,
+    defaultResultsPromise,
+    ...[
       "precincts.geojson",
       "counties.geojson",
       "state.geojson",
-      "districts.geojson",
       "reservations.geojson",
-      "psc.geojson",
       "provenance.json",
     ].map(fetchJSON),
-  );
-  index = validateIndex(rawIndex);
+  ]);
+  index = rawIndex;
   geography = {
     precincts: validatePrecincts(precincts),
     counties: validateBoundaries(counties),
     state: validateBoundaries(state, true),
-    districts: validateBoundaries(districts),
     reservations: validateBoundaries(reservations),
-    psc: validateBoundaries(psc),
   };
   features = new Map(precincts.features.map((f) => [f.id, f]));
-  loadResults = resultLoader(new Set(features.keys()));
+  loadResults = resultLoader(new Set(features.keys()), {
+    race: index.races.find((r) => r.id === index.defaultRace),
+    data: defaultResults,
+  });
   if (provenance.status !== "unofficial" || !provenance.processedAt)
     throw new Error("Election provenance/status is invalid.");
   const date = new Intl.DateTimeFormat("en-US", {
@@ -280,6 +358,16 @@ async function start() {
         token,
         geography,
         onSelect: selectPrecinct,
+        onSelectCounty: selectCounty,
+        onScaleChange: (mode) => {
+          if (mode !== detailMode) {
+            detailMode = mode;
+            explicitPrecinct = false;
+            hoveredCounty = null;
+            updateSelectionOutline();
+            renderDetails();
+          }
+        },
         onHover: hover,
         onStatus: mapStatus,
       });
@@ -299,13 +387,16 @@ $("#race-search").addEventListener("input", (e) => {
     `${$("#race").options.length} contests match, including the current contest.`,
   );
 });
-$("#county").addEventListener("change", populatePrecincts);
+$("#county").addEventListener("change", (e) =>
+  selectCounty(e.target.value, e.target),
+);
 $("#precinct").addEventListener("change", (e) => {
   if (e.target.value) selectPrecinct(e.target.value, e.target);
+  else selectCounty($("#county").value, e.target);
 });
 $("#close-details").addEventListener("click", clearSelection);
 $("#detail-panel").addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && selectedId) {
+  if (e.key === "Escape" && (selectedId || selectedCounty)) {
     e.preventDefault();
     clearSelection();
   }

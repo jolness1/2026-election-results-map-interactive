@@ -1,0 +1,11 @@
+{
+  "environment": "Local Chromium, 1200×900, real polygons and fixture basemap; 60 same-feature mousemove events in a burst",
+  "version": "working tree",
+  "loadedMilliseconds": 1216,
+  "pointerEvents": 60,
+  "dispatchMilliseconds": 0.4000000059604645,
+  "featureQueries": 1,
+  "filterUpdates": 2,
+  "tooltipContentRenders": 1,
+  "elapsedMilliseconds": 35.900000005960464
+}

@@ -196,17 +196,60 @@ test("data build is deterministic across all output bytes", (t) => {
   compare("");
 });
 
-test('original notebook attachment confirms the exact metric and its stored rounding',()=>{
- const precinct=JSON.parse(readFileSync('tests/fixtures/2024-notebook-record.json','utf8'));
- for(const race of precinct.races){
-  const result=calculate(race.candidates.map(c=>({candidateId:c.candidate,votes:c.votes})));
-  if(result.margin!=null){assert.equal(Number(result.margin.toFixed(5)),race.winnerPercentMargin);assert.equal(result.totalCandidateVotes,race.totalVotes);}
- }
+test("original notebook attachment confirms the exact metric and its stored rounding", () => {
+  const precinct = JSON.parse(
+    readFileSync("tests/fixtures/2024-notebook-record.json", "utf8"),
+  );
+  for (const race of precinct.races) {
+    const result = calculate(
+      race.candidates.map((c) => ({
+        candidateId: c.candidate,
+        votes: c.votes,
+      })),
+    );
+    if (result.margin != null) {
+      assert.equal(Number(result.margin.toFixed(5)), race.winnerPercentMargin);
+      assert.equal(result.totalCandidateVotes, race.totalVotes);
+    }
+  }
 });
-test('full precision retains the original rounded convention’s color bins for all 2026 records',()=>{
- const thresholds=[.05,.1,.2,.3,.5];
- for(const race of read('races.json').races)for(const r of Object.values(read(race.resultsPath).records)){
-  const result=calculate(r.votes);if(result.margin==null)continue;
-  assert.equal(thresholds.filter(t=>result.margin>=t).length,thresholds.filter(t=>Number(result.margin.toFixed(5))>=t).length,`${race.id}: ${r.sourcePrecinct}`);
- }
+test("full precision retains the original rounded convention’s color bins for all 2026 records", () => {
+  const thresholds = [0.05, 0.1, 0.2, 0.3, 0.5];
+  for (const race of read("races.json").races)
+    for (const r of Object.values(read(race.resultsPath).records)) {
+      const result = calculate(r.votes);
+      if (result.margin == null) continue;
+      assert.equal(
+        thresholds.filter((t) => result.margin >= t).length,
+        thresholds.filter((t) => Number(result.margin.toFixed(5)) >= t).length,
+        `${race.id}: ${r.sourcePrecinct}`,
+      );
+    }
+});
+
+test("county and statewide aggregation includes every choice and unmatched precinct votes", async () => {
+  const { aggregateVotes } = await import("../src/election/calculations.js");
+  const data = read("results/us-senate.json");
+  const result = aggregateVotes(Object.values(data.counties));
+  assert.equal(result.totalCandidateVotes, 489269);
+  assert.equal(result.candidates.length, 4);
+  assert.equal(
+    result.totalCandidateVotes,
+    Object.values(data.records).reduce(
+      (sum, r) => sum + r.totalCandidateVotes,
+      0,
+    ) + data.unmatched.reduce((sum, r) => sum + r.totalCandidateVotes, 0),
+  );
+  const expected = new Map();
+  for (const r of Object.values(data.counties))
+    for (const c of r.votes)
+      expected.set(c.candidateId, (expected.get(c.candidateId) || 0) + c.votes);
+  for (const c of result.candidates)
+    assert.equal(c.share, expected.get(c.candidateId) / 489269);
+});
+test("requested independent and Libertarian base colors anchor increasing six-bin ramps", () => {
+  assert.equal(palettes.I[3], "#6e5cb6");
+  assert.equal(palettes.L[3], "#d8a627");
+  assert.equal(palettes.I.length, 6);
+  assert.equal(palettes.L.length, 6);
 });

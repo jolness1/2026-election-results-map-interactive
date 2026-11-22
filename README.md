@@ -4,6 +4,8 @@ A standalone static newsroom graphic using Vite, Mapbox GL JS and native JavaScr
 
 The source capture is **unofficial**, processed November 20, 2026, with write-ins excluded. Of 728 source precincts, 727 match geometry. Carbon precinct 8 remains unmatched; four legislative contests with five boundary conflicts are disabled. Pondera's split congressional precinct has textual counts but no lead fill. See [methodology](docs/methodology.md), [source audit](docs/source-audit.md), [data audit](docs/data-audit.md) and [editorial checks](docs/editorial-spot-checks.md).
 
+The sidebar shows Montana totals until a county or precinct is chosen. Overview hover previews county totals; close zoom enables precinct selection. Independent/Libertarian ramps use the newsroom's purple/gold bases, with dashed teal reservation outlines. See [interface/performance changes](docs/interface-updates.md) and [how to resolve boundary review](docs/boundary-review.md).
+
 ## Local setup
 
 Node.js 22.12+ is required. Browser testing needs Chromium; install it if not already available.

@@ -180,7 +180,10 @@ h1 {
 .reservation-key::before {
   content: "";
   width: 17px;
-  border-top: 2px solid #e6ab02;
+  border-top: 2px dashed var(--reservation-color, #075b60);
+  box-shadow:
+    0 -1px 0 white,
+    0 1px 0 white;
 }
 .instructions {
   font-size: 0.875rem;

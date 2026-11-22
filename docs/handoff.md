@@ -1,5 +1,7 @@
 # Local implementation handoff
 
+Subsequent requested changes: see [interface-updates.md](interface-updates.md) for performance improvements, county/statewide sidebar behavior and purple/gold/teal color updates, and [boundary-review.md](boundary-review.md) for the evidence needed to resolve disabled races.
+
 The fork is a working static 2026 Montana election-results application. No deployment has occurred. Production publication remains pending an approved Mapbox browser token, destination approval, editorial resolution/acceptance of the documented geography limits and real-host framing/CSP checks.
 
 ## Application and architecture
@@ -39,7 +41,7 @@ Machine-readable reports: `public/data/validation.json`, `crosswalk.json`, `prov
 
 ## Verification and screenshots
 
-Final results: **23 unit/deployment tests and 25 Playwright tests passed**. Data validation, independent spatial audit, raw-record spot checks and the static local build/plan also passed.
+Final results: **25 unit/deployment tests and 30 Playwright tests passed**. Data validation, independent spatial audit, raw-record spot checks and the static local build/plan also passed.
 
 The unit suite covers identifiers/leading zeros, CSV/schema/count errors, duplicates, multi-candidate/independent/ballot/nonpartisan palettes, margins, ties, zero/missing states, county reconciliation, real source records, deterministic bytes, original notebook rounding, deployment allowlists, immutable/short caches, prefix protection and non-publishable receipts. Browser tests use actual WebGL rendering and real precinct/results files with remote Mapbox style fixtures. They cover one map instance, real rendered feature IDs/state, selection/hover/touch/keyboard, stale requests, errors, missing/invalid tokens, nested production rendering, article iframe and responsive sizes.
 
