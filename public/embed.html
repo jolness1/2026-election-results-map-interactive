@@ -1,31 +1,46 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Along the route · Embed preview</title>
-    <style>
-      body { margin: 0; background: #f5f3ee; }
-      .article-column { max-width: 677px; margin: 0 auto; }
-      .pipeline-embed { display: block; width: 100%; max-width: 1200px; height: min(700px, 100svh, 58.333vw); margin: 0 auto; border: 0; }
-      @media (min-width: 900px) {
-        iframe.pipeline-embed {
-          position: relative;
-          left: 50%;
-          transform: translateX(-50%);
-          width: min(1200px, calc(100vw - 32px)) !important;
-          max-width: none !important;
-          margin: 0 !important;
-        }
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Montana election map embed demonstration</title
+  ><style>
+    body {
+      margin: 0;
+      font:
+        16px Arial,
+        sans-serif;
+    }
+    main {
+      max-width: 760px;
+      margin: auto;
+      padding: 16px;
+    }
+    iframe {
+      display: block;
+      width: 100%;
+      height: 1650px;
+      border: 0;
+    }
+    @media (min-width: 1000px) {
+      iframe {
+        height: 1650px;
       }
-      @media (max-width: 899px) {
-        .pipeline-embed { height: 100dvh; }
+    }
+    @media (max-width: 600px) {
+      iframe {
+        height: 1900px;
       }
-    </style>
-  </head>
-  <body>
-    <main class="article-column">
-      <iframe class="pipeline-embed" src="./index.html" title="Bridger pipeline route, people and Fort Peck Reservation" loading="lazy" width="1200" height="700"></iframe>
-    </main>
-  </body>
+    }
+  </style>
+  <main>
+    <h1>Article-width embed demonstration</h1>
+    <iframe
+      src="./index.html"
+      title="Montana 2026 general election results by precinct"
+      loading="lazy"
+      width="760"
+      height="1650"
+    ></iframe>
+  </main>
 </html>

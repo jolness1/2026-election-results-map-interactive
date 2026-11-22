@@ -5,13 +5,24 @@
   "sourceCRS": "EPSG:6514",
   "outputCRS": "EPSG:4326",
   "transform": "ArcGIS query outSR=4326",
-  "simplification": "Mapshaper shared topology weighted interval=25 meters, keep-shapes, automatic intersection repair; 6 decimal places",
+  "simplification": "Mapshaper shared topology Douglas-Peucker interval=10 meters, keep-shapes, intersection repair; full coordinate precision; preserve original geometry when part/hole counts change",
   "layers": [
     {
       "name": "precincts",
+      "retainedOriginals": [
+        131,
+        764,
+        803,
+        805,
+        809,
+        812,
+        818,
+        844,
+        1764
+      ],
       "sourceBytes": 30111691,
       "compressedSourceBytes": 11130037,
-      "outputBytes": 4767859,
+      "outputBytes": 7365647,
       "featureCount": 728,
       "geometryTypes": [
         "MultiPolygon",
@@ -20,9 +31,10 @@
     },
     {
       "name": "counties",
+      "retainedOriginals": [],
       "sourceBytes": 9887907,
       "compressedSourceBytes": 3769426,
-      "outputBytes": 1512612,
+      "outputBytes": 2146950,
       "featureCount": 56,
       "geometryTypes": [
         "Polygon"
@@ -30,9 +42,10 @@
     },
     {
       "name": "state",
+      "retainedOriginals": [],
       "sourceBytes": 1067565,
       "compressedSourceBytes": 411510,
-      "outputBytes": 195927,
+      "outputBytes": 275348,
       "featureCount": 4,
       "geometryTypes": [
         "LineString"
@@ -40,9 +53,10 @@
     },
     {
       "name": "districts",
+      "retainedOriginals": [],
       "sourceBytes": 2287172,
       "compressedSourceBytes": 873055,
-      "outputBytes": 381319,
+      "outputBytes": 576428,
       "featureCount": 2,
       "geometryTypes": [
         "Polygon"
@@ -50,9 +64,10 @@
     },
     {
       "name": "reservations",
+      "retainedOriginals": [],
       "sourceBytes": 1775799,
       "compressedSourceBytes": 672573,
-      "outputBytes": 246405,
+      "outputBytes": 399392,
       "featureCount": 7,
       "geometryTypes": [
         "Polygon",
@@ -61,9 +76,10 @@
     },
     {
       "name": "psc",
+      "retainedOriginals": [],
       "sourceBytes": 5403249,
       "compressedSourceBytes": 2033359,
-      "outputBytes": 780012,
+      "outputBytes": 1188591,
       "featureCount": 5,
       "geometryTypes": [
         "Polygon"

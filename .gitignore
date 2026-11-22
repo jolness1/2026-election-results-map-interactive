@@ -7,7 +7,6 @@ yarn-error.log*
 lerna-debug.log*
 
 #misc
-DEPLOYMENT.md
 map-info-captions.csv
 
 # Diagnostic reports (https://nodejs.org/api/report.html)
@@ -152,3 +151,5 @@ playwright-report/
 test-results/
 .test-build/
 .DS_Store
+
+.test-map-build/

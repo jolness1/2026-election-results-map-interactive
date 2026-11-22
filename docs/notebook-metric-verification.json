@@ -1,0 +1,9 @@
+{
+  "attachment": "nested-precinct-results-2024@7.json",
+  "checkedContests": 9845,
+  "formula": "round((leader votes - runner-up votes) / sum(all candidate votes), 5)",
+  "discrepanciesAfterExactSourceRounding": [],
+  "2024BinsAffectedBySourceRounding": 0,
+  "2026BinsAffectedBySourceRounding": [],
+  "decision": "Retain full precision for calculations and shares. Verified no 2026 color bins differ from the original five-decimal rounding convention."
+}

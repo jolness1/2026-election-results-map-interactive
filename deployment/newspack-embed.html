@@ -1,31 +1,13 @@
-<!-- Add CSS through approved theme/custom CSS if Newspack strips <style>. -->
+<!-- Proposed URL. Publish only after destination and release authorization. -->
 <style>
-  .pipeline-embed {
-    display: block;
-    width: 100%;
-    max-width: 1200px;
-    height: min(700px, 100svh, 58.333vw);
-    margin: 0 auto;
-    border: 0;
-  }
-
-  /* Break out of a centered article column on desktop. */
-  @media (min-width: 900px) {
-    iframe.pipeline-embed {
-      position: relative;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(1200px, calc(100vw - 32px)) !important;
-      max-width: none !important;
-      margin: 0 !important;
-    }
-  }
-
-  @media (max-width: 899px) {
-    .pipeline-embed {
-      height: 100dvh;
-    }
-  }
+.mtfp-election-frame { container-type:inline-size; width:100%; }
+.mtfp-election-embed { display:block; width:100%; height:1900px; border:0; }
+@container (min-width:600px) { .mtfp-election-embed { height:1650px; } }
+@container (min-width:1000px) { .mtfp-election-embed { height:1250px; } }
 </style>
-<iframe class="pipeline-embed" src="https://projects.montanafreepress.org/pipeline/index.html"
-  title="Bridger pipeline route and people living nearby" loading="lazy" width="1200" height="700"></iframe>
+<div class="mtfp-election-frame">
+<iframe class="mtfp-election-embed"
+  src="https://projects.montanafreepress.org/elections/2026/precincts/index.html"
+  title="Montana 2026 general election results by precinct"
+  loading="lazy" width="760" height="1900"></iframe>
+</div>

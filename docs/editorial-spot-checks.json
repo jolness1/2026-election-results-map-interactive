@@ -1,0 +1,371 @@
+{
+  "checkedRawCandidateRecords": 14933,
+  "checks": [
+    {
+      "county": "BLAINE",
+      "precinct": "BIG FLAT 1",
+      "precinctId": "30005-000001",
+      "raceId": "us-senate",
+      "status": "result",
+      "total": 209,
+      "margin": 0.5502392344497608,
+      "color": "#a50f15",
+      "candidates": [
+        {
+          "name": "KURT ALME",
+          "votes": 155,
+          "share": 0.7416267942583732,
+          "displayShare": "74.2%"
+        },
+        {
+          "name": "SETH BODNAR",
+          "votes": 40,
+          "share": 0.19138755980861244,
+          "displayShare": "19.1%"
+        },
+        {
+          "name": "ALANI BANKHEAD",
+          "votes": 7,
+          "share": 0.03349282296650718,
+          "displayShare": "3.3%"
+        },
+        {
+          "name": "KYLE AUSTIN",
+          "votes": 7,
+          "share": 0.03349282296650718,
+          "displayShare": "3.3%"
+        }
+      ]
+    },
+    {
+      "county": "MISSOULA",
+      "precinct": "BONNER 92",
+      "precinctId": "30063-00092B",
+      "raceId": "us-senate",
+      "status": "result",
+      "total": 734,
+      "margin": 0.09673024523160763,
+      "color": "#a1d99b",
+      "candidates": [
+        {
+          "name": "SETH BODNAR",
+          "votes": 336,
+          "share": 0.45776566757493187,
+          "displayShare": "45.8%"
+        },
+        {
+          "name": "KURT ALME",
+          "votes": 265,
+          "share": 0.36103542234332425,
+          "displayShare": "36.1%"
+        },
+        {
+          "name": "ALANI BANKHEAD",
+          "votes": 124,
+          "share": 0.16893732970027248,
+          "displayShare": "16.9%"
+        },
+        {
+          "name": "KYLE AUSTIN",
+          "votes": 9,
+          "share": 0.01226158038147139,
+          "displayShare": "1.2%"
+        }
+      ]
+    },
+    {
+      "county": "YELLOWSTONE",
+      "precinct": "1",
+      "precinctId": "30111-000001",
+      "raceId": "ci-132",
+      "status": "result",
+      "total": 134,
+      "margin": 0.11940298507462686,
+      "color": "#fd8d3c",
+      "candidates": [
+        {
+          "name": "No",
+          "votes": 75,
+          "share": 0.5597014925373134,
+          "displayShare": "56.0%"
+        },
+        {
+          "name": "Yes",
+          "votes": 59,
+          "share": 0.44029850746268656,
+          "displayShare": "44.0%"
+        }
+      ]
+    },
+    {
+      "county": "GALLATIN",
+      "precinct": "57A",
+      "precinctId": "30031-00057A",
+      "raceId": "supreme-court-4",
+      "status": "result",
+      "total": 694,
+      "margin": 0.3400576368876081,
+      "color": "#6a51a3",
+      "candidates": [
+        {
+          "name": "AMY EDDY",
+          "votes": 465,
+          "share": 0.670028818443804,
+          "displayShare": "67.0%"
+        },
+        {
+          "name": "DAN WILSON",
+          "votes": 229,
+          "share": 0.329971181556196,
+          "displayShare": "33.0%"
+        }
+      ]
+    },
+    {
+      "county": "LINCOLN",
+      "precinct": "TOWN OF REXFORD 3",
+      "precinctId": "30053-000003",
+      "raceId": "us-senate",
+      "status": "result",
+      "total": 32,
+      "margin": 0.78125,
+      "color": "#a50f15",
+      "candidates": [
+        {
+          "name": "KURT ALME",
+          "votes": 28,
+          "share": 0.875,
+          "displayShare": "87.5%"
+        },
+        {
+          "name": "SETH BODNAR",
+          "votes": 3,
+          "share": 0.09375,
+          "displayShare": "9.4%"
+        },
+        {
+          "name": "ALANI BANKHEAD",
+          "votes": 1,
+          "share": 0.03125,
+          "displayShare": "3.1%"
+        },
+        {
+          "name": "KYLE AUSTIN",
+          "votes": 0,
+          "share": 0,
+          "displayShare": "0.0%"
+        }
+      ]
+    },
+    {
+      "county": "FLATHEAD",
+      "precinct": "PCT 56",
+      "precinctId": "30029-000056",
+      "raceId": "us-senate",
+      "status": "zero",
+      "total": 0,
+      "margin": null,
+      "color": "#b9c3ca",
+      "candidates": [
+        {
+          "name": "KURT ALME",
+          "votes": 0,
+          "share": null,
+          "displayShare": "—"
+        },
+        {
+          "name": "ALANI BANKHEAD",
+          "votes": 0,
+          "share": null,
+          "displayShare": "—"
+        },
+        {
+          "name": "KYLE AUSTIN",
+          "votes": 0,
+          "share": null,
+          "displayShare": "—"
+        },
+        {
+          "name": "SETH BODNAR",
+          "votes": 0,
+          "share": null,
+          "displayShare": "—"
+        }
+      ]
+    },
+    {
+      "county": "PONDERA",
+      "precinct": "35_VALIER RURAL",
+      "precinctId": "30073-000035",
+      "raceId": "us-house-west",
+      "status": "split",
+      "total": 181,
+      "margin": 0.5193370165745856,
+      "color": "#d4d4d4",
+      "candidates": [
+        {
+          "name": "AARON FLINT",
+          "votes": 135,
+          "share": 0.7458563535911602,
+          "displayShare": "74.6%"
+        },
+        {
+          "name": "SAM FORSTAG",
+          "votes": 41,
+          "share": 0.2265193370165746,
+          "displayShare": "22.7%"
+        },
+        {
+          "name": "NICK SHEEDY",
+          "votes": 5,
+          "share": 0.027624309392265192,
+          "displayShare": "2.8%"
+        }
+      ]
+    },
+    {
+      "county": "PONDERA",
+      "precinct": "35_VALIER RURAL",
+      "precinctId": "30073-000035",
+      "raceId": "us-house-east",
+      "status": "split",
+      "total": 34,
+      "margin": 0.6470588235294118,
+      "color": "#d4d4d4",
+      "candidates": [
+        {
+          "name": "TROY DOWNING",
+          "votes": 28,
+          "share": 0.8235294117647058,
+          "displayShare": "82.4%"
+        },
+        {
+          "name": "BRIAN J MILLER",
+          "votes": 6,
+          "share": 0.17647058823529413,
+          "displayShare": "17.6%"
+        },
+        {
+          "name": "PATRICK MCCRACKEN",
+          "votes": 0,
+          "share": 0,
+          "displayShare": "0.0%"
+        },
+        {
+          "name": "MICHAEL D EISENHAUER",
+          "votes": 0,
+          "share": 0,
+          "displayShare": "0.0%"
+        }
+      ]
+    },
+    {
+      "county": "CARBON",
+      "precinct": "P 8 RED LODGE WARD 1",
+      "precinctId": null,
+      "raceId": "us-senate",
+      "status": "unmatched",
+      "total": 470,
+      "margin": 0.1,
+      "color": "#d4d4d4",
+      "candidates": [
+        {
+          "name": "SETH BODNAR",
+          "votes": 219,
+          "share": 0.46595744680851064,
+          "displayShare": "46.6%"
+        },
+        {
+          "name": "KURT ALME",
+          "votes": 172,
+          "share": 0.3659574468085106,
+          "displayShare": "36.6%"
+        },
+        {
+          "name": "ALANI BANKHEAD",
+          "votes": 65,
+          "share": 0.13829787234042554,
+          "displayShare": "13.8%"
+        },
+        {
+          "name": "KYLE AUSTIN",
+          "votes": 14,
+          "share": 0.029787234042553193,
+          "displayShare": "3.0%"
+        }
+      ]
+    },
+    {
+      "county": "MADISON",
+      "precinct": "BIG SKY HD69",
+      "precinctId": "30057-000003",
+      "raceId": "us-senate",
+      "status": "result",
+      "total": 19,
+      "margin": 0.10526315789473684,
+      "color": "#fb6a4a",
+      "candidates": [
+        {
+          "name": "KURT ALME",
+          "votes": 10,
+          "share": 0.5263157894736842,
+          "displayShare": "52.6%"
+        },
+        {
+          "name": "SETH BODNAR",
+          "votes": 8,
+          "share": 0.42105263157894735,
+          "displayShare": "42.1%"
+        },
+        {
+          "name": "ALANI BANKHEAD",
+          "votes": 1,
+          "share": 0.05263157894736842,
+          "displayShare": "5.3%"
+        },
+        {
+          "name": "KYLE AUSTIN",
+          "votes": 0,
+          "share": 0,
+          "displayShare": "0.0%"
+        }
+      ]
+    },
+    {
+      "county": "GALLATIN",
+      "precinct": "59A",
+      "precinctId": "30031-00059A",
+      "raceId": "us-senate",
+      "status": "result",
+      "total": 1930,
+      "margin": 0.29015544041450775,
+      "color": "#41ab5d",
+      "candidates": [
+        {
+          "name": "SETH BODNAR",
+          "votes": 1124,
+          "share": 0.5823834196891192,
+          "displayShare": "58.2%"
+        },
+        {
+          "name": "KURT ALME",
+          "votes": 564,
+          "share": 0.2922279792746114,
+          "displayShare": "29.2%"
+        },
+        {
+          "name": "ALANI BANKHEAD",
+          "votes": 226,
+          "share": 0.11709844559585492,
+          "displayShare": "11.7%"
+        },
+        {
+          "name": "KYLE AUSTIN",
+          "votes": 16,
+          "share": 0.008290155440414507,
+          "displayShare": "0.8%"
+        }
+      ]
+    }
+  ]
+}

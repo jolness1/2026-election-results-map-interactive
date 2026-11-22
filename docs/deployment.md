@@ -1,0 +1,61 @@
+# Release and deployment
+
+No deployment has been performed. The proposed destination is `https://projects.montanafreepress.org/elections/2026/precincts/index.html`. `deployment/target.json` retains the inherited bucket/CloudFront distribution, changes only the dedicated prefix, and records `prefixApproved: false`. The path requires editorial/hosting approval. The deployer refuses the old pipeline prefix even for plans. Neither preparation nor planning invokes AWS.
+
+## Local release build
+
+Use Node 22.12+ and the committed lockfile. Configure a real public browser token restricted to approved project URLs in `.env.production.local` or the build environment. The release script deliberately refuses `.env.local` fallback or placeholder tokens.
+
+```sh
+npm ci
+npm run data:validate
+npm run test:unit
+npm test
+npm run build:production
+BUILD_ROOT=dist node tests/serve-build.js
+```
+
+Preview `http://127.0.0.1:4176/elections/2026/precincts/index.html` and `/elections/2026/precincts/embed.html`. Vite `base: './'` keeps application-owned asset/data URLs relative. No SPA rewrite is needed. A missing token still permits native text results, with an explicit map configuration message.
+
+A normal `npm run build` produces a working static local build without requiring production credentials. That build is not a release receipt. Browser tests replace only the Mapbox remote style with a local fixture and run the actual WebGL renderer against actual polygons/results; they do not validate a real production token or remote basemap availability. Live-token basemap QA remains a release check when an approved token is supplied.
+
+## Concrete plan, approval, apply
+
+`build:production` validates the published data and emits a SHA-256 inventory in `dist/.production-build.json`. That local receipt is never uploaded. The plan validates every file against its receipt, path and extension allowlists, rejects links and unexpected files, assigns MIME/cache metadata and prints the exact commands:
+
+```sh
+npm run deploy:plan -- --invalidate > /tmp/election-deployment-plan.txt
+```
+
+After explicit approval of both the destination and the reviewed release, set `prefixApproved` to true, rebuild if anything changed, rerun the plan and then:
+
+```sh
+npm run deploy:apply -- --invalidate
+```
+
+Do not run apply as part of local verification. `--apply` is required to execute uploads. No bucket creation, account setting change, deletion, `sync --delete`, or operation on `/pipeline/` is implemented. Every S3 object key is under the exact election prefix. Every CloudFront invalidation path is derived from that prefix. Upload assets/data before index.html; stop on the first AWS failure. Old hashed assets remain for earlier cached documents. The URL is derived from bucket+prefix in one place.
+
+Mutable HTML/data use `public,max-age=300,must-revalidate`; hashed assets use one-year immutable caching. JSON and GeoJSON use `application/json` so existing CloudFront compression can apply. The script does not alter CloudFront settings. Static data updates are not atomic across multiple files: publish during a reviewed correction window, keep five-minute revalidation and invalidate mutable paths. A future requirement for zero mixed-version reads should use versioned data directories; do not assume per-object S3 uploads are a transaction.
+
+## Rollback
+
+Before a real apply, retain an authorized release archive containing the complete old `dist/` and its receipt, source commit, source-data commit and reviewed plan. For a rollback, restore that exact archived build to dist, run the same plan-only validation and inspect the election-only destination, then apply only with explicit rollback authorization. Invalidate mutable election paths. Do not delete old hashed assets or alter the pipeline prefix. Restoring only an old HTML file is insufficient because the mutable result files also need restoration.
+
+## Newspack, framing and CSP
+
+`deployment/newspack-embed.html` is the proposed article snippet; `public/embed.html` demonstrates a relative local iframe in a 760px column. No parent CSS/JS, postMessage listeners, top-frame navigation or dynamic resize protocol is required. Allow normal iframe document scrolling when expanded methodology or selected details exceed the allocated height. Avoid clipping with a restrictive scrolling=no attribute. Touch panning uses Mapbox cooperative gestures (two fingers to pan), reducing interference with article scrolling. Keyboard readers can use native selectors outside the canvas.
+
+The app sets no X-Frame-Options or frame-ancestors restriction. Host policy cannot be verified without access to the proposed URL's response headers and the actual Newspack parent. Before publication, check the existing hosting policy permits framing from the publication domain and that the parent frame-src permits the projects domain. Do not weaken shared infrastructure headers globally. If a host CSP is applied, it must allow self-hosted scripts/styles/data, Mapbox HTTPS/tile/font endpoints, blob workers and image data/blob URLs required by Mapbox; scope frame-ancestors to the approved publication/preview origins. The local nested-server test does not assert an unknown production CSP. No broad iframe permissions or messaging origins are introduced.
+
+## Plan prepared without credentials
+
+For a local handoff without a production token:
+
+```sh
+npm run build:plan
+npm run deploy:plan -- --invalidate
+```
+
+This builds static files with no development-token fallback and emits a receipt marked `publishable: false`. The deployer accepts that receipt for a read-only plan and refuses it for apply, even if the destination is approved. The prepared handoff uses this mode; `docs/deployment-plan.txt` contains the reviewed commands. Rebuild with `build:production` and an approved public token before any authorized publication. Do not flip the receipt flag by hand.
+
+Deployment unit tests execute apply branches only against a temporary fake `aws` executable. They perform no real AWS operations. Live upload/invalidation was not exercised.

@@ -53,3 +53,7 @@ Downloaded public compiled module from https://api.observablehq.com/d/b19fe54876
 - [ ] Browser, responsive, keyboard, nested build and deployment regression verification.
 
 Editorial review: nonpartisan candidate color assignment for new candidates; ambiguous Carbon ward label; geometry district attributes can lag current districts; unofficial/write-in limitations. Publication requires those caveats to remain visible.
+
+Direct attachment verification: all 9,845 positive, multi-candidate precinct/contest records in `nested-precinct-results-2024@7.json` agree exactly with the all-candidate leader/runner-up formula **after the source’s five-decimal rounding**. The replacement retains full precision for calculations, an intentional numerical improvement. Comparing both conventions for every actual 2026 record found **zero color-bin changes** (also zero in the original attachment). Display rounding is tested separately; details are in `docs/notebook-metric-verification.json`.
+
+Migration checklist completed: static build, source contract/joins, explicit metric/palettes, reader UI, responsive/touch/keyboard access, independent raw-count checks, GIS validity/coverage report, nested production rendering and deployment prefix regression tests. Remaining editorial/release items are recorded in the handoff: unresolved Carbon/district boundaries, nonpartisan color approval, production token, destination approval and actual host framing/CSP verification. No publication has been performed.

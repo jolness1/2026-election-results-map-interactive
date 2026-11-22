@@ -1,0 +1,10 @@
+{
+  "precincts": [
+    {
+      "objectId": 844,
+      "county": "Yellowstone",
+      "number": "000043",
+      "reason": "Independent GEOS audit found nested shells after simplification. Retain the valid original geometry unchanged."
+    }
+  ]
+}

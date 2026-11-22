@@ -1,0 +1,379 @@
+{
+  "key": "BEAVERHEAD_PRECINCT_01___D_CITY",
+  "county": "BEAVERHEAD",
+  "precinct": "PRECINCT 01 - D-CITY",
+  "races": [
+    {
+      "race": "us-senate",
+      "totalVotes": 427,
+      "winnerParty": "Democrat",
+      "winnerName": "JON TESTER",
+      "winnerVotes": 217,
+      "winnerMargin": 18,
+      "winnerPercent": 0.5082,
+      "winnerPercentMargin": 0.04215,
+      "candidates": [
+        {
+          "candidate": "JON TESTER",
+          "party": "Democrat",
+          "votes": 217,
+          "votePercent": 0.5082
+        },
+        {
+          "candidate": "TIM SHEEHY",
+          "party": "Republican",
+          "votes": 199,
+          "votePercent": 0.46604
+        },
+        {
+          "candidate": "SID DAOUD",
+          "party": "Libertarian",
+          "votes": 8,
+          "votePercent": 0.01874
+        },
+        {
+          "candidate": "ROBERT BARB",
+          "party": "Green",
+          "votes": 3,
+          "votePercent": 0.00703
+        }
+      ]
+    },
+    {
+      "race": "us-house-west",
+      "totalVotes": 421,
+      "winnerParty": "Republican",
+      "winnerName": "RYAN K ZINKE",
+      "winnerVotes": 233,
+      "winnerMargin": 58,
+      "winnerPercent": 0.55344,
+      "winnerPercentMargin": 0.13777,
+      "candidates": [
+        {
+          "candidate": "RYAN K ZINKE",
+          "party": "Republican",
+          "votes": 233,
+          "votePercent": 0.55344
+        },
+        {
+          "candidate": "MONICA TRANEL",
+          "party": "Democrat",
+          "votes": 175,
+          "votePercent": 0.41568
+        },
+        {
+          "candidate": "DENNIS HAYES",
+          "party": "Libertarian",
+          "votes": 13,
+          "votePercent": 0.03088
+        }
+      ]
+    },
+    {
+      "race": "governor",
+      "totalVotes": 415,
+      "winnerParty": "Republican",
+      "winnerName": "GREG GIANFORTE",
+      "winnerVotes": 240,
+      "winnerMargin": 76,
+      "winnerPercent": 0.57831,
+      "winnerPercentMargin": 0.18313,
+      "candidates": [
+        {
+          "candidate": "GREG GIANFORTE",
+          "party": "Republican",
+          "votes": 240,
+          "votePercent": 0.57831
+        },
+        {
+          "candidate": "RYAN BUSSE",
+          "party": "Democrat",
+          "votes": 164,
+          "votePercent": 0.39518
+        },
+        {
+          "candidate": "KAISER LEIB",
+          "party": "Libertarian",
+          "votes": 11,
+          "votePercent": 0.02651
+        }
+      ]
+    },
+    {
+      "race": "sos",
+      "totalVotes": 404,
+      "winnerParty": "Republican",
+      "winnerName": "CHRISTI JACOBSEN",
+      "winnerVotes": 244,
+      "winnerMargin": 96,
+      "winnerPercent": 0.60396,
+      "winnerPercentMargin": 0.23762,
+      "candidates": [
+        {
+          "candidate": "CHRISTI JACOBSEN",
+          "party": "Republican",
+          "votes": 244,
+          "votePercent": 0.60396
+        },
+        {
+          "candidate": "JESSE JAMES MULLEN",
+          "party": "Democrat",
+          "votes": 148,
+          "votePercent": 0.36634
+        },
+        {
+          "candidate": "JOHN LAMB",
+          "party": "Libertarian",
+          "votes": 12,
+          "votePercent": 0.0297
+        }
+      ]
+    },
+    {
+      "race": "ag",
+      "totalVotes": 406,
+      "winnerParty": "Republican",
+      "winnerName": "AUSTIN KNUDSEN",
+      "winnerVotes": 234,
+      "winnerMargin": 62,
+      "winnerPercent": 0.57635,
+      "winnerPercentMargin": 0.15271,
+      "candidates": [
+        {
+          "candidate": "AUSTIN KNUDSEN",
+          "party": "Republican",
+          "votes": 234,
+          "votePercent": 0.57635
+        },
+        {
+          "candidate": "BEN ALKE",
+          "party": "Democrat",
+          "votes": 172,
+          "votePercent": 0.42365
+        }
+      ]
+    },
+    {
+      "race": "si-opi",
+      "totalVotes": 407,
+      "winnerParty": "Republican",
+      "winnerName": "SUSIE HEDALEN",
+      "winnerVotes": 223,
+      "winnerMargin": 39,
+      "winnerPercent": 0.54791,
+      "winnerPercentMargin": 0.09582,
+      "candidates": [
+        {
+          "candidate": "SUSIE HEDALEN",
+          "party": "Republican",
+          "votes": 223,
+          "votePercent": 0.54791
+        },
+        {
+          "candidate": "SHANNON OBRIEN",
+          "party": "Democrat",
+          "votes": 184,
+          "votePercent": 0.45209
+        }
+      ]
+    },
+    {
+      "race": "state-audit",
+      "totalVotes": 406,
+      "winnerParty": "Republican",
+      "winnerName": "JAMES BROWN",
+      "winnerVotes": 244,
+      "winnerMargin": 82,
+      "winnerPercent": 0.60099,
+      "winnerPercentMargin": 0.20197,
+      "candidates": [
+        {
+          "candidate": "JAMES BROWN",
+          "party": "Republican",
+          "votes": 244,
+          "votePercent": 0.60099
+        },
+        {
+          "candidate": "JOHN REPKE",
+          "party": "Democrat",
+          "votes": 162,
+          "votePercent": 0.39901
+        }
+      ]
+    },
+    {
+      "race": "supco-chief",
+      "totalVotes": 361,
+      "winnerParty": "Non-Partisan",
+      "winnerName": "JEREMIAH LYNCH",
+      "winnerVotes": 181,
+      "winnerMargin": 1,
+      "winnerPercent": 0.50139,
+      "winnerPercentMargin": 0.00277,
+      "candidates": [
+        {
+          "candidate": "JEREMIAH LYNCH",
+          "party": "Non-Partisan",
+          "votes": 181,
+          "votePercent": 0.50139
+        },
+        {
+          "candidate": "CORY SWANSON",
+          "party": "Non-Partisan",
+          "votes": 180,
+          "votePercent": 0.49861
+        }
+      ]
+    },
+    {
+      "race": "supco-3",
+      "totalVotes": 365,
+      "winnerParty": "Non-Partisan",
+      "winnerName": "KATHERINE BIDEGARAY",
+      "winnerVotes": 214,
+      "winnerMargin": 63,
+      "winnerPercent": 0.5863,
+      "winnerPercentMargin": 0.1726,
+      "candidates": [
+        {
+          "candidate": "KATHERINE BIDEGARAY",
+          "party": "Non-Partisan",
+          "votes": 214,
+          "votePercent": 0.5863
+        },
+        {
+          "candidate": "DAN WILSON",
+          "party": "Non-Partisan",
+          "votes": 151,
+          "votePercent": 0.4137
+        }
+      ]
+    },
+    {
+      "race": "supco-clerk",
+      "totalVotes": 402,
+      "winnerParty": "Republican",
+      "winnerName": "BOWEN GREENWOOD",
+      "winnerVotes": 212,
+      "winnerMargin": 45,
+      "winnerPercent": 0.52736,
+      "winnerPercentMargin": 0.11194,
+      "candidates": [
+        {
+          "candidate": "BOWEN GREENWOOD",
+          "party": "Republican",
+          "votes": 212,
+          "votePercent": 0.52736
+        },
+        {
+          "candidate": "ERIN FARRIS-OLSEN",
+          "party": "Democrat",
+          "votes": 167,
+          "votePercent": 0.41542
+        },
+        {
+          "candidate": "ROGER ROOTS",
+          "party": "Libertarian",
+          "votes": 23,
+          "votePercent": 0.05721
+        }
+      ]
+    },
+    {
+      "race": "psc-3",
+      "totalVotes": 399,
+      "winnerParty": "Republican",
+      "winnerName": "JEFF WELBORN",
+      "winnerVotes": 271,
+      "winnerMargin": 143,
+      "winnerPercent": 0.6792,
+      "winnerPercentMargin": 0.3584,
+      "candidates": [
+        {
+          "candidate": "JEFF WELBORN",
+          "party": "Republican",
+          "votes": 271,
+          "votePercent": 0.6792
+        },
+        {
+          "candidate": "LEONARD \"LENNY\" WILLIAMS",
+          "party": "Democrat",
+          "votes": 128,
+          "votePercent": 0.3208
+        }
+      ]
+    },
+    {
+      "race": "ci-126",
+      "totalVotes": 405,
+      "winnerParty": "Yes",
+      "winnerName": "Yes",
+      "winnerVotes": 227,
+      "winnerMargin": 49,
+      "winnerPercent": 0.56049,
+      "winnerPercentMargin": 0.12099,
+      "candidates": [
+        {
+          "candidate": "Yes",
+          "party": "Yes",
+          "votes": 227,
+          "votePercent": 0.56049
+        },
+        {
+          "candidate": "No",
+          "party": "No",
+          "votes": 178,
+          "votePercent": 0.43951
+        }
+      ]
+    },
+    {
+      "race": "ci-127",
+      "totalVotes": 394,
+      "winnerParty": "No",
+      "winnerName": "No",
+      "winnerVotes": 214,
+      "winnerMargin": 34,
+      "winnerPercent": 0.54315,
+      "winnerPercentMargin": 0.08629,
+      "candidates": [
+        {
+          "candidate": "No",
+          "party": "No",
+          "votes": 214,
+          "votePercent": 0.54315
+        },
+        {
+          "candidate": "Yes",
+          "party": "Yes",
+          "votes": 180,
+          "votePercent": 0.45685
+        }
+      ]
+    },
+    {
+      "race": "ci-128",
+      "totalVotes": 403,
+      "winnerParty": "Yes",
+      "winnerName": "Yes",
+      "winnerVotes": 258,
+      "winnerMargin": 113,
+      "winnerPercent": 0.6402,
+      "winnerPercentMargin": 0.2804,
+      "candidates": [
+        {
+          "candidate": "Yes",
+          "party": "Yes",
+          "votes": 258,
+          "votePercent": 0.6402
+        },
+        {
+          "candidate": "No",
+          "party": "No",
+          "votes": 145,
+          "votePercent": 0.3598
+        }
+      ]
+    }
+  ]
+}

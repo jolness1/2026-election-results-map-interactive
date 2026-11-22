@@ -1,31 +1,44 @@
-import { defineConfig } from '@playwright/test';
+import { defineConfig } from "@playwright/test";
 
 export default defineConfig({
-  testDir: './tests',
+  testDir: "./tests",
   fullyParallel: false,
   workers: 1,
   timeout: 30000,
   use: {
-    baseURL: 'http://127.0.0.1:4175',
+    baseURL: "http://127.0.0.1:4175",
     viewport: { width: 1200, height: 800 },
-    reducedMotion: 'reduce',
-    trace: 'retain-on-failure',
+    reducedMotion: "reduce",
+    trace: "retain-on-failure",
     launchOptions: {
-      ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? {
-        executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
-      } : {}),
+      ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
+        ? {
+            executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
+          }
+        : {}),
     },
   },
   webServer: [
     {
-      command: 'npm run dev -- --port 4175 --strictPort',
-      url: 'http://127.0.0.1:4175',
-      env: { VITE_MAPBOX_TOKEN: 'pk.local-test-placeholder' },
+      command:
+        "npm run build -- --outDir .test-map-build && node tests/serve-build.js",
+      url: "http://127.0.0.1:4177/elections/2026/precincts/index.html",
+      env: {
+        VITE_MAPBOX_TOKEN: "pk.local-test-placeholder",
+        BUILD_ROOT: ".test-map-build",
+        PORT: "4177",
+      },
     },
     {
-      command: 'npm run build -- --outDir .test-build && node tests/serve-build.js',
-      url: 'http://127.0.0.1:4176/pipeline/index.html',
-      env: { VITE_MAPBOX_TOKEN: '' },
+      command: "npm run dev -- --port 4175 --strictPort",
+      url: "http://127.0.0.1:4175",
+      env: { VITE_MAPBOX_TOKEN: "pk.local-test-placeholder" },
+    },
+    {
+      command:
+        "npm run build -- --outDir .test-build && node tests/serve-build.js",
+      url: "http://127.0.0.1:4176/elections/2026/precincts/index.html",
+      env: { VITE_MAPBOX_TOKEN: "" },
     },
   ],
 });

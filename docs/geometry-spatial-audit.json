@@ -1,0 +1,280 @@
+{
+  "engine": "Shapely 2.2.0",
+  "projection": "EPSG:6514",
+  "invalid": [],
+  "layers": [
+    {
+      "name": "precincts",
+      "count": 728,
+      "preparedSha256": "87e7099486d824091dccdaa103efd1fd704f70310ea6a4e9806807e1efd429c4",
+      "maxHausdorffMeters": 10.01277769246653,
+      "maxRelativeAreaChange": 0.007381148559178777
+    },
+    {
+      "name": "counties",
+      "count": 56,
+      "preparedSha256": "86067d057b678bcf2d9ff848010e19199d5accf8bd573b9f37db33e6a776121c",
+      "maxHausdorffMeters": 10.010473548964267,
+      "maxRelativeAreaChange": 6.797143877899781e-05
+    },
+    {
+      "name": "districts",
+      "count": 2,
+      "preparedSha256": "447265bf948489676c5168db23e7be748dce0cd768b275cd5412fddd17dc405d",
+      "maxHausdorffMeters": 10.01120298588399,
+      "maxRelativeAreaChange": 3.1087256219313653e-06
+    },
+    {
+      "name": "psc",
+      "count": 5,
+      "preparedSha256": "5b6764a909064ac88d87d50ae036f85e3d09b942b7a4cbfa3f28486de522e15f",
+      "maxHausdorffMeters": 10.010290277218095,
+      "maxRelativeAreaChange": 3.3970161487017032e-06
+    },
+    {
+      "name": "reservations",
+      "count": 7,
+      "preparedSha256": "8403b2abaa857247530ef404c169ab98c2193fefd4e2db38ce30a4114ad64a00",
+      "maxHausdorffMeters": 10.009481179893038,
+      "maxRelativeAreaChange": 0.0003700788628348775
+    }
+  ],
+  "sourceCoverage": {
+    "countyAreaWithoutPrecinctSqKm": 356.87819475969627,
+    "precinctAreaOutsideCountiesSqKm": 5.56057070165761e-05
+  },
+  "countyGaps": [
+    {
+      "county": "LAKE",
+      "uncoveredSqKm": 357.04514316914486
+    },
+    {
+      "county": "YELLOWSTONE",
+      "uncoveredSqKm": 0.2492659839711019
+    },
+    {
+      "county": "MUSSELSHELL",
+      "uncoveredSqKm": 0.18736539972526126
+    },
+    {
+      "county": "SHERIDAN",
+      "uncoveredSqKm": 0.13640116924735515
+    },
+    {
+      "county": "LINCOLN",
+      "uncoveredSqKm": 0.11052840543918387
+    },
+    {
+      "county": "DANIELS",
+      "uncoveredSqKm": 0.09210739992304318
+    },
+    {
+      "county": "GLACIER",
+      "uncoveredSqKm": 0.05325509768699592
+    },
+    {
+      "county": "CARTER",
+      "uncoveredSqKm": 0.0469501352706477
+    },
+    {
+      "county": "HILL",
+      "uncoveredSqKm": 0.03851665046081691
+    },
+    {
+      "county": "BLAINE",
+      "uncoveredSqKm": 0.03593294534444802
+    },
+    {
+      "county": "VALLEY",
+      "uncoveredSqKm": 0.03404013974984361
+    },
+    {
+      "county": "RICHLAND",
+      "uncoveredSqKm": 0.03383978865432381
+    },
+    {
+      "county": "FLATHEAD",
+      "uncoveredSqKm": 0.0274228582132081
+    },
+    {
+      "county": "PHILLIPS",
+      "uncoveredSqKm": 0.023025505690112063
+    },
+    {
+      "county": "RAVALLI",
+      "uncoveredSqKm": 0.02048960807457
+    },
+    {
+      "county": "POWDER RIVER",
+      "uncoveredSqKm": 0.017359119707176986
+    },
+    {
+      "county": "BEAVERHEAD",
+      "uncoveredSqKm": 0.01536412797626896
+    },
+    {
+      "county": "BIG HORN",
+      "uncoveredSqKm": 0.013396939295118067
+    },
+    {
+      "county": "PARK",
+      "uncoveredSqKm": 0.012908319858618757
+    },
+    {
+      "county": "PETROLEUM",
+      "uncoveredSqKm": 0.007942360026527658
+    },
+    {
+      "county": "STILLWATER",
+      "uncoveredSqKm": 0.007649676182867683
+    },
+    {
+      "county": "GALLATIN",
+      "uncoveredSqKm": 0.006908481227657031
+    },
+    {
+      "county": "POWELL",
+      "uncoveredSqKm": 0.006845557656419816
+    },
+    {
+      "county": "SANDERS",
+      "uncoveredSqKm": 0.0058336129806290105
+    },
+    {
+      "county": "CARBON",
+      "uncoveredSqKm": 0.004693759833465212
+    },
+    {
+      "county": "MINERAL",
+      "uncoveredSqKm": 0.003567868775460647
+    },
+    {
+      "county": "JEFFERSON",
+      "uncoveredSqKm": 0.0029434236119871525
+    },
+    {
+      "county": "MEAGHER",
+      "uncoveredSqKm": 0.0021901382138520054
+    },
+    {
+      "county": "MCCONE",
+      "uncoveredSqKm": 0.0014370840858731282
+    },
+    {
+      "county": "WIBAUX",
+      "uncoveredSqKm": 0.001191218746406252
+    },
+    {
+      "county": "ROOSEVELT",
+      "uncoveredSqKm": 0.0006604842084161745
+    },
+    {
+      "county": "CASCADE",
+      "uncoveredSqKm": 0.0006105299964806135
+    },
+    {
+      "county": "SILVER BOW",
+      "uncoveredSqKm": 0.0005829873944999847
+    },
+    {
+      "county": "CHOUTEAU",
+      "uncoveredSqKm": 0.0004968195433927841
+    },
+    {
+      "county": "MISSOULA",
+      "uncoveredSqKm": 0.0004154709982210679
+    },
+    {
+      "county": "FERGUS",
+      "uncoveredSqKm": 0.0003318803542345876
+    },
+    {
+      "county": "CUSTER",
+      "uncoveredSqKm": 0.00032105219163480763
+    },
+    {
+      "county": "LEWIS AND CLARK",
+      "uncoveredSqKm": 0.0002407003680776764
+    },
+    {
+      "county": "DEER LODGE",
+      "uncoveredSqKm": 0.0002285050407677546
+    },
+    {
+      "county": "BROADWATER",
+      "uncoveredSqKm": 4.0528022469342266e-05
+    },
+    {
+      "county": "ROSEBUD",
+      "uncoveredSqKm": 1.3543606314446848e-05
+    },
+    {
+      "county": "MADISON",
+      "uncoveredSqKm": 3.3500787834915503e-06
+    },
+    {
+      "county": "GRANITE",
+      "uncoveredSqKm": 5.000528474135869e-07
+    },
+    {
+      "county": "DAWSON",
+      "uncoveredSqKm": 7.915226496137113e-08
+    },
+    {
+      "county": "TOOLE",
+      "uncoveredSqKm": 4.282886054033717e-08
+    },
+    {
+      "county": "SWEET GRASS",
+      "uncoveredSqKm": 4.037824775867928e-08
+    },
+    {
+      "county": "JUDITH BASIN",
+      "uncoveredSqKm": 2.5538177449578728e-08
+    },
+    {
+      "county": "TETON",
+      "uncoveredSqKm": 6.933336850729237e-09
+    },
+    {
+      "county": "TREASURE",
+      "uncoveredSqKm": 1.5554574580219344e-10
+    },
+    {
+      "county": "LIBERTY",
+      "uncoveredSqKm": 7.972598699152183e-14
+    },
+    {
+      "county": "GOLDEN VALLEY",
+      "uncoveredSqKm": 0.0
+    },
+    {
+      "county": "WHEATLAND",
+      "uncoveredSqKm": 0.0
+    },
+    {
+      "county": "FALLON",
+      "uncoveredSqKm": 0.0
+    },
+    {
+      "county": "PRAIRIE",
+      "uncoveredSqKm": 0.0
+    },
+    {
+      "county": "GARFIELD",
+      "uncoveredSqKm": 0.0
+    },
+    {
+      "county": "PONDERA",
+      "uncoveredSqKm": 0.0
+    }
+  ],
+  "coverage": {
+    "precinctUnionSqKm": 380183.07872421097,
+    "countyUnionSqKm": 380540.3908253542,
+    "countyAreaWithoutPrecinctSqKm": 358.24846265194566,
+    "precinctAreaOutsideCountiesSqKm": 0.9363615106269809,
+    "overlapSqKm": 0.7164468115234375
+  },
+  "passed": true
+}
