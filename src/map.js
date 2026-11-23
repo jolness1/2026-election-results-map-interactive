@@ -29,6 +29,40 @@ export function createElectionMap({
     pendingPoint = null;
   const appliedColors = new Map(),
     boundaryLoads = new Map();
+  const featureLookup = new Map([
+    ...geography.precincts.features.map((f) => [`precinct:${f.id}`, f]),
+    ...geography.counties.features.map((f) => [
+      `county:${f.properties.FIPS}`,
+      f,
+    ]),
+  ]);
+  const geographicBounds = new Map();
+  function getScreenBounds(kind, id) {
+    const key = `${kind}:${id}`;
+    const feature = featureLookup.get(key);
+    if (!feature) return null;
+    if (!geographicBounds.has(key)) {
+      const bounds = [Infinity, Infinity, -Infinity, -Infinity];
+      const polygons =
+        feature.geometry.type === "Polygon"
+          ? [feature.geometry.coordinates]
+          : feature.geometry.coordinates;
+      for (const polygon of polygons)
+        for (const ring of polygon)
+          for (const [lon, lat] of ring) {
+            bounds[0] = Math.min(bounds[0], lon);
+            bounds[1] = Math.min(bounds[1], lat);
+            bounds[2] = Math.max(bounds[2], lon);
+            bounds[3] = Math.max(bounds[3], lat);
+          }
+      geographicBounds.set(key, bounds);
+    }
+    const [west, south, east, north] = geographicBounds.get(key);
+    // This map is north-up Mercator without pitch/rotation, so two corners suffice.
+    const a = map.project([west, south]),
+      b = map.project([east, north]);
+    return { left: a.x, top: b.y, right: b.x, bottom: a.y };
+  }
   const cutoff = () => (stage.clientWidth > 600 ? 6 : 4.5);
   const scale = () => (map.getZoom() < cutoff() ? "county" : "precinct");
   const map = new mapboxgl.Map({
@@ -291,6 +325,14 @@ export function createElectionMap({
         filter: ["==", ["get", "DistrictNumber"], ""],
         paint: { "line-color": "#222222", "line-width": 2.5 },
       });
+    // Interactive outlines must remain above every static boundary stroke/casing.
+    for (const id of [
+      "county-selected",
+      "precinct-selected",
+      "county-hover",
+      "precinct-hover",
+    ])
+      map.moveLayer(id, before);
     ready = true;
     applyColors();
     select(selected);
@@ -366,6 +408,7 @@ export function createElectionMap({
     },
     select,
     selectCounty,
+    getScreenBounds,
     resetView,
     destroy() {
       destroyed = true;

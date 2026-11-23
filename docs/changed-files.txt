@@ -30,6 +30,8 @@ A	docs/screenshots/election-760.png
 A	docs/screenshots/election-county.png
 A	docs/screenshots/election-statewide.png
 A	docs/screenshots/nested-production.png
+A	docs/screenshots/tooltip-county-placement.png
+A	docs/screenshots/tooltip-precinct-placement.png
 A	docs/source-audit.md
 M	index.html
 M	package-lock.json
@@ -332,6 +334,7 @@ D	scripts/import-photos.mjs
 D	scripts/import-photos.test.mjs
 A	scripts/prepare-geometry.mjs
 A	scripts/profile-interaction.mjs
+A	scripts/tooltip-position.test.mjs
 A	scripts/validate-election-data.mjs
 A	sources/election/2026-general-legislative-vote-counts.csv
 A	sources/election/2026-general-statewide-vote-counts.csv
@@ -379,6 +382,7 @@ D	src/profiles.js
 M	src/style.css
 A	src/ui/legend.js
 A	src/ui/results.js
+A	src/ui/tooltip-position.js
 A	tests/fixtures/2024-notebook-record.json
 D	tests/fixtures/people.geojson
 D	tests/fixtures/people.js

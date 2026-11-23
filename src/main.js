@@ -6,6 +6,7 @@ import { validateBoundaries, validatePrecincts } from "./data.js";
 import { calculate, aggregateVotes } from "./election/calculations.js";
 import { colorFor, states } from "./election/colors.js";
 import { renderLegend } from "./ui/legend.js";
+import { positionTooltip } from "./ui/tooltip-position.js";
 import { resultContent, presentation } from "./ui/results.js";
 const $ = (s) => document.querySelector(s);
 let electionMap,
@@ -22,6 +23,7 @@ let electionMap,
   explicitPrecinct = false,
   summaries = new Map(),
   tooltipKey = null,
+  tooltipPosition = null,
   revision = 0,
   selectionOrigin;
 const announce = (text) => {
@@ -201,6 +203,7 @@ function populatePrecincts() {
 function hideTooltip() {
   $("#tooltip").hidden = true;
   tooltipKey = null;
+  tooltipPosition = null;
 }
 function hover(info) {
   const nextCounty = info?.kind === "county" ? info.id : null;
@@ -236,8 +239,63 @@ function hover(info) {
   }
   tooltip.hidden = false;
   const stage = $(".map-viewport");
-  tooltip.style.left = `${Math.max(8, Math.min(info.point.x + 16, stage.clientWidth - tooltip.offsetWidth - 8))}px`;
-  tooltip.style.top = `${Math.max(8, Math.min(info.point.y + 12, stage.clientHeight - tooltip.offsetHeight - 8))}px`;
+  if (
+    !tooltipPosition ||
+    tooltipPosition.key !== key ||
+    (info.point.x >= tooltipPosition.left - 8 &&
+      info.point.x <= tooltipPosition.left + tooltipPosition.width + 8 &&
+      info.point.y >= tooltipPosition.top - 8 &&
+      info.point.y <= tooltipPosition.top + tooltipPosition.height + 8)
+  ) {
+    const stageRect = stage.getBoundingClientRect();
+    const controls = [
+      ...stage.querySelectorAll(
+        "#reset-map, .mapboxgl-ctrl-top-right .mapboxgl-ctrl, .mapboxgl-ctrl-bottom-left .mapboxgl-ctrl, .mapboxgl-ctrl-bottom-right .mapboxgl-ctrl",
+      ),
+    ]
+      .filter((e) => !e.hidden)
+      .map((e) => {
+        const r = e.getBoundingClientRect();
+        return {
+          left: r.left - stageRect.left,
+          top: r.top - stageRect.top,
+          right: r.right - stageRect.left,
+          bottom: r.bottom - stageRect.top,
+        };
+      });
+    const protectedBounds = [];
+    if (selectedId) {
+      const precinctScope = detailMode === "precinct" || explicitPrecinct;
+      protectedBounds.push(
+        electionMap?.getScreenBounds(
+          precinctScope ? "precinct" : "county",
+          precinctScope
+            ? selectedId
+            : features.get(selectedId).properties.countyFips,
+        ),
+      );
+    }
+    if (selectedCounty)
+      protectedBounds.push(
+        electionMap?.getScreenBounds("county", selectedCounty),
+      );
+    tooltipPosition = {
+      key,
+      width: tooltip.offsetWidth,
+      height: tooltip.offsetHeight,
+      ...positionTooltip({
+        point: info.point,
+        width: tooltip.offsetWidth,
+        height: tooltip.offsetHeight,
+        viewport: { width: stage.clientWidth, height: stage.clientHeight },
+        bounds: electionMap?.getScreenBounds(info.kind, info.id),
+        protectedBounds: protectedBounds.filter(Boolean),
+        controls,
+      }),
+    };
+  }
+  tooltip.style.left = `${tooltipPosition.left}px`;
+  tooltip.style.top = `${tooltipPosition.top}px`;
 }
 async function changeRace(id) {
   const race = index.races.find((r) => r.id === id && r.suitable);

@@ -734,3 +734,147 @@ test("same-feature hover events are coalesced and tooltip content is reused", as
   expect(counts.first).toBeGreaterThan(0);
   expect(counts.mutations).toBe(counts.first);
 });
+
+async function hoverActualFeature(page, kind, feature) {
+  const bounds = [Infinity, Infinity, -Infinity, -Infinity];
+  const polygons =
+    feature.geometry.type === "Polygon"
+      ? [feature.geometry.coordinates]
+      : feature.geometry.coordinates;
+  for (const polygon of polygons)
+    for (const ring of polygon)
+      for (const [lon, lat] of ring) {
+        bounds[0] = Math.min(bounds[0], lon);
+        bounds[1] = Math.min(bounds[1], lat);
+        bounds[2] = Math.max(bounds[2], lon);
+        bounds[3] = Math.max(bounds[3], lat);
+      }
+  const id = kind === "county" ? feature.properties.FIPS : feature.id;
+  const target = await page.evaluate(
+    ({ bounds, id, kind }) => {
+      const map = window.__testMap,
+        a = map.project([bounds[0], bounds[1]]),
+        b = map.project([bounds[2], bounds[3]]);
+      const box = { left: a.x, top: b.y, right: b.x, bottom: a.y };
+      const visible = {
+        left: Math.max(20, box.left),
+        top: Math.max(75, box.top),
+        right: Math.min(map.getCanvas().clientWidth - 20, box.right),
+        bottom: Math.min(map.getCanvas().clientHeight - 35, box.bottom),
+      };
+      for (const fy of [0.5, 0.25, 0.75, 0.1, 0.9])
+        for (const fx of [0.5, 0.25, 0.75, 0.1, 0.9]) {
+          const x = visible.left + (visible.right - visible.left) * fx,
+            y = visible.top + (visible.bottom - visible.top) * fy;
+          const hit = map.queryRenderedFeatures([x, y], {
+            layers: [kind === "county" ? "county-hit-areas" : "precinct-fills"],
+          })[0];
+          if (hit && (kind === "county" ? hit.properties.FIPS : hit.id) === id)
+            return { x, y, box };
+        }
+      return null;
+    },
+    { bounds, id, kind },
+  );
+  expect(target).not.toBeNull();
+  const stage = await page.locator("#map").boundingBox();
+  await page.mouse.move(stage.x + target.x, stage.y + target.y);
+  await expect(page.locator("#tooltip")).toBeVisible();
+  const tooltip = await page.locator("#tooltip").boundingBox();
+  const box = {
+    left: tooltip.x - stage.x,
+    top: tooltip.y - stage.y,
+    right: tooltip.x - stage.x + tooltip.width,
+    bottom: tooltip.y - stage.y + tooltip.height,
+  };
+  expect(
+    box.left >= 8 &&
+      box.top >= 8 &&
+      box.right <= stage.width - 8 &&
+      box.bottom <= stage.height - 8,
+  ).toBe(true);
+  expect(
+    box.right <= target.box.left ||
+      box.left >= target.box.right ||
+      box.bottom <= target.box.top ||
+      box.top >= target.box.bottom,
+  ).toBe(true);
+  return target;
+}
+
+test("tooltip leaves the hovered county and precinct visible; hover outlines are above static boundaries", async ({
+  page,
+}) => {
+  await openMap(page);
+  const layers = await page.evaluate(() =>
+    window.__testMap.getStyle().layers.map((l) => l.id),
+  );
+  for (const hover of [
+    "county-hover",
+    "precinct-hover",
+    "county-selected",
+    "precinct-selected",
+  ])
+    for (const boundary of [
+      "county-boundaries",
+      "precinct-outlines",
+      "reservation-boundaries",
+      "state-boundary",
+      "contest-congress-outline",
+      "contest-psc-outline",
+    ])
+      expect(layers.indexOf(hover)).toBeGreaterThan(layers.indexOf(boundary));
+  const counties = JSON.parse(
+    readFileSync("public/data/counties.geojson", "utf8"),
+  );
+  await page.locator("#county").selectOption("015");
+  await hoverActualFeature(
+    page,
+    "county",
+    counties.features.find((f) => f.properties.FIPS === "079"),
+  );
+  await expect(page.locator("#tooltip")).toContainText("Prairie County");
+  const coveredCounties = await page.evaluate(() => {
+    const tip = document.querySelector("#tooltip").getBoundingClientRect(),
+      stage = document.querySelector("#map").getBoundingClientRect();
+    return window.__testMap
+      .queryRenderedFeatures(
+        [
+          [tip.left - stage.left, tip.top - stage.top],
+          [tip.right - stage.left, tip.bottom - stage.top],
+        ],
+        { layers: ["county-hit-areas"] },
+      )
+      .map((f) => f.properties.FIPS);
+  });
+  expect(coveredCounties).not.toContain("015");
+  await page.screenshot({
+    path: "docs/screenshots/tooltip-county-placement.png",
+    fullPage: true,
+  });
+  await page.locator("#close-details").click();
+  await page.evaluate(() =>
+    window.__testMap.jumpTo({ center: [-111.0, 47.6], zoom: 7 }),
+  );
+  await expect
+    .poll(() =>
+      page.evaluate(() => window.__testMap.isSourceLoaded("precincts")),
+    )
+    .toBe(true);
+  const feature = precincts.features.find(
+    (f) =>
+      f.properties.county === "Chouteau" &&
+      f.properties.resultPrecinct === "CARTER 4",
+  );
+  await hoverActualFeature(page, "precinct", feature);
+  await expect(page.locator("#tooltip")).toContainText("CARTER 4");
+  await expect
+    .poll(() =>
+      page.evaluate(() => window.__testMap.getFilter("precinct-hover").at(-1)),
+    )
+    .toBe(feature.id);
+  await page.screenshot({
+    path: "docs/screenshots/tooltip-precinct-placement.png",
+    fullPage: true,
+  });
+});

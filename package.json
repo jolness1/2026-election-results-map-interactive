@@ -16,7 +16,7 @@
     "data:build": "node scripts/build-election-data.mjs",
     "data:validate": "node scripts/validate-election-data.mjs",
     "test:data": "node --test scripts/election.test.mjs",
-    "test:unit": "node --test scripts/election.test.mjs scripts/deploy.test.mjs",
+    "test:unit": "node --test scripts/*.test.mjs",
     "prebuild:production": "npm run data:validate",
     "data:spot-check": "node scripts/editorial-spot-checks.mjs",
     "build:plan": "npm run data:validate && node scripts/build-production.mjs --plan-only"
