@@ -22,6 +22,7 @@ A	docs/observable-map-390.png
 A	docs/performance-after.json
 A	docs/performance-before.json
 A	docs/rendering-benchmark.json
+A	docs/screenshots/compact-tooltip.png
 A	docs/screenshots/election-1200.png
 A	docs/screenshots/election-320.png
 A	docs/screenshots/election-390.png

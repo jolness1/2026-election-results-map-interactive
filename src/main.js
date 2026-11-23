@@ -225,6 +225,7 @@ function hover(info) {
       race: currentRace,
       result,
       scope: info.kind === "county" ? "County" : "Precinct",
+      compact: true,
     });
     tooltipKey = key;
   }

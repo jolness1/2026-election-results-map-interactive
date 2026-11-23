@@ -37,6 +37,7 @@ export function resultContent(
     race,
     result,
     county = false,
+    compact = false,
     scope = county ? "County" : "Precinct",
   },
 ) {
@@ -47,6 +48,7 @@ export function resultContent(
   const label = document.createElement("p");
   label.className = "race-name";
   label.textContent = race.label;
+  label.title = race.label;
   container.append(label);
   const summary = document.createElement("p");
   summary.className = "result-summary";
@@ -57,6 +59,37 @@ export function resultContent(
       : result.status === "tie"
         ? "Tied for the lead."
         : messages[result.status] || messages.missing;
+  if (compact) {
+    const shortMessages = {
+      missing: "No reported results for this contest.",
+      unmatched: "Boundary match awaiting review.",
+      zero: "Zero candidate votes reported.",
+      incomplete: "Incomplete candidate records.",
+      split: "Split congressional precinct; select for details.",
+      jurisdiction: "District boundary awaiting review.",
+    };
+    summary.textContent =
+      result.status === "result"
+        ? `${leader.label} leads by ${(result.margin * 100).toFixed(1)} points.`
+        : result.status === "tie"
+          ? "Tied for the lead."
+          : shortMessages[result.status] || shortMessages.missing;
+    container.append(summary);
+    if (result.status === "result") {
+      const votes = document.createElement("p");
+      votes.className = "tooltip-votes";
+      const candidate = result.candidates.find(
+        (c) => c.candidateId === result.leaderId,
+      );
+      votes.textContent = `${number(candidate.votes)} votes · ${percent(candidate.share)} share`;
+      container.append(votes);
+    }
+    const hint = document.createElement("p");
+    hint.className = "tooltip-hint";
+    hint.textContent = "Click for full results";
+    container.append(hint);
+    return;
+  }
   container.append(summary);
   if (result.totalCandidateVotes != null) {
     const table = document.createElement("table");

@@ -213,8 +213,16 @@ test("map hover supports county summaries and precinct vote details; clicking se
   await page.mouse.move(bounds.x + point.x, bounds.y + point.y);
   await expect(page.locator("#tooltip")).toBeVisible();
   await expect(page.locator("#tooltip")).toContainText(
-    "Precinct candidate votes",
+    "Click for full results",
   );
+  await expect(page.locator("#tooltip table")).toHaveCount(0);
+  const tooltip = await page.locator("#tooltip").boundingBox();
+  expect(tooltip.width).toBeLessThanOrEqual(250);
+  expect(tooltip.height).toBeLessThan(200);
+  await page.screenshot({
+    path: "docs/screenshots/compact-tooltip.png",
+    fullPage: true,
+  });
   await page.mouse.click(bounds.x + point.x, bounds.y + point.y);
   await expect(page.locator("#close-details")).toBeVisible();
   await expect(page.locator("#precinct")).toHaveValue(point.id);
@@ -588,14 +596,20 @@ test("sidebar starts with statewide totals including unmapped votes, selects cou
   await expect(page.locator("#details")).toContainText(
     "489,269 candidate votes",
   );
-  await page.screenshot({path:"docs/screenshots/election-statewide.png",fullPage:true});
+  await page.screenshot({
+    path: "docs/screenshots/election-statewide.png",
+    fullPage: true,
+  });
   await page.locator("#county").selectOption("009");
   await expect(page.locator("#details h2")).toHaveText("Carbon County");
   const total = calculate(senate.counties["009"].votes).totalCandidateVotes;
   await expect(page.locator("#details")).toContainText(
     `${total.toLocaleString("en-US")} candidate votes`,
   );
-  await page.screenshot({path:"docs/screenshots/election-county.png",fullPage:true});
+  await page.screenshot({
+    path: "docs/screenshots/election-county.png",
+    fullPage: true,
+  });
   await change(page, "ci-132");
   await expect(page.locator("#details h2")).toHaveText("Carbon County");
   await expect(page.locator("#details")).toContainText("CI-132");
