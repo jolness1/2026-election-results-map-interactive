@@ -3,8 +3,8 @@
 > node scripts/deploy.mjs --invalidate
 
 PLAN ONLY: 160 files; entry document last; existing assets retained.
-"aws" "s3" "cp" "dist/assets/index-ayKzV4WO.js" "s3://projects.montanafreepress.org/elections/2026/precincts/assets/index-ayKzV4WO.js" "--content-type" "text/javascript" "--cache-control" "public,max-age=31536000,immutable" "--only-show-errors"
-"aws" "s3" "cp" "dist/assets/index-DyRI8aSG.css" "s3://projects.montanafreepress.org/elections/2026/precincts/assets/index-DyRI8aSG.css" "--content-type" "text/css" "--cache-control" "public,max-age=31536000,immutable" "--only-show-errors"
+"aws" "s3" "cp" "dist/assets/index-BRi4GUvL.css" "s3://projects.montanafreepress.org/elections/2026/precincts/assets/index-BRi4GUvL.css" "--content-type" "text/css" "--cache-control" "public,max-age=31536000,immutable" "--only-show-errors"
+"aws" "s3" "cp" "dist/assets/index-DLMUgggJ.js" "s3://projects.montanafreepress.org/elections/2026/precincts/assets/index-DLMUgggJ.js" "--content-type" "text/javascript" "--cache-control" "public,max-age=31536000,immutable" "--only-show-errors"
 "aws" "s3" "cp" "dist/data/counties.geojson" "s3://projects.montanafreepress.org/elections/2026/precincts/data/counties.geojson" "--content-type" "application/json" "--cache-control" "public,max-age=300,must-revalidate" "--only-show-errors"
 "aws" "s3" "cp" "dist/data/crosswalk.json" "s3://projects.montanafreepress.org/elections/2026/precincts/data/crosswalk.json" "--content-type" "application/json" "--cache-control" "public,max-age=300,must-revalidate" "--only-show-errors"
 "aws" "s3" "cp" "dist/data/districts.geojson" "s3://projects.montanafreepress.org/elections/2026/precincts/data/districts.geojson" "--content-type" "application/json" "--cache-control" "public,max-age=300,must-revalidate" "--only-show-errors"

@@ -38,6 +38,9 @@ export function resultContent(
     result,
     county = false,
     compact = false,
+    countyLabel,
+    precinctLabel,
+    wilderness = false,
     scope = county ? "County" : "Precinct",
   },
 ) {
@@ -60,34 +63,89 @@ export function resultContent(
         ? "Tied for the lead."
         : messages[result.status] || messages.missing;
   if (compact) {
+    // The notebook-style tooltip uses compact sections, not a second result table.
+    h.replaceChildren();
+    for (const line of [countyLabel || title, precinctLabel].filter(Boolean)) {
+      const element = document.createElement("span");
+      element.textContent = line;
+      h.append(element);
+    }
+    if (wilderness && result.status === "zero") {
+      label.remove();
+      const note = document.createElement("p");
+      note.className = "tooltip-wilderness";
+      note.textContent =
+        "This precinct contains the Bob Marshall Wilderness and doesn't conduct elections.";
+      container.append(note);
+      return;
+    }
     const shortMessages = {
       missing: "No reported results for this contest.",
       unmatched: "Boundary match awaiting review.",
       zero: "Zero candidate votes reported.",
       incomplete: "Incomplete candidate records.",
-      split: "Split congressional precinct; select for details.",
+      split:
+        "Split congressional precinct; counts cover only the selected district.",
       jurisdiction: "District boundary awaiting review.",
     };
-    summary.textContent =
-      result.status === "result"
-        ? `${leader.label} leads by ${(result.margin * 100).toFixed(1)} points.`
-        : result.status === "tie"
+    summary.replaceChildren();
+    if (result.status === "result") {
+      const winnerLine = document.createElement("span");
+      const name = document.createElement("strong");
+      name.textContent = leader.label;
+      name.style.color = palettes[leader.palette].at(-1);
+      winnerLine.append(name, document.createTextNode(" leads by"));
+      const marginLine = document.createElement("span");
+      const margin = document.createElement("strong");
+      margin.textContent = number(result.marginVotes);
+      const share = document.createElement("strong");
+      share.textContent = `${Math.round(result.margin * 100)} percentage-point`;
+      marginLine.append(
+        margin,
+        document.createTextNode(" votes (a "),
+        share,
+        document.createTextNode(" margin)"),
+      );
+      summary.append(winnerLine, marginLine);
+    } else
+      summary.textContent =
+        result.status === "tie"
           ? "Tied for the lead."
           : shortMessages[result.status] || shortMessages.missing;
     container.append(summary);
-    if (result.status === "result") {
-      const votes = document.createElement("p");
-      votes.className = "tooltip-votes";
-      const candidate = result.candidates.find(
-        (c) => c.candidateId === result.leaderId,
-      );
-      votes.textContent = `${number(candidate.votes)} votes · ${percent(candidate.share)} share`;
-      container.append(votes);
+    if (result.totalCandidateVotes != null) {
+      const breakdown = document.createElement("div");
+      breakdown.className = "tooltip-breakdown";
+      const total = document.createElement("p");
+      const count = document.createElement("strong");
+      count.textContent = number(result.totalCandidateVotes);
+      total.append(count, document.createTextNode(" candidate votes"));
+      breakdown.append(total);
+      const partyLabels = {
+        Republican: "R",
+        Democrat: "D",
+        Independent: "I",
+        Libertarian: "L",
+        Green: "G",
+        "Non-Partisan": "nonpartisan",
+      };
+      for (const c of result.candidates) {
+        const meta = race.candidates.find((m) => m.id === c.candidateId);
+        const row = document.createElement("p");
+        row.className = "tooltip-candidate";
+        row.style.color = palettes[meta.palette].at(-1);
+        const votes = document.createElement("strong");
+        votes.textContent = `${number(c.votes)} (${c.share == null ? "—" : `${Math.round(c.share * 100)}%`})`;
+        row.append(
+          votes,
+          document.createTextNode(
+            ` – ${meta.label}${meta.party ? ` (${partyLabels[meta.party] || meta.party})` : ""}`,
+          ),
+        );
+        breakdown.append(row);
+      }
+      container.append(breakdown);
     }
-    const hint = document.createElement("p");
-    hint.className = "tooltip-hint";
-    hint.textContent = "Click for full results";
-    container.append(hint);
     return;
   }
   container.append(summary);

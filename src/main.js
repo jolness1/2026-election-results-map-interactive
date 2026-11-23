@@ -226,6 +226,11 @@ function hover(info) {
       result,
       scope: info.kind === "county" ? "County" : "Precinct",
       compact: true,
+      countyLabel: `${f ? f.properties.county : countyName(info.id)} County`,
+      precinctLabel: f
+        ? f.properties.resultPrecinct || f.properties.name
+        : null,
+      wilderness: f?.id === "30029-000056",
     });
     tooltipKey = key;
   }

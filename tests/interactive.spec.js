@@ -212,13 +212,25 @@ test("map hover supports county summaries and precinct vote details; clicking se
   point = await visiblePoint(page);
   await page.mouse.move(bounds.x + point.x, bounds.y + point.y);
   await expect(page.locator("#tooltip")).toBeVisible();
-  await expect(page.locator("#tooltip")).toContainText(
-    "Click for full results",
-  );
+  await expect(page.locator("#tooltip")).toContainText("candidate votes");
+  await expect(page.locator("#tooltip .tooltip-candidate")).toHaveCount(4);
+  const record = senate.records[point.id];
+  for (const candidate of record.votes) {
+    const meta = race("us-senate").candidates.find(
+      (c) => c.id === candidate.candidateId,
+    );
+    const row = page
+      .locator("#tooltip .tooltip-candidate")
+      .filter({ hasText: meta.label });
+    await expect(row).toContainText(
+      `${candidate.votes.toLocaleString("en-US")} (${Math.round((candidate.votes / record.totalCandidateVotes) * 100)}%)`,
+    );
+  }
+  await expect(page.locator("#tooltip h2 span")).toHaveCount(2);
   await expect(page.locator("#tooltip table")).toHaveCount(0);
   const tooltip = await page.locator("#tooltip").boundingBox();
   expect(tooltip.width).toBeLessThanOrEqual(250);
-  expect(tooltip.height).toBeLessThan(200);
+  expect(tooltip.height).toBeLessThan(300);
   await page.screenshot({
     path: "docs/screenshots/compact-tooltip.png",
     fullPage: true,

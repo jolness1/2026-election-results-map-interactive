@@ -373,13 +373,24 @@ summary {
   -webkit-line-clamp: 2;
   overflow: hidden;
 }
-#tooltip .tooltip-votes,
-#tooltip .tooltip-hint {
-  font-size: 0.75rem;
-  color: var(--muted);
+#tooltip h2 span,
+#tooltip .result-summary > span {
+  display: block;
 }
-#tooltip .tooltip-hint {
-  margin-bottom: 0;
+#tooltip .race-name,
+#tooltip .tooltip-wilderness {
+  font-style: italic;
+  font-weight: 400;
+}
+#tooltip .tooltip-breakdown {
+  margin-top: 7px;
+}
+#tooltip .tooltip-breakdown p {
+  margin: 2px 0;
+}
+#tooltip .tooltip-candidate {
+  font-size: 0.75rem;
+  line-height: 1.35;
 }
 #tooltip p {
   margin: 5px 0;
