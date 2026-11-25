@@ -38,7 +38,14 @@ export function renderLegend(container, race, data) {
     bins.append(cell);
   }
   grid.append(bins);
-  for (const candidate of race.candidates) {
+  // Every candidate shares the same denominator, so vote totals give exact
+  // share ordering without display rounding. Break ties alphabetically.
+  const candidates = [...race.candidates].sort(
+    (a, b) =>
+      (aggregate.get(b.id) || 0) - (aggregate.get(a.id) || 0) ||
+      a.label.localeCompare(b.label, "en"),
+  );
+  for (const candidate of candidates) {
     const label = document.createElement("span");
     label.className = "candidate-key";
     label.textContent = `${candidate.label}${candidate.party ? ` (${{ Republican: "R", Democrat: "D", Independent: "I", Libertarian: "L", Green: "G", "Non-Partisan": "nonpartisan" }[candidate.party] || candidate.party})` : ""} · ${percent(total.candidates.find((c) => c.candidateId === candidate.id)?.share)}${total.leaderId === candidate.id ? " *" : ""}`;
