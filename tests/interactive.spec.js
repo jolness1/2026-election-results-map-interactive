@@ -1072,3 +1072,229 @@ test("minimum zoom refits when the embed changes width", async ({ page }) => {
     .poll(() => page.evaluate(() => window.__testMap.getMinZoom()))
     .toBeCloseTo(desktop, 4);
 });
+
+const historyIndex = (year) =>
+  JSON.parse(readFileSync(`public/data/history/${year}/races.json`, "utf8"));
+const historyResults = (year, id) =>
+  JSON.parse(
+    readFileSync(`public/data/history/${year}/results/${id}.json`, "utf8"),
+  );
+async function changeYear(page, year) {
+  await page.locator("#year").selectOption(String(year));
+  await expect(page.locator("#legend")).toHaveAttribute("aria-busy", "false");
+  await expect(page.locator("#status")).toBeHidden();
+  await expect(page.locator("#source-status")).toContainText(String(year));
+}
+
+test("year comparison loads historical data on demand, keeps the county and camera, and reuses one map", async ({
+  page,
+}) => {
+  const historicalRequests = [];
+  page.on("request", (r) => {
+    if (r.url().includes("/data/history/")) historicalRequests.push(r.url());
+  });
+  await openMap(page);
+  expect(historicalRequests).toEqual([]);
+  await expect(page.locator("#year option")).toHaveText([
+    "2026",
+    "2024",
+    "2022",
+  ]);
+  await selectCounty(page, "005");
+  const camera = await page.evaluate(() => ({
+    center: window.__testMap.getCenter().toArray(),
+    zoom: window.__testMap.getZoom(),
+  }));
+  await changeYear(page, 2024);
+  await expect(page.locator("#race")).toHaveValue("us-senate");
+  await expect(page.locator("#details h2")).toHaveText("Blaine County");
+  await expect(page.locator("#details")).toContainText("JON TESTER");
+  await expect(page.locator("#details")).not.toContainText("KURT ALME");
+  const expected = historyResults(2024, "us-senate").counties["005"];
+  for (const candidate of historyIndex(2024).races.find(
+    (r) => r.id === "us-senate",
+  ).candidates) {
+    const count = expected.votes.find(
+      (v) => v.candidateId === candidate.id,
+    ).votes;
+    await expect(
+      page.locator("#details tr").filter({ hasText: candidate.label }),
+    ).toContainText(count.toLocaleString("en-US"));
+  }
+  expect(
+    await page.evaluate(() => ({
+      center: window.__testMap.getCenter().toArray(),
+      zoom: window.__testMap.getZoom(),
+    })),
+  ).toEqual(camera);
+  expect(await page.evaluate(() => window.__mapInstances)).toBe(1);
+  expect(
+    await page.evaluate(
+      () => window.__testMap.getSource("precincts")._data.features.length,
+    ),
+  ).toBe(727);
+  await page.locator("#close-details").click();
+  await page.getByRole("button", { name: "Reset to Montana" }).click();
+  await expect
+    .poll(() => page.evaluate(() => window.__testMap.isMoving()))
+    .toBe(false);
+  await page.screenshot({
+    path: "docs/screenshots/comparison-2024-desktop.png",
+    fullPage: true,
+  });
+  await changeYear(page, 2026);
+  await expect(page.locator("#details")).toContainText("KURT ALME");
+  await expect(page.locator("#details")).not.toContainText("JON TESTER");
+  expect(
+    await page.evaluate(
+      () => window.__testMap.getSource("precincts")._data.features.length,
+    ),
+  ).toBe(728);
+});
+
+test("2022 uses its own boundaries, explains the absent Senate race, and preserves a House race across years", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openMap(page);
+  await changeYear(page, 2022);
+  await expect(page.locator("#race option")).toHaveCount(8);
+  await expect(page.locator("#race")).toHaveValue("us-house-west");
+  await expect(page.locator("#comparison-note")).toContainText(
+    "U.S. Senate is unavailable in 2022",
+  );
+  await expect(page.locator("#details")).toContainText("JOHN LAMB");
+  expect(
+    await page.evaluate(
+      () => window.__testMap.getSource("precincts")._data.features.length,
+    ),
+  ).toBe(666);
+  await change(page, "us-house-east");
+  await expect(page.locator("#comparison-note")).not.toContainText(
+    "showing U.S. House 1",
+  );
+  await expect(page.locator("#details")).toContainText("GARY BUCHANAN");
+  await page.screenshot({
+    path: "docs/screenshots/comparison-2022-mobile.png",
+    fullPage: true,
+  });
+  const before = await page.evaluate(() => window.__testMap.getZoom());
+  await changeYear(page, 2024);
+  await expect(page.locator("#race")).toHaveValue("us-house-east");
+  await expect(page.locator("#details")).toContainText("TROY DOWNING");
+  expect(await page.evaluate(() => window.__testMap.getZoom())).toBe(before);
+  expect(await page.evaluate(() => window.__mapInstances)).toBe(1);
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+});
+
+test("historical precinct selection uses historical votes, clears to county on year change, and supports ballot and court colors", async ({
+  page,
+}) => {
+  await openMap(page);
+  await changeYear(page, 2024);
+  const geo = JSON.parse(
+    readFileSync("public/data/history/2024/precincts.geojson", "utf8"),
+  );
+  const feature = geo.features.find(
+    (f) =>
+      f.properties.countyFips === "001" && f.properties.NUMBER === "000001",
+  );
+  await selectMapFeature(page, "precinct", feature);
+  const data = historyResults(2024, "us-senate").records[feature.id];
+  for (const candidate of historyIndex(2024).races.find(
+    (r) => r.id === "us-senate",
+  ).candidates) {
+    const votes = data.votes.find((v) => v.candidateId === candidate.id).votes;
+    await expect(
+      page.locator("#details tr").filter({ hasText: candidate.label }),
+    ).toContainText(votes.toLocaleString("en-US"));
+  }
+  for (const id of ["ci-128", "supreme-court-chief", "psc-3"]) {
+    await change(page, id);
+    const race = historyIndex(2024).races.find((r) => r.id === id),
+      result = historyResults(2024, id).records[feature.id];
+    const color = colorFor(
+      { ...calculate(result.votes), status: result.status },
+      race,
+    );
+    expect(
+      await page.evaluate(
+        (id) =>
+          window.__testMap.getFeatureState({ source: "precincts", id }).color,
+        feature.id,
+      ),
+    ).toBe(color);
+  }
+  // Current district boundaries must never be drawn over a historical election.
+  expect(
+    await page.evaluate(
+      () => window.__testMap.getFilter("contest-psc-outline")[2],
+    ),
+  ).toBe("");
+  await changeYear(page, 2022);
+  await expect(page.locator("#details h2")).toHaveText("Beaverhead County");
+  expect(
+    await page.evaluate(
+      () => window.__testMap.getFilter("precinct-selected")[2],
+    ),
+  ).toBe("");
+  await expect(
+    page.locator('#methodology a[data-report="validation.json"]'),
+  ).toHaveAttribute("href", /history\/2022\/validation.json$/);
+});
+
+test("rapid election changes cannot display a slower old year or cached candidate set", async ({
+  page,
+}) => {
+  await openMap(page);
+  await page.route("**/data/history/2024/races.json", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    await route.continue();
+  });
+  await page.locator("#year").selectOption("2024");
+  await page.locator("#year").selectOption("2022");
+  await expect(page.locator("#legend")).toHaveAttribute("aria-busy", "false");
+  await expect(page.locator("#details")).toContainText("MONICA TRANEL");
+  await page.waitForTimeout(800);
+  await expect(page.locator("#year")).toHaveValue("2022");
+  await expect(page.locator("#race option")).toHaveCount(8);
+  await changeYear(page, 2026);
+  await change(page, "us-senate");
+  await expect(page.locator("#details")).toContainText("KURT ALME");
+  await expect(page.locator("#details")).not.toContainText("JON TESTER");
+  expect(await page.evaluate(() => window.__mapInstances)).toBe(1);
+});
+
+test("historical loading failures remove old vote counts and allow a retry", async ({
+  page,
+}) => {
+  await openMap(page);
+  await page.route("**/data/history/2024/races.json", (route) =>
+    route.fulfill({ json: { schemaVersion: 99 } }),
+  );
+  await page.locator("#year").selectOption("2024");
+  await expect(page.locator("#status")).toContainText(
+    "contest index is missing or invalid",
+  );
+  await expect(page.locator("#details")).not.toContainText("KURT ALME");
+  await expect(page.locator("#race")).toBeDisabled();
+  await page.unroute("**/data/history/2024/races.json");
+  await changeYear(page, 2024);
+  await expect(page.locator("#details")).toContainText("JON TESTER");
+});
+
+test("historical year assets work under the production nested path without a token", async ({
+  page,
+}) => {
+  await page.goto("http://127.0.0.1:4176/elections/2026/precincts/index.html");
+  await expect(page.locator("#race")).toBeEnabled();
+  await changeYear(page, 2024);
+  await expect(page.locator("#details")).toContainText("JON TESTER");
+  await changeYear(page, 2022);
+  await expect(page.locator("#details")).toContainText("MONICA TRANEL");
+  await expect(page.locator("#source-status")).toContainText(
+    "Archived unofficial",
+  );
+});

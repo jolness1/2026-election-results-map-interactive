@@ -153,3 +153,6 @@ test-results/
 .DS_Store
 
 .test-map-build/
+
+# Python source-preparation cache
+__pycache__/

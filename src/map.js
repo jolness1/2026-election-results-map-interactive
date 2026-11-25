@@ -30,6 +30,13 @@ export function createElectionMap({
     pendingPoint = null;
   const appliedColors = new Map(),
     boundaryLoads = new Map();
+  const compactPrecincts = (data) => ({
+    ...data,
+    features: data.features.map((f) => ({
+      ...f,
+      properties: { id: f.id, countyFips: f.properties.countyFips },
+    })),
+  });
   const featureLookup = new Map([
     ...geography.precincts.features.map((f) => [`precinct:${f.id}`, f]),
     ...geography.counties.features.map((f) => [
@@ -160,13 +167,15 @@ export function createElectionMap({
   }
   function borders() {
     if (!ready) return;
-    const congress =
-      race?.id === "us-house-west"
+    const congress = race?.historical
+      ? ""
+      : race?.id === "us-house-west"
         ? "1"
         : race?.id === "us-house-east"
           ? "2"
           : "";
-    const psc = race?.id.startsWith("psc-") ? race.id.slice(4) : "";
+    const psc =
+      !race?.historical && race?.id.startsWith("psc-") ? race.id.slice(4) : "";
     filter("contest-congress-outline", "DistrictNumber", congress);
     filter("contest-psc-outline", "DistrictNumber", psc);
     if (congress) loadBoundary("districts");
@@ -444,6 +453,43 @@ export function createElectionMap({
   });
   observer.observe(stage);
   return {
+    replacePrecincts(precincts) {
+      clearHover();
+      geography = { ...geography, precincts };
+      for (const key of featureLookup.keys())
+        if (key.startsWith("precinct:")) featureLookup.delete(key);
+      for (const f of precincts.features)
+        featureLookup.set(`precinct:${f.id}`, f);
+      geographicBounds.clear();
+      appliedColors.clear();
+      colors = new Map();
+      select(null);
+      if (!ready) return Promise.resolve();
+      map.removeFeatureState({ source: "precincts" });
+      return new Promise((resolve, reject) => {
+        const timeout = setTimeout(() => {
+          map.off("sourcedata", loaded);
+          reject(
+            new Error(
+              "The election-year boundaries could not load. Select the year again to retry.",
+            ),
+          );
+        }, 15000);
+        function loaded(event) {
+          if (
+            event.sourceId !== "precincts" ||
+            !map.isSourceLoaded("precincts")
+          )
+            return;
+          clearTimeout(timeout);
+          map.off("sourcedata", loaded);
+          applyColors();
+          resolve();
+        }
+        map.on("sourcedata", loaded);
+        map.getSource("precincts").setData(compactPrecincts(precincts));
+      });
+    },
     setPresentation(nextColors, nextRace) {
       colors = nextColors;
       race = nextRace;

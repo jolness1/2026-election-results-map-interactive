@@ -1,0 +1,44 @@
+[
+  {
+    "countyFips": "017",
+    "geometryNumber": "000001",
+    "geometryName": "WASHINGTON SCH",
+    "resultPrecinct": "WASHINGTON",
+    "reason": "Historical 2022 notebook exception: school suffix / Senior Center abbreviation."
+  },
+  {
+    "countyFips": "017",
+    "geometryNumber": "000003",
+    "geometryName": "HIGHLAND PARK SCH",
+    "resultPrecinct": "HIGHLAND PARK",
+    "reason": "Historical 2022 notebook exception: school suffix / Senior Center abbreviation."
+  },
+  {
+    "countyFips": "017",
+    "geometryNumber": "000004",
+    "geometryName": "JEFFERSON SCH",
+    "resultPrecinct": "JEFFERSON",
+    "reason": "Historical 2022 notebook exception: school suffix / Senior Center abbreviation."
+  },
+  {
+    "countyFips": "017",
+    "geometryNumber": "000013",
+    "geometryName": "KNOWLTON SCH",
+    "resultPrecinct": "KNOWLTON",
+    "reason": "Historical 2022 notebook exception: school suffix / Senior Center abbreviation."
+  },
+  {
+    "countyFips": "063",
+    "geometryNumber": "0091SC",
+    "geometryName": "SENIOR CIT 91",
+    "resultPrecinct": "SENIOR CNTR 91",
+    "reason": "Historical 2022 notebook exception: school suffix / Senior Center abbreviation."
+  },
+  {
+    "countyFips": "063",
+    "geometryNumber": "0095SC",
+    "geometryName": "SENIOR CIT 95",
+    "resultPrecinct": "SENIOR CNTR 95",
+    "reason": "Historical 2022 notebook exception: school suffix / Senior Center abbreviation."
+  }
+]

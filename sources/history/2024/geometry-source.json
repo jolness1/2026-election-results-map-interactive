@@ -1,0 +1,9 @@
+{
+  "year": 2024,
+  "url": "https://static.observableusercontent.com/files/f2c9b45b12d2fbc732ead3794b23d7710e1773916930cd9aac06a310ed7e675f39bcd22569d888422842e19ef5dee1a36f4ad1db5624f22136ea8a9d084c9b4a",
+  "attachment": "2024-voting-precincts.topojson",
+  "lineage": "Montana State Library precinct compilation archived in the original election notebook; county supplied boundaries, source update fields retained.",
+  "sha256": "2e176117228bf7e16bdf4cf34dbb3830c89aa05bc0af09d3e91f88edbaaee436",
+  "crs": "WGS84 longitude/latitude (TopoJSON transform)",
+  "limitations": "Election-year reference geometry, not a legal survey. Source gaps and overlaps retained; year-to-year precinct continuity is not asserted."
+}

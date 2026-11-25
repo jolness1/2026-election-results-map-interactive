@@ -1,5 +1,7 @@
 import { calculate } from "../election/calculations.js";
 export async function fetchJSON(path) {
+  if (!/^[a-zA-Z0-9/.-]+$/.test(path) || path.includes(".."))
+    throw new Error("Invalid local data path.");
   const response = await fetch(new URL(`./data/${path}`, document.baseURI), {
     signal: AbortSignal.timeout(15000),
   });
@@ -12,6 +14,28 @@ export async function fetchJSON(path) {
   } catch {
     throw new Error(`Invalid JSON in ${path}.`);
   }
+}
+export function validateYears(data) {
+  if (
+    data?.schemaVersion !== 1 ||
+    !Array.isArray(data.years) ||
+    !data.years.length
+  )
+    throw new Error("The election year index is missing or invalid.");
+  const seen = new Set();
+  for (const y of data.years) {
+    if (
+      !/^20\d{2}$/.test(y.id) ||
+      seen.has(y.id) ||
+      y.label !== y.id ||
+      y.base !== (y.id === "2026" ? "" : `history/${y.id}/`)
+    )
+      throw new Error("Invalid election year metadata.");
+    seen.add(y.id);
+  }
+  if (!seen.has(data.defaultYear) || data.defaultYear !== "2026")
+    throw new Error("The default election year is unavailable.");
+  return data;
 }
 export function validateIndex(index) {
   if (
@@ -26,6 +50,7 @@ export function validateIndex(index) {
       !race.id ||
       ids.has(race.id) ||
       !race.label ||
+      (index.year != null && race.year !== index.year) ||
       !race.candidates?.length ||
       race.resultsPath !== `results/${race.id}.json` ||
       !/^[a-zA-Z0-9-]+$/.test(race.id)
@@ -38,7 +63,12 @@ export function validateIndex(index) {
   return index;
 }
 export function validateResults(data, race, precinctIds) {
-  if (data?.raceId !== race.id || !data.records || !data.counties)
+  if (
+    data?.raceId !== race.id ||
+    !data.records ||
+    !data.counties ||
+    (race.year != null && data.year !== race.year)
+  )
     throw new Error(`Invalid results for ${race.label}.`);
   const candidates = new Set(race.candidates.map((c) => c.id));
   for (const [id, r] of [
@@ -56,7 +86,7 @@ export function validateResults(data, race, precinctIds) {
   }
   return data;
 }
-export function resultLoader(precinctIds, initial = null) {
+export function resultLoader(precinctIds, initial = null, base = "") {
   const cache = new Map();
   if (initial)
     cache.set(
@@ -67,7 +97,7 @@ export function resultLoader(precinctIds, initial = null) {
     if (!cache.has(race.id))
       cache.set(
         race.id,
-        fetchJSON(race.resultsPath)
+        fetchJSON(`${base}${race.resultsPath}`)
           .then((d) => validateResults(d, race, precinctIds))
           .catch((e) => {
             cache.delete(race.id);

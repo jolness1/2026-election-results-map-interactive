@@ -1,0 +1,1255 @@
+[
+  {
+    "countyFips": "073",
+    "geometryNumber": "000019",
+    "geometryName": "BRADY_19",
+    "resultPrecinct": "19_BRADY",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "073",
+    "geometryNumber": "000020",
+    "geometryName": "HEART BUTTE_20",
+    "resultPrecinct": "20_HEART BUTTE",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "073",
+    "geometryNumber": "000023",
+    "geometryName": "DUPUYER_23",
+    "resultPrecinct": "23_DUPUYER",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "073",
+    "geometryNumber": "000024",
+    "geometryName": "CONRAD_24",
+    "resultPrecinct": "24_CONRAD",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "073",
+    "geometryNumber": "000027",
+    "geometryName": "CONRAD_27",
+    "resultPrecinct": "27_CONRAD",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "073",
+    "geometryNumber": "000029",
+    "geometryName": "CONRAD RURAL 29",
+    "resultPrecinct": "29_CONRAD RURAL",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "073",
+    "geometryNumber": "000034",
+    "geometryName": "VALIER_34",
+    "resultPrecinct": "34_VALIER",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "073",
+    "geometryNumber": "000035",
+    "geometryName": "VALIER (RURAL)_35",
+    "resultPrecinct": "35_VALIER RURAL",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "009",
+    "geometryNumber": "000001",
+    "geometryName": "P 1",
+    "resultPrecinct": "P 1 ROCKVALE-SILESIA",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "001",
+    "geometryNumber": "000001",
+    "geometryName": "PRECINCT 01",
+    "resultPrecinct": "PRECINCT 01 - D-CITY",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "001",
+    "geometryNumber": "000002",
+    "geometryName": "PRECINCT 02",
+    "resultPrecinct": "PRECINCT 02 - D-RURAL",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "009",
+    "geometryNumber": "000003",
+    "geometryName": "P 3",
+    "resultPrecinct": "P 3 RURAL JOLIET-BOYD",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "001",
+    "geometryNumber": "000003",
+    "geometryName": "PRECINCT 03",
+    "resultPrecinct": "PRECINCT 03 - D.RURAL",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "001",
+    "geometryNumber": "000004",
+    "geometryName": "PRECINCT 04",
+    "resultPrecinct": "PRECINCT 04 - LIMA",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "009",
+    "geometryNumber": "000005",
+    "geometryName": "P 5",
+    "resultPrecinct": "P 5 RURAL BRIDGER",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "001",
+    "geometryNumber": "000005",
+    "geometryName": "PRECINCT 05",
+    "resultPrecinct": "PRECINCT 05 - DELL",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "009",
+    "geometryNumber": "000006",
+    "geometryName": "P 6",
+    "resultPrecinct": "P 6 BELFRY-BEARCREEK",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "001",
+    "geometryNumber": "000006",
+    "geometryName": "PRECINCT 06",
+    "resultPrecinct": "PRECINCT 06 - D-CITY",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "009",
+    "geometryNumber": "000007",
+    "geometryName": "P 7",
+    "resultPrecinct": "P 7 ROBERTS",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "001",
+    "geometryNumber": "000007",
+    "geometryName": "PRECINCT 07",
+    "resultPrecinct": "PRECINCT 07 - D-RURAL",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "009",
+    "geometryNumber": "000008",
+    "geometryName": "P 8",
+    "resultPrecinct": "P 8 RED LODGE WARD 2",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "001",
+    "geometryNumber": "000008",
+    "geometryName": "PRECINCT 08",
+    "resultPrecinct": "PRECINCT 08 - GRANT",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "009",
+    "geometryNumber": "000009",
+    "geometryName": "P 9",
+    "resultPrecinct": "P 9 RED LODGE WARD 2",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "001",
+    "geometryNumber": "000009",
+    "geometryName": "PRECINCT 09",
+    "resultPrecinct": "PRECINCT 09 - D.RURAL",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "009",
+    "geometryNumber": "000010",
+    "geometryName": "P 10",
+    "resultPrecinct": "P 10 RED LODGE WARD 3",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "009",
+    "geometryNumber": "000011",
+    "geometryName": "P 11",
+    "resultPrecinct": "P 11 RURAL RED LODGE",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "001",
+    "geometryNumber": "000012",
+    "geometryName": "PRECINCT 12",
+    "resultPrecinct": "PRECINCT 12 - D.CITY",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "001",
+    "geometryNumber": "000014",
+    "geometryName": "PRECINCT 14",
+    "resultPrecinct": "PRECINCT 14 - D.CITY",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "009",
+    "geometryNumber": "000015",
+    "geometryName": "P 15",
+    "resultPrecinct": "P 15 FROMBERG-EDGAR",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "009",
+    "geometryNumber": "000016",
+    "geometryName": "P 16",
+    "resultPrecinct": "P 16 LUTHER-ROSCOE",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "001",
+    "geometryNumber": "000017",
+    "geometryName": "PRECINCT 17",
+    "resultPrecinct": "PRECINCT 17 - REICHLE",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "001",
+    "geometryNumber": "000019",
+    "geometryName": "PRECINCT 19",
+    "resultPrecinct": "PRECINCT 19 - POLARIS",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "001",
+    "geometryNumber": "000020",
+    "geometryName": "PRECINCT 20",
+    "resultPrecinct": "PRECINCT 20 - JACKSON",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "001",
+    "geometryNumber": "000021",
+    "geometryName": "PRECINCT 21",
+    "resultPrecinct": "PRECINCT 21 - WISDOM",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "001",
+    "geometryNumber": "000023",
+    "geometryName": "PRECINCT 23",
+    "resultPrecinct": "PRECINCT 23 - WISE RIVER",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "009",
+    "geometryNumber": "000004",
+    "geometryName": "P 4",
+    "resultPrecinct": "P 4 TOWN OF BRIDGER",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "009",
+    "geometryNumber": "000002",
+    "geometryName": "P 2",
+    "resultPrecinct": "P 2 TOWN OF JOLIET",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000007",
+    "geometryName": "PRECINCT 7",
+    "resultPrecinct": "PCT 07",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000035",
+    "geometryName": "PRECINCT 35",
+    "resultPrecinct": "PCT 35",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000046",
+    "geometryName": "PRECINCT 46",
+    "resultPrecinct": "PCT 46",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000041",
+    "geometryName": "PRECINCT 41",
+    "resultPrecinct": "PCT 41",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000025",
+    "geometryName": "PRECINCT 25",
+    "resultPrecinct": "PCT 25",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000030",
+    "geometryName": "PRECINCT 30",
+    "resultPrecinct": "PCT 30",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000019",
+    "geometryName": "PRECINCT 19",
+    "resultPrecinct": "PCT 19",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000014",
+    "geometryName": "PRECINCT 14",
+    "resultPrecinct": "PCT 14",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000002",
+    "geometryName": "PRECINCT 2",
+    "resultPrecinct": "PCT 02",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000001",
+    "geometryName": "PRECINCT 1",
+    "resultPrecinct": "PCT 01",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000056",
+    "geometryName": "PRECINCT 56",
+    "resultPrecinct": "PCT 56",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000026",
+    "geometryName": "PRECINCT 26",
+    "resultPrecinct": "PCT 26",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000027",
+    "geometryName": "PRECINCT 27",
+    "resultPrecinct": "PCT 27",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000028",
+    "geometryName": "PRECINCT 28",
+    "resultPrecinct": "PCT 28",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000029",
+    "geometryName": "PRECINCT 29",
+    "resultPrecinct": "PCT 29",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000042",
+    "geometryName": "PRECINCT 42",
+    "resultPrecinct": "PCT 42",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000043",
+    "geometryName": "PRECINCT 43",
+    "resultPrecinct": "PCT 43",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000044",
+    "geometryName": "PRECINCT 44",
+    "resultPrecinct": "PCT 44",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000045",
+    "geometryName": "PRECINCT 45",
+    "resultPrecinct": "PCT 45",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000036",
+    "geometryName": "PRECINCT 36",
+    "resultPrecinct": "PCT 36",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000037",
+    "geometryName": "PRECINCT 37",
+    "resultPrecinct": "PCT 37",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000038",
+    "geometryName": "PRECINCT 38",
+    "resultPrecinct": "PCT 38",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000039",
+    "geometryName": "PRECINCT 39",
+    "resultPrecinct": "PCT 39",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000040",
+    "geometryName": "PRECINCT 40",
+    "resultPrecinct": "PCT 40",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000054",
+    "geometryName": "PRECINCT 54",
+    "resultPrecinct": "PCT 54",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000055",
+    "geometryName": "PRECINCT 55",
+    "resultPrecinct": "PCT 55",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000047",
+    "geometryName": "PRECINCT 47",
+    "resultPrecinct": "PCT 47",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000048",
+    "geometryName": "PRECINCT 48",
+    "resultPrecinct": "PCT 48",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000049",
+    "geometryName": "PRECINCT 49",
+    "resultPrecinct": "PCT 49",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000050",
+    "geometryName": "PRECINCT 50",
+    "resultPrecinct": "PCT 50",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000051",
+    "geometryName": "PRECINCT 51",
+    "resultPrecinct": "PCT 51",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000052",
+    "geometryName": "PRECINCT 52",
+    "resultPrecinct": "PCT 52",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000031",
+    "geometryName": "PRECINCT 31",
+    "resultPrecinct": "PCT 31",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000032",
+    "geometryName": "PRECINCT 32",
+    "resultPrecinct": "PCT 32",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000033",
+    "geometryName": "PRECINCT 33",
+    "resultPrecinct": "PCT 33",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000020",
+    "geometryName": "PRECINCT 20",
+    "resultPrecinct": "PCT 20",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000021",
+    "geometryName": "PRECINCT 21",
+    "resultPrecinct": "PCT 21",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000022",
+    "geometryName": "PRECINCT 22",
+    "resultPrecinct": "PCT 22",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000009",
+    "geometryName": "PRECINCT 9",
+    "resultPrecinct": "PCT 09",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000010",
+    "geometryName": "PRECINCT 10",
+    "resultPrecinct": "PCT 10",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000011",
+    "geometryName": "PRECINCT 11",
+    "resultPrecinct": "PCT 11",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000012",
+    "geometryName": "PRECINCT 12",
+    "resultPrecinct": "PCT 12",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000013",
+    "geometryName": "PRECINCT 13",
+    "resultPrecinct": "PCT 13",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000015",
+    "geometryName": "PRECINCT 15",
+    "resultPrecinct": "PCT 15",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000016",
+    "geometryName": "PRECINCT 16",
+    "resultPrecinct": "PCT 16",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000017",
+    "geometryName": "PRECINCT 17",
+    "resultPrecinct": "PCT 17",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000018",
+    "geometryName": "PRECINCT 18",
+    "resultPrecinct": "PCT 18",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000003",
+    "geometryName": "PRECINCT 3",
+    "resultPrecinct": "PCT 03",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000004",
+    "geometryName": "PRECINCT 4",
+    "resultPrecinct": "PCT 04",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000005",
+    "geometryName": "PRECINCT 5",
+    "resultPrecinct": "PCT 05",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000006",
+    "geometryName": "PRECINCT 6",
+    "resultPrecinct": "PCT 06",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000008",
+    "geometryName": "PRECINCT 8",
+    "resultPrecinct": "PCT 08",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000034",
+    "geometryName": "PRECINCT 34",
+    "resultPrecinct": "PCT 34",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000023",
+    "geometryName": "PRECINCT 23",
+    "resultPrecinct": "PCT 23",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000053",
+    "geometryName": "PRECINCT 53",
+    "resultPrecinct": "PCT 53",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "097",
+    "geometryNumber": "000005",
+    "geometryName": "PRECINCT 5",
+    "resultPrecinct": "PCT 05",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "097",
+    "geometryNumber": "000004",
+    "geometryName": "PRECINCT 4",
+    "resultPrecinct": "PCT 04",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "097",
+    "geometryNumber": "000002",
+    "geometryName": "PRECINCT 2",
+    "resultPrecinct": "PCT 02",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000029",
+    "geometryName": "PCT 29",
+    "resultPrecinct": "PRECINCT 29",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000032",
+    "geometryName": "PCT 32",
+    "resultPrecinct": "PRECINCT 32",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000028",
+    "geometryName": "PCT 28",
+    "resultPrecinct": "PRECINCT 28",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000026",
+    "geometryName": "PCT 26",
+    "resultPrecinct": "PRECINCT 26",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000024",
+    "geometryName": "PCT 24",
+    "resultPrecinct": "PRECINCT 24",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000025",
+    "geometryName": "PCT 25",
+    "resultPrecinct": "PRECINCT 25",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000019",
+    "geometryName": "PCT 19",
+    "resultPrecinct": "PRECINCT 19",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000020",
+    "geometryName": "PCT 20",
+    "resultPrecinct": "PRECINCT 20",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000016",
+    "geometryName": "PCT 16",
+    "resultPrecinct": "PRECINCT 16",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000013",
+    "geometryName": "PCT 13",
+    "resultPrecinct": "PRECINCT 13",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000015",
+    "geometryName": "PCT 15",
+    "resultPrecinct": "PRECINCT 15",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000011",
+    "geometryName": "PCT 11",
+    "resultPrecinct": "PRECINCT 11",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000009",
+    "geometryName": "PCT 09",
+    "resultPrecinct": "PRECINCT 9",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000012",
+    "geometryName": "PCT 12",
+    "resultPrecinct": "PRECINCT 12",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000006",
+    "geometryName": "PCT 06",
+    "resultPrecinct": "PRECINCT 6",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000002",
+    "geometryName": "PCT 02",
+    "resultPrecinct": "PRECINCT 2",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000001",
+    "geometryName": "PCT 01",
+    "resultPrecinct": "PRECINCT 1",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000021",
+    "geometryName": "PCT 21",
+    "resultPrecinct": "PRECINCT 21",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000027",
+    "geometryName": "PCT 27",
+    "resultPrecinct": "PRECINCT 27",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000004",
+    "geometryName": "PCT 04",
+    "resultPrecinct": "PRECINCT 4",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000022",
+    "geometryName": "PCT 22",
+    "resultPrecinct": "PRECINCT 22",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000003",
+    "geometryName": "PCT 03",
+    "resultPrecinct": "PRECINCT 3",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000010",
+    "geometryName": "PCT 10",
+    "resultPrecinct": "PRECINCT 10",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000014",
+    "geometryName": "PCT 14",
+    "resultPrecinct": "PRECINCT 14",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000005",
+    "geometryName": "PCT 05",
+    "resultPrecinct": "PRECINCT 5",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000008",
+    "geometryName": "PCT 08",
+    "resultPrecinct": "PRECINCT 8",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000007",
+    "geometryName": "PCT 07",
+    "resultPrecinct": "PRECINCT 7",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000018",
+    "geometryName": "PCT 18",
+    "resultPrecinct": "PRECINCT 18",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000030",
+    "geometryName": "PCT 30",
+    "resultPrecinct": "PRECINCT 30",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000031",
+    "geometryName": "PCT 31",
+    "resultPrecinct": "PRECINCT 31",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000023",
+    "geometryName": "PCT 23",
+    "resultPrecinct": "PRECINCT 23",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000001",
+    "geometryName": "PCT 01",
+    "resultPrecinct": "PRECINCT 01",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000002",
+    "geometryName": "PCT 02",
+    "resultPrecinct": "PRECINCT 02",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000004",
+    "geometryName": "PCT 04",
+    "resultPrecinct": "PRECINCT 04",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000006",
+    "geometryName": "PCT 06",
+    "resultPrecinct": "PRECINCT 06",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000007",
+    "geometryName": "PCT 07",
+    "resultPrecinct": "PRECINCT 07",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000009",
+    "geometryName": "PCT 09",
+    "resultPrecinct": "PRECINCT 09",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000011",
+    "geometryName": "PCT 11",
+    "resultPrecinct": "PRECINCT 11",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000014",
+    "geometryName": "PCT 14",
+    "resultPrecinct": "PRECINCT 14",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000013",
+    "geometryName": "PCT 13",
+    "resultPrecinct": "PRECINCT 13",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000012",
+    "geometryName": "PCT 12",
+    "resultPrecinct": "PRECINCT 12",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000015",
+    "geometryName": "PCT 15",
+    "resultPrecinct": "PRECINCT 15",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000016",
+    "geometryName": "PCT 16",
+    "resultPrecinct": "PRECINCT 16",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000017",
+    "geometryName": "PCT 17",
+    "resultPrecinct": "PRECINCT 17",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000018",
+    "geometryName": "PCT 18",
+    "resultPrecinct": "PRECINCT 18",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000019",
+    "geometryName": "PCT 19",
+    "resultPrecinct": "PRECINCT 19",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000020",
+    "geometryName": "PCT 20",
+    "resultPrecinct": "PRECINCT 20",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000021",
+    "geometryName": "PCT 21",
+    "resultPrecinct": "PRECINCT 21",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000022",
+    "geometryName": "PCT 22",
+    "resultPrecinct": "PRECINCT 22",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000024",
+    "geometryName": "PCT 24",
+    "resultPrecinct": "PRECINCT 24",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000025",
+    "geometryName": "PCT 25",
+    "resultPrecinct": "PRECINCT 25",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000010",
+    "geometryName": "PCT 10",
+    "resultPrecinct": "PRECINCT 10",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000023",
+    "geometryName": "PCT 23",
+    "resultPrecinct": "PRECINCT 23",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000003",
+    "geometryName": "PCT 03",
+    "resultPrecinct": "PRECINCT 03",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000005",
+    "geometryName": "PCT 05",
+    "resultPrecinct": "PRECINCT 05",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "005",
+    "geometryNumber": "000001",
+    "geometryName": "TURNER 1",
+    "resultPrecinct": "BIG FLAT 1",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "097",
+    "geometryNumber": "000003",
+    "geometryName": "PRECINCT 3",
+    "resultPrecinct": "PCT 03",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "049",
+    "geometryNumber": "000017",
+    "geometryName": "PCT 17",
+    "resultPrecinct": "PRECINCT 17",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "047",
+    "geometryNumber": "00SWA2",
+    "geometryName": "SWA 02",
+    "resultPrecinct": "SWA 02 HD15",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "047",
+    "geometryNumber": "00SWA1",
+    "geometryName": "SWA 01",
+    "resultPrecinct": "SWA 01 HD12",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "047",
+    "geometryNumber": "00FER1",
+    "geometryName": "FER 01",
+    "resultPrecinct": "FER 01 HD12",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "047",
+    "geometryNumber": "00BEA1",
+    "geometryName": "BEA 01",
+    "resultPrecinct": "BEA 01 HD12",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "047",
+    "geometryNumber": "00POL8",
+    "geometryName": "POL 08",
+    "resultPrecinct": "POL 08 HD12",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "047",
+    "geometryNumber": "00DAY1",
+    "geometryName": "DAY 01",
+    "resultPrecinct": "DAY 01 HD12",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "047",
+    "geometryNumber": "00POL1",
+    "geometryName": "POL 01",
+    "resultPrecinct": "POL 01 HD12",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "047",
+    "geometryNumber": "00POL2",
+    "geometryName": "POL 02",
+    "resultPrecinct": "POL 02 HD13",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "047",
+    "geometryNumber": "00POL3",
+    "geometryName": "POL 03",
+    "resultPrecinct": "POL 03 HD13",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "047",
+    "geometryNumber": "00POL4",
+    "geometryName": "POL 04",
+    "resultPrecinct": "POL 04 HD13",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "047",
+    "geometryNumber": "00POL6",
+    "geometryName": "POL 06",
+    "resultPrecinct": "POL 06 HD13",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "047",
+    "geometryNumber": "00POL5",
+    "geometryName": "POL 05",
+    "resultPrecinct": "POL 05 HD13",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "047",
+    "geometryNumber": "00POL7",
+    "geometryName": "POL 07",
+    "resultPrecinct": "POL 07 HD13",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "047",
+    "geometryNumber": "00PAB02",
+    "geometryName": "PAB 02",
+    "resultPrecinct": "PAB 02 HD15",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "047",
+    "geometryNumber": "00PAB1",
+    "geometryName": "PAB 01",
+    "resultPrecinct": "PAB 01 HD13",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "047",
+    "geometryNumber": "00RON3",
+    "geometryName": "RON 03",
+    "resultPrecinct": "RON-03 HD13",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "047",
+    "geometryNumber": "00RON1",
+    "geometryName": "RON 01",
+    "resultPrecinct": "RON 01 HD91",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "047",
+    "geometryNumber": "00RON2",
+    "geometryName": "RON 02",
+    "resultPrecinct": "RON 02 HD15",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "047",
+    "geometryNumber": "00CHA1",
+    "geometryName": "CHA 01",
+    "resultPrecinct": "CHA 01 HD91",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "047",
+    "geometryNumber": "00STI1",
+    "geometryName": "STI 01",
+    "resultPrecinct": "STI 01 HD91",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "047",
+    "geometryNumber": "00STI2",
+    "geometryName": "STI 02",
+    "resultPrecinct": "STI 02 HD15",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "047",
+    "geometryNumber": "00ARL1",
+    "geometryName": "ARL 01",
+    "resultPrecinct": "ARL 01 HD91",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "081",
+    "geometryNumber": "000008",
+    "geometryName": "PCT 08",
+    "resultPrecinct": "PRECINCT 08",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "029",
+    "geometryNumber": "000024",
+    "geometryName": "PRECINCT 24",
+    "resultPrecinct": "PCT 24",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "095",
+    "geometryNumber": "000003",
+    "geometryName": "COLUMBUS CITY PRECINCT 3",
+    "resultPrecinct": "COLUMBUS CITY PCT 3",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  },
+  {
+    "countyFips": "097",
+    "geometryNumber": "000001",
+    "geometryName": "PRECINCT 1",
+    "resultPrecinct": "PCT 01",
+    "reason": "County-scoped historical notebook crosswalk; original precinct number retained. Names/abbreviations or district annotations differ."
+  }
+]

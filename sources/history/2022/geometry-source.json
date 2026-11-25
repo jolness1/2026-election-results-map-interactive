@@ -1,0 +1,9 @@
+{
+  "year": 2022,
+  "url": "https://static.observableusercontent.com/files/8b408c27f4f99b018977e90aacd02892391336c47121bda37848fe045fada3adf8ab78e5842ea56453b9005ab4ebf8fe99ada7aa376ec05d2d9d2256b1d28a7d",
+  "attachment": "mt-2022-voting-precincts-2022@1.topojson",
+  "lineage": "Montana State Library precinct compilation archived in the original election notebook; county supplied boundaries, source update fields retained.",
+  "sha256": "29ccc5369ea258b6b71fd1ac266fbefa6c6d99574f2ef1c21a8dd2de055d0d8e",
+  "crs": "WGS84 longitude/latitude (TopoJSON transform)",
+  "limitations": "Election-year reference geometry, not a legal survey. Source gaps and overlaps retained; year-to-year precinct continuity is not asserted."
+}

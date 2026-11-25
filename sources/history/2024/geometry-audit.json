@@ -1,0 +1,155 @@
+{
+  "year": 2024,
+  "featureCount": 727,
+  "preparedSha256": "d8359b976b3045ed058bce744bcd52f77239430b0694e71a9ed7d239569a7cf3",
+  "invalid": [],
+  "repairedSourceRings": [
+    {
+      "county": "Dawson",
+      "number": "000006",
+      "name": "PRECINCT 06",
+      "hausdorffMeters": 157.11792544804425
+    },
+    {
+      "county": "Flathead",
+      "number": "000039",
+      "name": "PRECINCT 39",
+      "hausdorffMeters": 3.0632327467862885
+    },
+    {
+      "county": "Flathead",
+      "number": "000040",
+      "name": "PRECINCT 40",
+      "hausdorffMeters": 3.0632327467862885
+    },
+    {
+      "county": "Big Horn",
+      "number": "000019",
+      "name": "PRECINCT #19",
+      "hausdorffMeters": 12.78535897616897
+    },
+    {
+      "county": "Custer",
+      "number": "000007",
+      "name": "KINSEY",
+      "hausdorffMeters": 30.17109124346577
+    },
+    {
+      "county": "Custer",
+      "number": "000014",
+      "name": "ISMAY CHURCH",
+      "hausdorffMeters": 3.0170992511995296
+    },
+    {
+      "county": "Richland",
+      "number": "000012",
+      "name": "PRECINCT 12",
+      "hausdorffMeters": 1.5904994013303853e-05
+    },
+    {
+      "county": "Yellowstone",
+      "number": "000005",
+      "name": "5",
+      "hausdorffMeters": 3.0173653128024562
+    },
+    {
+      "county": "Yellowstone",
+      "number": "000002",
+      "name": "2",
+      "hausdorffMeters": 28063.361166476345
+    },
+    {
+      "county": "Silver Bow",
+      "number": "0012.4",
+      "name": "PREC_12.4",
+      "hausdorffMeters": 4.357013606607563
+    },
+    {
+      "county": "Silver Bow",
+      "number": "0001.1",
+      "name": "PREC_1.1",
+      "hausdorffMeters": 24.13750565758182
+    },
+    {
+      "county": "Cascade",
+      "number": "00024C",
+      "name": "24C",
+      "hausdorffMeters": 3.647853430900908e-05
+    },
+    {
+      "county": "Madison",
+      "number": "0001-2",
+      "name": "ALDER",
+      "hausdorffMeters": 6578.37795164373
+    },
+    {
+      "county": "Gallatin",
+      "number": "00069A",
+      "name": "69A",
+      "hausdorffMeters": 259.9745726487147
+    },
+    {
+      "county": "Gallatin",
+      "number": "00063B",
+      "name": "63B",
+      "hausdorffMeters": 3.0171903053737927
+    },
+    {
+      "county": "Ravalli",
+      "number": "000019",
+      "name": "PCT 19",
+      "hausdorffMeters": 3.0170994961930604
+    },
+    {
+      "county": "Ravalli",
+      "number": "000003",
+      "name": "PCT 03",
+      "hausdorffMeters": 9.592453713642026
+    },
+    {
+      "county": "Missoula",
+      "number": "100ALL",
+      "name": "LIFELONG LEARNING CENTER 100 A",
+      "hausdorffMeters": 3.15058288657204e-06
+    },
+    {
+      "county": "Missoula",
+      "number": "098AHG",
+      "name": "HELLGATE 98 A",
+      "hausdorffMeters": 3.0314351530446287e-06
+    },
+    {
+      "county": "Lake",
+      "number": "00POL2",
+      "name": "POL 02",
+      "hausdorffMeters": 4.701867705852349e-10
+    },
+    {
+      "county": "Lake",
+      "number": "00PAB02",
+      "name": "PAB 02",
+      "hausdorffMeters": 0.0
+    },
+    {
+      "county": "Lake",
+      "number": "00STI2",
+      "name": "STI 02",
+      "hausdorffMeters": 3.1071766092853266
+    },
+    {
+      "county": "Valley",
+      "number": "000031",
+      "name": "PCT 31",
+      "hausdorffMeters": 3.0181628271142467
+    },
+    {
+      "county": "Chouteau",
+      "number": "000009",
+      "name": "BIG SANDY 9",
+      "hausdorffMeters": 11.756531972419069
+    }
+  ],
+  "maxHausdorffMeters": 28063.361166476345,
+  "passed": true,
+  "method": "GEOS make_valid, retain polygonal parts and discard only zero-area linework. No simplification, gap filling or overlap reassignment. Every repaired output equals the original valid polygonal footprint. Raw Hausdorff distance includes discarded dangling spikes."
+}

@@ -92,7 +92,10 @@ a {
   font-size: 0.875rem;
 }
 .controls {
-  max-width: 36rem;
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 12px;
+  max-width: 44rem;
   margin: 0 0 12px;
 }
 #legend {
@@ -500,4 +503,19 @@ summary {
 }
 .keyboard-explore .map-crosshair {
   display: block;
+}
+
+.comparison-note {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+.controls:has(#year-control[hidden]) {
+  grid-template-columns: 1fr;
+}
+@media (max-width: 360px) {
+  .controls {
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: 8px;
+  }
 }

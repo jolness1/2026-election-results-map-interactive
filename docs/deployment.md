@@ -59,3 +59,7 @@ npm run deploy:plan -- --invalidate
 This builds static files with no development-token fallback and emits a receipt marked `publishable: false`. The deployer accepts that receipt for a read-only plan and refuses it for apply, even if the destination is approved. The prepared handoff uses this mode; `docs/deployment-plan.txt` contains the reviewed commands. Rebuild with `build:production` and an approved public token before any authorized publication. Do not flip the receipt flag by hand.
 
 Deployment unit tests execute apply branches only against a temporary fake `aws` executable. They perform no real AWS operations. Live upload/invalidation was not exercised.
+
+### Optional historical comparison assets
+
+The build now also includes `data/years.json` and the audited `data/history/2022/` and `data/history/2024/` static outputs. The upload allowlist admits only those two historical years, their known metadata/geometry files and normalized result files. All historical JSON/GeoJSON uses the same short cache policy and prefix-scoped `data/*` invalidation. No destination or approval status changed. Set `enableYearComparison: false` in `src/config.js` before rebuilding if the optional newsroom comparison should be absent from the final reader interface.

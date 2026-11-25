@@ -13,13 +13,15 @@
     "deploy:apply": "node scripts/deploy.mjs --apply",
     "test:deployment": "node --test scripts/deploy.test.mjs",
     "geometry:build": "node scripts/prepare-geometry.mjs",
-    "data:build": "node scripts/build-election-data.mjs",
-    "data:validate": "node scripts/validate-election-data.mjs",
+    "data:build": "node scripts/build-all-election-data.mjs",
+    "data:validate": "node scripts/validate-election-data.mjs && node scripts/validate-historical-data.mjs",
     "test:data": "node --test scripts/election.test.mjs",
     "test:unit": "node --test scripts/*.test.mjs",
     "prebuild:production": "npm run data:validate",
     "data:spot-check": "node scripts/editorial-spot-checks.mjs",
-    "build:plan": "npm run data:validate && node scripts/build-production.mjs --plan-only"
+    "build:plan": "npm run data:validate && node scripts/build-production.mjs --plan-only",
+    "data:import:history": "python3 scripts/import-historical-data.py",
+    "data:build:history": "node scripts/build-historical-data.mjs"
   },
   "engines": {
     "node": ">=22.12.0"

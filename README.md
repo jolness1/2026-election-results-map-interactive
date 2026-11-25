@@ -1,10 +1,10 @@
 # Montana 2026 precinct election map
 
-A standalone static newsroom graphic using Vite, Mapbox GL JS and native JavaScript modules. Actual 2026 general-election counts, geography and per-contest results ship locally. There is one map instance, no Observable runtime, backend, geocoder or live election-data dependency.
+A standalone static newsroom graphic using Vite, Mapbox GL JS and native JavaScript modules. Actual 2026, 2024 and 2022 general-election counts, year-specific precinct geography and per-contest results ship locally. There is one map instance, no Observable runtime, backend, geocoder or live election-data dependency.
 
 The source capture is **unofficial**, processed November 20, 2026, with write-ins excluded. Of 728 source precincts, 727 match geometry. Carbon precinct 8 remains unmatched. Nine requested federal, ballot-measure, Supreme Court and Public Service Commission contests are published; legislative and district-court races are excluded. The full source audit retains five legislative boundary conflicts for future reference. Pondera's split congressional precinct has textual counts but no lead fill. See [methodology](docs/methodology.md), [source audit](docs/source-audit.md), [data audit](docs/data-audit.md) and [editorial checks](docs/editorial-spot-checks.md).
 
-The app starts with a single nine-contest selector and no masthead, search or geographic dropdowns. The sidebar shows Montana totals until a county or precinct is chosen. Overview hover previews county totals; close zoom enables precinct selection. Independent/Libertarian ramps use the newsroom's purple/gold bases, with dashed teal reservation outlines. See [interface/performance changes](docs/interface-updates.md) and [how to resolve boundary review](docs/boundary-review.md).
+The app starts in 2026 with a nine-contest selector and an optional election-year dropdown. There is no masthead, search or geographic dropdown. The sidebar shows Montana totals until a county or precinct is chosen. Overview hover previews county totals; close zoom enables precinct selection. Independent/Libertarian ramps use the newsroom's purple/gold bases, with dashed teal reservation outlines. See [interface/performance changes](docs/interface-updates.md) and [how to resolve boundary review](docs/boundary-review.md).
 
 ## Local setup
 
@@ -17,7 +17,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open the URL printed by Vite. Restart Vite after changing the token. Public browser tokens are exposed in the built client by design; restrict the production token to approved URLs. Never commit a real token. Without a token the app shows a clear configuration message and retains text results through the county/precinct controls.
+Open the URL printed by Vite. Restart Vite after changing the token. Public browser tokens are exposed in the built client by design; restrict the production token to approved URLs. Never commit a real token. Without a token the app shows a clear configuration message and retains statewide/contest-wide text results in the sidebar.
 
 ## Reproduce and update data
 
@@ -58,9 +58,41 @@ npm run build
 
 Build to an alternate local directory with `npm run data:build -- --out /tmp/election-data-review` for comparison. Normal data builds validate completely before replacing the prior local output directory. Identical inputs yield byte-identical outputs, including source timestamps.
 
+## Optional 2022 / 2024 comparison
+
+The year dropdown switches the same map between 2026 (9 contests), 2024 (11) and 2022 (8). It keeps the contest when available, otherwise uses that year's default and explains the fallback. No U.S. Senate race appears in 2022. Each year includes only the requested federal, ballot-measure, Supreme Court and Public Service Commission categories. The archived raw county workbooks supply court/ballot/commission races omitted from the old cleaned CSVs.
+
+Year changes preserve the camera and selected **county**. A selected precinct falls back to its county because redistricting, numbering and boundaries changed; the app never claims precinct IDs are longitudinal matches. Compare county totals for consistent geography. Historical district outlines are omitted rather than applying today's commission boundaries to old elections. Counts remain archived **unofficial**, excluding write-ins; the app does not infer certification from age. See [historical data audit and reconciliation](docs/historical-data-audit.md).
+
+Only 2026 data loads initially. Historical geometry/index/provenance and the selected result file load when requested, then cache for the session. Year switching retains one Mapbox instance. To remove this optional comparison from the final UI, set **`enableYearComparison: false`** in `src/config.js`, then rebuild. The default stays 2026 and no historical data is requested.
+
+Routine `npm run data:build` rebuilds all three years offline from committed snapshots and publishes the local output only after validation passes for every year. To refresh the historical snapshots from a reviewed source checkout:
+
+```sh
+git -C ../sos-election-data-interface rev-parse HEAD
+npm run data:import:history -- --repo ../sos-election-data-interface
+# Optional: --year 2022 or --year 2024
+npm run data:build
+npm run data:validate
+npm run test:unit
+npm test
+```
+
+The import command requires only Python 3's standard library. It reads all 56 county workbooks for each year, validates election/status headers and integer counts, and snapshots the relevant precinct rows plus independent TOTALS. It records the source commit and SHA-256 of every workbook. It never fetches live election results or changes the upstream checkout. Routine Node data builds need no Python.
+
+Historical boundaries are local copies of the original notebooks' MSL attachments. To reproduce their preparation/audit (only when reviewing geometry), use the GIS environment described below:
+
+```sh
+/tmp/mtfp-geometry-tools/bin/python scripts/prepare-history-geometry.py
+/tmp/mtfp-geometry-tools/bin/python scripts/audit-history-geometry.py
+npm run data:build
+```
+
+The historic preparation preserves every source feature and its polygonal footprint, repairs invalid rings with GEOS, and drops only degenerate zero-area linework. It performs no simplification, gap filling or boundary reassignment. Original attachments, source references, overrides and independent audit receipts are in `sources/history/<year>/`.
+
 ## Geometry updates
 
-Do not substitute the 2024 notebook geometry. Original May 2026 MSL service responses and metadata are in `sources/geometry`. Retrieve a new official dataset only when needed and retain its exact response, query, vintage, retrieval date and terms. The geographic audit uses Python 3.11+ with GEOS/PROJ packages; Python is not needed by the app, Vite builds or ordinary result updates.
+Do not substitute the 2024 notebook geometry for the **2026** map. Original May 2026 MSL service responses and metadata are in `sources/geometry`. Retrieve a new official dataset only when needed and retain its exact response, query, vintage, retrieval date and terms. The geographic audit uses Python 3.11+ with GEOS/PROJ packages; Python is not needed by the app, Vite builds or ordinary result updates.
 
 ```sh
 python3 -m venv /tmp/mtfp-geometry-tools
@@ -77,7 +109,7 @@ The preparation preserves original county FIPS/precinct strings, shared boundari
 
 | Edit | Location |
 | --- | --- |
-| Document title, map instructions, extent, basemap | `src/config.js` |
+| Document title, optional year-comparison toggle, map instructions, extent, basemap | `src/config.js` |
 | Published contest IDs/order, label overrides, default contest, candidate/choice palette assignment, caveats | `sources/election/editorial.json`, then data:build |
 | Source race names and candidate labels | Actual county/precinct input records; correct upstream, then rebuild |
 | Contest grouping/order and boundary eligibility validation | `scripts/build-election-data.mjs` |

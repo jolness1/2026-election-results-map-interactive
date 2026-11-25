@@ -175,7 +175,7 @@ test("data build is deterministic across all output bytes", (t) => {
   const out = mkdtempSync(join(tmpdir(), "election-data-"));
   t.after(() => rmSync(out, { recursive: true, force: true }));
   execFileSync(process.execPath, [
-    "scripts/build-election-data.mjs",
+    "scripts/build-all-election-data.mjs",
     "--out",
     join(out, "data"),
   ]);

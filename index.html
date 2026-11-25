@@ -13,12 +13,18 @@
   <body>
     <main id="app">
       <section class="controls" aria-label="Choose a contest">
+        <label id="year-control" for="year"
+          >Election year<select id="year" disabled>
+            <option value="2026">2026</option>
+          </select></label
+        >
         <label for="race"
           >Contest<select id="race" disabled>
             <option>Loading contests…</option>
           </select></label
         >
       </section>
+      <p id="comparison-note" class="comparison-note" hidden></p>
       <section id="legend" aria-label="Map legend"></section>
       <p id="instructions" class="instructions"></p>
       <div id="status" role="status" aria-live="polite"></div>
@@ -75,7 +81,8 @@
               not ballots cast or turnout. Missing results and unverified
               matches have no assigned leader.
             </p>
-            <p>
+            <div id="year-methodology"></div>
+            <p id="current-methodology">
               County totals include the unmatched Carbon precinct. The boundary
               compilation was published in May 2026; Pondera’s 35_VALIER RURAL
               reports in both congressional districts. Its selected-district
@@ -84,11 +91,17 @@
               mapping.
             </p>
             <p>
-              <a href="./data/validation.json"
+              <a data-report="validation.json" href="./data/validation.json"
                 >Join and reconciliation report</a
               >
-              · <a href="./data/provenance.json">Data provenance</a> ·
-              <a href="./data/crosswalk.json">Precinct crosswalk</a>
+              ·
+              <a data-report="provenance.json" href="./data/provenance.json"
+                >Data provenance</a
+              >
+              ·
+              <a data-report="crosswalk.json" href="./data/crosswalk.json"
+                >Precinct crosswalk</a
+              >
             </p>
           </div>
         </details>

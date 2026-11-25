@@ -1,0 +1,83 @@
+{
+  "year": 2022,
+  "featureCount": 666,
+  "preparedSha256": "b41ec173aa059d738016c19c4bd3921360bbd5caba7f8fbb781e3b525fd384c5",
+  "invalid": [],
+  "repairedSourceRings": [
+    {
+      "county": "Richland",
+      "number": "000002",
+      "name": "PRECINCT 02",
+      "hausdorffMeters": 0.0
+    },
+    {
+      "county": "Beaverhead",
+      "number": "000003",
+      "name": "PRECINCT 03",
+      "hausdorffMeters": 0.0
+    },
+    {
+      "county": "Beaverhead",
+      "number": "000006",
+      "name": "PRECINCT 06",
+      "hausdorffMeters": 0.0
+    },
+    {
+      "county": "Fergus",
+      "number": "000010",
+      "name": "PREC 10",
+      "hausdorffMeters": 5.606872191191281e-05
+    },
+    {
+      "county": "Fergus",
+      "number": "000017",
+      "name": "PREC 17",
+      "hausdorffMeters": 5.606872191191281e-05
+    },
+    {
+      "county": "Ravalli",
+      "number": "000019",
+      "name": "PCT 19",
+      "hausdorffMeters": 0.0
+    },
+    {
+      "county": "Richland",
+      "number": "000022",
+      "name": "PRECINCT 22",
+      "hausdorffMeters": 0.0
+    },
+    {
+      "county": "Park",
+      "number": "00059B",
+      "name": "59B N CENTRAL PC",
+      "hausdorffMeters": 7.917097832969998e-10
+    },
+    {
+      "county": "Park",
+      "number": "00060A",
+      "name": "60A NW OF LIVINGSTON",
+      "hausdorffMeters": 7.917097832969998e-10
+    },
+    {
+      "county": "Yellowstone",
+      "number": "0053.3",
+      "name": "53.3",
+      "hausdorffMeters": 199.2946281747226
+    },
+    {
+      "county": "Missoula",
+      "number": "0092Sw",
+      "name": "SWAN 92",
+      "hausdorffMeters": 0.0
+    },
+    {
+      "county": "Toole",
+      "number": "00Sh-1",
+      "name": "SHELBY CITY",
+      "hausdorffMeters": 0.0
+    }
+  ],
+  "maxHausdorffMeters": 199.2946281747226,
+  "passed": true,
+  "method": "GEOS make_valid, retain polygonal parts and discard only zero-area linework. No simplification, gap filling or overlap reassignment. Every repaired output equals the original valid polygonal footprint. Raw Hausdorff distance includes discarded dangling spikes."
+}
