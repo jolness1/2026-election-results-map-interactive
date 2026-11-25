@@ -12,25 +12,7 @@
   </head>
   <body>
     <main id="app">
-      <header class="masthead">
-        <p class="eyebrow">Montana Free Press · Election 2026</p>
-        <h1 id="title">How Montana voted in 2026</h1>
-        <p id="subtitle"></p>
-        <p id="source-status" class="source-status">
-          Loading source information…
-        </p>
-      </header>
       <section class="controls" aria-label="Choose a contest">
-        <details id="contest-filter">
-          <summary>Search contests</summary>
-          <label for="race-search"
-            >Find a contest<input
-              id="race-search"
-              type="search"
-              placeholder="Office, district or ballot number"
-              disabled
-          /></label>
-        </details>
         <label for="race"
           >Contest<select id="race" disabled>
             <option>Loading contests…</option>
@@ -43,6 +25,7 @@
       <section class="map-layout" aria-label="Election results map and details">
         <div class="map-viewport">
           <div id="map"></div>
+          <div class="map-crosshair" aria-hidden="true"></div>
           <button id="reset-map" type="button" disabled>
             Reset to Montana
           </button>
@@ -62,28 +45,14 @@
             </button>
           </div>
           <div id="details" tabindex="-1">
-            <p>
-              Tap a precinct, or use the county and precinct controls to read
-              its results.
-            </p>
+            <p>Select a county or zoom in to select a precinct.</p>
           </div>
         </aside>
       </section>
-      <section
-        class="precinct-controls"
-        aria-label="Choose a precinct without using the map"
-      >
-        <label for="county"
-          >County<select id="county" disabled>
-            <option value="">Choose a county</option>
-          </select></label
-        ><label for="precinct"
-          >Precinct<select id="precinct" disabled>
-            <option value="">Choose a precinct</option>
-          </select></label
-        >
-      </section>
       <footer>
+        <p id="source-status" class="source-status">
+          Loading source information…
+        </p>
         <p>
           Source:
           <a
@@ -107,13 +76,12 @@
               matches have no assigned leader.
             </p>
             <p>
-              County totals include the unmatched Carbon precinct. Four
-              legislative contests with district conflicts are disabled pending
-              review. The boundary compilation was published in May 2026;
-              Pondera’s 35_VALIER RURAL reports in both congressional districts.
-              Its selected-district counts appear in the result card, but its
-              undivided polygon has no congressional lead color. Differing
-              source labels may also limit mapping.
+              County totals include the unmatched Carbon precinct. The boundary
+              compilation was published in May 2026; Pondera’s 35_VALIER RURAL
+              reports in both congressional districts. Its selected-district
+              counts appear in the result card, but its undivided polygon has no
+              congressional lead color. Differing source labels may also limit
+              mapping.
             </p>
             <p>
               <a href="./data/validation.json"

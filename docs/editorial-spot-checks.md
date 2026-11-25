@@ -1,6 +1,6 @@
 # Reproducible editorial checks
 
-Run `npm run data:spot-check`. Independently compared 14,933 recognized raw candidate records against normalized records using source labels/parties. No count differences. Source denominator includes every candidate. Full unrounded values, displayed shares and exact map colors are in [editorial-spot-checks.json](editorial-spot-checks.json).
+Run `npm run data:spot-check`. Independently compared 11,948 recognized raw candidate records against normalized records using source labels/parties. No count differences. Source denominator includes every candidate. Full unrounded values, displayed shares and exact map colors are in [editorial-spot-checks.json](editorial-spot-checks.json).
 
 | County | Precinct | Contest | Candidate votes | State | Color |
 | --- | --- | --- | ---: | --- | --- |

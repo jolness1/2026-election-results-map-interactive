@@ -253,3 +253,31 @@ test("requested independent and Libertarian base colors anchor increasing six-bi
   assert.equal(palettes.I.length, 6);
   assert.equal(palettes.L.length, 6);
 });
+
+test("publication contains only the nine requested contests, with full commission labels", () => {
+  const expected = [
+    "us-senate",
+    "us-house-west",
+    "us-house-east",
+    "ci-132",
+    "ci-133",
+    "i-194",
+    "supreme-court-4",
+    "psc-1",
+    "psc-5",
+  ];
+  assert.deepEqual(
+    read("races.json").races.map((r) => r.id),
+    expected,
+  );
+  assert.deepEqual(
+    readdirSync("public/data/results").sort(),
+    expected.map((id) => `${id}.json`).sort(),
+  );
+  for (const r of read("races.json").races.filter((r) =>
+    r.id.startsWith("psc-"),
+  ))
+    assert.match(r.label, /^Public Service Commission /);
+  assert.equal(read("validation.json").reconciliation.length, 146);
+  assert.equal(read("validation.json").excludedContests.length, 137);
+});

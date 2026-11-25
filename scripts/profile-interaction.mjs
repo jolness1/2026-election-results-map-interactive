@@ -8,6 +8,10 @@ const reference = (path) =>
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
 if (baseline)
+  await page.route("http://127.0.0.1:4175/", (route) =>
+    route.fulfill({ contentType: "text/html", body: reference("index.html") }),
+  );
+if (baseline)
   await page.route("**/src/main.js*", async (route) => {
     const response = await route.fetch();
     await route.fulfill({

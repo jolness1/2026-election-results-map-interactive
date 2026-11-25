@@ -1,19 +1,21 @@
 # Local implementation handoff
 
+Latest scope: nine published contests; no masthead, search, or county/precinct dropdowns; keyboard center selection and a fitted minimum zoom. See [interface-updates.md](interface-updates.md). Historical inventory/counts below describe the initial migration unless marked current.
+
 Subsequent requested changes: see [interface-updates.md](interface-updates.md) for performance improvements, county/statewide sidebar behavior and purple/gold/teal color updates, and [boundary-review.md](boundary-review.md) for the evidence needed to resolve disabled races.
 
 The fork is a working static 2026 Montana election-results application. No deployment has occurred. Production publication remains pending an approved Mapbox browser token, destination approval, editorial resolution/acceptance of the documented geography limits and real-host framing/CSP checks.
 
 ## Application and architecture
 
-Vite, native JavaScript and the inherited Mapbox dependency remain. One Mapbox instance renders local precinct fills/outlines, hover/selected outlines, counties, state, reservations and selected congressional/PSC district borders. Stable county-qualified precinct IDs are promoted into Mapbox feature IDs. Color updates use feature state; geometry stays loaded. Contest results load on demand, cache in memory and use a revision guard against stale responses. Native HTML presents all candidate counts, shares and margins independently of the canvas. Grouped contest search, county/precinct selection, focus restoration, live announcements, reduced-motion navigation and touch selection are implemented.
+Vite, native JavaScript and the inherited Mapbox dependency remain. One Mapbox instance renders local precinct fills/outlines, hover/selected outlines, counties, state, reservations and selected congressional/PSC district borders. Stable county-qualified precinct IDs are promoted into Mapbox feature IDs. Color updates use feature state; geometry stays loaded. Contest results load on demand, cache in memory and use a revision guard against stale responses. Native HTML presents all candidate counts, shares and margins independently of the canvas. A single native selector offers nine published contests. Map-based county/precinct selection, keyboard center selection, focus restoration, live announcements, reduced-motion navigation and touch selection are implemented. The opening fitted extent is the minimum zoom.
 
 The interface works at 320, 375, 390, 600, 760, 800 and 1200px widths, including short viewports and an article-width iframe. No photo gallery, profile controls, pipeline route or photos ship in the app.
 
 ## Differences from Observable
 
 - Preserves precinct choropleth at every zoom; county hover at overview and precinct hover at close zoom; exact red/blue/green/purple/orange palettes, 60% opacity, thresholds and all-candidate denominator.
-- Uses verified 2026 input instead of hardcoded 2024 candidates. Senate remains the default. Adds actual legislative/judicial/ballot inventory with grouping/search; four unreliable district contests are disabled.
+- Uses verified 2026 input instead of hardcoded 2024 candidates. Senate remains the default. Publishes the requested federal, Supreme Court, ballot-measure and Public Service Commission contests; legislative and district-court contests remain in the source audit but are excluded from the public menu and result files.
 - Maintains one map and camera during contest switching instead of Observable recreating reactive map instances.
 - Adds persistent tap details, dismiss, text alternative, keyboard selection, explicit missing/zero/tie/split states and race-aware result cards.
 - Uses current MSL geometry and explicit county-FIPS crosswalks, rather than 2024 shapes and broad text substitutions. Ambiguities remain visible.

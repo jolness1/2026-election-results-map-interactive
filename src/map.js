@@ -11,6 +11,7 @@ export function createElectionMap({
   onSelect,
   onSelectCounty,
   onScaleChange,
+  onKeyboardStatus,
   onHover,
   onStatus,
 }) {
@@ -65,14 +66,19 @@ export function createElectionMap({
   }
   const cutoff = () => (stage.clientWidth > 600 ? 6 : 4.5);
   const scale = () => (map.getZoom() < cutoff() ? "county" : "precinct");
+  const viewPadding = () => (stage.clientWidth < 400 ? 12 : 24);
   const map = new mapboxgl.Map({
     container: "map",
     accessToken: token,
     style: config.basemap,
     projection: "mercator",
     bounds: config.bounds,
-    fitBoundsOptions: { padding: 24, duration: 0 },
-    minZoom: 2,
+    fitBoundsOptions: {
+      padding: viewPadding(),
+      duration: 0,
+      retainPadding: false,
+    },
+    minZoom: 0,
     maxZoom: 14,
     attributionControl: true,
     customAttribution: "Boundaries: Montana State Library",
@@ -81,8 +87,21 @@ export function createElectionMap({
     touchPitch: false,
     cooperativeGestures: true,
     renderWorldCopies: false,
+    trackResize: false,
   });
   map.touchZoomRotate.disableRotation();
+  function updateMinimumZoom() {
+    // Temporarily release the old floor so a narrower resized frame can refit.
+    map.setMinZoom(0);
+    const camera = map.cameraForBounds(config.bounds, {
+      padding: viewPadding(),
+    });
+    if (camera && Number.isFinite(camera.zoom)) map.setMinZoom(camera.zoom);
+    return camera;
+  }
+  const openingCamera = updateMinimumZoom();
+  if (openingCamera)
+    map.jumpTo({ ...openingCamera, zoom: map.getMinZoom(), padding: 0 });
   map.keyboard.disableRotation();
   map.addControl(
     new mapboxgl.NavigationControl({ showCompass: false }),
@@ -92,7 +111,7 @@ export function createElectionMap({
     .getCanvas()
     .setAttribute(
       "aria-label",
-      "Montana election map. Arrow keys pan; plus and minus zoom. Select a county at overview or a precinct when zoomed in. County and precinct controls below provide a keyboard alternative.",
+      "Montana election map. Arrow keys pan; plus and minus zoom. Select a county at overview or a precinct when zoomed in. Use Enter or Space to select the area under the center crosshair.",
     );
   const timer = setTimeout(() => {
     if (!settled)
@@ -356,10 +375,36 @@ export function createElectionMap({
       if (!hoverFrame) hoverFrame = requestAnimationFrame(renderHover);
     });
   });
-  map.getCanvas().addEventListener("mouseleave", clearHover);
+  const canvas = map.getCanvas();
+  canvas.addEventListener("focus", () => {
+    if (canvas.matches(":focus-visible"))
+      stage.classList.add("keyboard-explore");
+  });
+  canvas.addEventListener("blur", () =>
+    stage.classList.remove("keyboard-explore"),
+  );
+  canvas.addEventListener("pointerdown", () =>
+    stage.classList.remove("keyboard-explore"),
+  );
+  canvas.addEventListener("keydown", (event) => {
+    stage.classList.add("keyboard-explore");
+    if (!ready || !["Enter", " "].includes(event.key)) return;
+    event.preventDefault();
+    const info = hit([canvas.clientWidth / 2, canvas.clientHeight / 2]);
+    clearHover();
+    if (!info) {
+      onKeyboardStatus?.(
+        "No election area at the map center. Pan with the arrow keys, then press Enter to select.",
+      );
+      return;
+    }
+    if (info.kind === "county") onSelectCounty(info.id, canvas);
+    else onSelect(info.id, canvas);
+  });
+  canvas.addEventListener("mouseleave", clearHover);
   map.on("movestart", (e) => {
     clearHover();
-    if (e.originalEvent) overview = false;
+    if (e.originalEvent && e.originalEvent.type !== "resize") overview = false;
   });
   map.on("zoomend", () => {
     if (ready) onScaleChange?.(scale());
@@ -374,11 +419,15 @@ export function createElectionMap({
   }
   function resetView() {
     overview = true;
-    map.fitBounds(config.bounds, {
-      padding: stage.clientWidth < 400 ? 12 : 24,
-      duration: reduced.matches ? 0 : 600,
-      retainPadding: false,
-    });
+    const camera = updateMinimumZoom();
+    if (camera)
+      map.easeTo({
+        ...camera,
+        zoom: map.getMinZoom(),
+        padding: 0,
+        duration: reduced.matches ? 0 : 600,
+        retainPadding: false,
+      });
   }
   let resizeFrame = 0,
     destroyed = false;
@@ -387,15 +436,10 @@ export function createElectionMap({
     resizeFrame = requestAnimationFrame(() => {
       if (destroyed) return;
       map.resize();
-      if (ready) {
-        if (overview)
-          map.fitBounds(config.bounds, {
-            padding: stage.clientWidth < 400 ? 12 : 24,
-            duration: 0,
-            retainPadding: false,
-          });
-        onScaleChange?.(scale());
-      }
+      const camera = updateMinimumZoom();
+      if (overview && camera)
+        map.jumpTo({ ...camera, zoom: map.getMinZoom(), padding: 0 });
+      if (ready) onScaleChange?.(scale());
     });
   });
   observer.observe(stage);

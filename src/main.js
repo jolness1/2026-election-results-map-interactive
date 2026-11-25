@@ -37,34 +37,14 @@ const mapStatus = (text) => {
   $("#map-status").textContent = text;
   $("#map-status").hidden = !text;
 };
-$("#contest-filter").open = !matchMedia("(max-width: 600px)").matches;
-$("#title").textContent = config.title;
-$("#subtitle").textContent = config.subtitle;
+document.title = `${config.title} · Montana Free Press`;
+$("#app").setAttribute("aria-label", config.title);
 $("#instructions").textContent = config.instructions;
-function renderRaceOptions(query = "") {
+function renderRaceOptions() {
   const select = $("#race");
-  select.replaceChildren();
-  const groups = new Map();
-  const term = query.trim().toLowerCase();
-  for (const race of index.races.filter(
-    (r) =>
-      !term ||
-      `${r.id} ${r.label}`.toLowerCase().includes(term) ||
-      r.id === currentRace?.id,
-  )) {
-    if (!groups.has(race.group)) {
-      const optgroup = document.createElement("optgroup");
-      optgroup.label = race.group;
-      groups.set(race.group, optgroup);
-      select.append(optgroup);
-    }
-    const option = document.createElement("option");
-    option.value = race.id;
-    option.textContent = `${race.label}${race.suitable ? "" : " — boundary review"}`;
-    option.disabled = !race.suitable;
-    option.title = race.disabledReason || "";
-    groups.get(race.group).append(option);
-  }
+  select.replaceChildren(
+    ...index.races.map((race) => new Option(race.label, race.id)),
+  );
   if (currentRace) select.value = currentRace.id;
 }
 function titleFor(feature) {
@@ -135,11 +115,8 @@ function selectPrecinct(id, origin) {
   selectedCounty = null;
   hoveredCounty = null;
   explicitPrecinct = true;
-  selectionOrigin = origin || $("#precinct");
+  selectionOrigin = origin || document.querySelector(".mapboxgl-canvas");
   const f = features.get(id);
-  $("#county").value = f.properties.countyFips;
-  populatePrecincts();
-  $("#precinct").value = id;
   updateSelectionOutline();
   renderDetails();
   announce(
@@ -151,9 +128,7 @@ function selectCounty(id, origin) {
   selectedCounty = id || null;
   hoveredCounty = null;
   explicitPrecinct = false;
-  selectionOrigin = origin || $("#county");
-  $("#county").value = id || "";
-  populatePrecincts();
+  selectionOrigin = origin || document.querySelector(".mapboxgl-canvas");
   updateSelectionOutline();
   renderDetails();
   announce(
@@ -167,38 +142,16 @@ function clearSelection() {
   selectedCounty = null;
   hoveredCounty = null;
   explicitPrecinct = false;
-  $("#county").value = "";
-  populatePrecincts();
   updateSelectionOutline();
   renderDetails();
   hideTooltip();
   announce("Selection cleared. Montana totals displayed.");
   (selectionOrigin?.isConnected && !selectionOrigin.disabled
     ? selectionOrigin
-    : $("#county")
+    : document.querySelector(".mapboxgl-canvas") || $("#race")
   ).focus({
     preventScroll: true,
   });
-}
-function populatePrecincts() {
-  const select = $("#precinct");
-  select.replaceChildren(new Option("Choose a precinct", ""));
-  for (const f of geography.precincts.features
-    .filter((f) => f.properties.countyFips === $("#county").value)
-    .sort((a, b) =>
-      (a.properties.resultPrecinct || a.properties.name).localeCompare(
-        b.properties.resultPrecinct || b.properties.name,
-        "en",
-        { numeric: true },
-      ),
-    ))
-    select.append(
-      new Option(
-        f.properties.resultPrecinct || `${f.properties.name} — unverified`,
-        f.id,
-      ),
-    );
-  select.disabled = !$("#county").value;
 }
 function hideTooltip() {
   $("#tooltip").hidden = true;
@@ -398,21 +351,10 @@ async function start() {
   currentRace = index.races.find((r) => r.id === index.defaultRace);
   renderRaceOptions();
   $("#race").disabled = false;
-  $("#race-search").disabled = false;
-  for (const f of counties.features
-    .slice()
-    .sort((a, b) => a.properties.NAME.localeCompare(b.properties.NAME, "en")))
-    $("#county").append(
-      new Option(
-        f.properties.NAMELABEL || f.properties.NAME,
-        f.properties.FIPS,
-      ),
-    );
-  $("#county").disabled = false;
   const token = import.meta.env.VITE_MAPBOX_TOKEN?.trim();
   if (!token) {
     mapStatus(
-      "Map unavailable: set VITE_MAPBOX_TOKEN in .env.local, then restart or rebuild. You can explore verified results using the county and precinct controls below.",
+      "Map unavailable: set VITE_MAPBOX_TOKEN in .env.local, then restart or rebuild. Statewide/contest-wide results remain available in the results panel.",
     );
   } else {
     try {
@@ -423,6 +365,7 @@ async function start() {
         geography,
         onSelect: selectPrecinct,
         onSelectCounty: selectCounty,
+        onKeyboardStatus: announce,
         onScaleChange: (mode) => {
           if (mode !== detailMode) {
             detailMode = mode;
@@ -445,19 +388,6 @@ async function start() {
   await changeRace(currentRace.id);
 }
 $("#race").addEventListener("change", (e) => changeRace(e.target.value));
-$("#race-search").addEventListener("input", (e) => {
-  renderRaceOptions(e.target.value);
-  announce(
-    `${$("#race").options.length} contests match, including the current contest.`,
-  );
-});
-$("#county").addEventListener("change", (e) =>
-  selectCounty(e.target.value, e.target),
-);
-$("#precinct").addEventListener("change", (e) => {
-  if (e.target.value) selectPrecinct(e.target.value, e.target);
-  else selectCounty($("#county").value, e.target);
-});
 $("#close-details").addEventListener("click", clearSelection);
 $("#detail-panel").addEventListener("keydown", (e) => {
   if (e.key === "Escape" && (selectedId || selectedCounty)) {

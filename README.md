@@ -2,9 +2,9 @@
 
 A standalone static newsroom graphic using Vite, Mapbox GL JS and native JavaScript modules. Actual 2026 general-election counts, geography and per-contest results ship locally. There is one map instance, no Observable runtime, backend, geocoder or live election-data dependency.
 
-The source capture is **unofficial**, processed November 20, 2026, with write-ins excluded. Of 728 source precincts, 727 match geometry. Carbon precinct 8 remains unmatched; four legislative contests with five boundary conflicts are disabled. Pondera's split congressional precinct has textual counts but no lead fill. See [methodology](docs/methodology.md), [source audit](docs/source-audit.md), [data audit](docs/data-audit.md) and [editorial checks](docs/editorial-spot-checks.md).
+The source capture is **unofficial**, processed November 20, 2026, with write-ins excluded. Of 728 source precincts, 727 match geometry. Carbon precinct 8 remains unmatched. Nine requested federal, ballot-measure, Supreme Court and Public Service Commission contests are published; legislative and district-court races are excluded. The full source audit retains five legislative boundary conflicts for future reference. Pondera's split congressional precinct has textual counts but no lead fill. See [methodology](docs/methodology.md), [source audit](docs/source-audit.md), [data audit](docs/data-audit.md) and [editorial checks](docs/editorial-spot-checks.md).
 
-The sidebar shows Montana totals until a county or precinct is chosen. Overview hover previews county totals; close zoom enables precinct selection. Independent/Libertarian ramps use the newsroom's purple/gold bases, with dashed teal reservation outlines. See [interface/performance changes](docs/interface-updates.md) and [how to resolve boundary review](docs/boundary-review.md).
+The app starts with a single nine-contest selector and no masthead, search or geographic dropdowns. The sidebar shows Montana totals until a county or precinct is chosen. Overview hover previews county totals; close zoom enables precinct selection. Independent/Libertarian ramps use the newsroom's purple/gold bases, with dashed teal reservation outlines. See [interface/performance changes](docs/interface-updates.md) and [how to resolve boundary review](docs/boundary-review.md).
 
 ## Local setup
 
@@ -77,8 +77,8 @@ The preparation preserves original county FIPS/precinct strings, shared boundari
 
 | Edit | Location |
 | --- | --- |
-| Title, subtitle, instructions, extent, basemap | `src/config.js` |
-| Default contest, explicit candidate/choice palette assignment, caveats | `sources/election/editorial.json`, then data:build |
+| Document title, map instructions, extent, basemap | `src/config.js` |
+| Published contest IDs/order, label overrides, default contest, candidate/choice palette assignment, caveats | `sources/election/editorial.json`, then data:build |
 | Source race names and candidate labels | Actual county/precinct input records; correct upstream, then rebuild |
 | Contest grouping/order and boundary eligibility validation | `scripts/build-election-data.mjs` |
 | Exact notebook palettes, thresholds, missing/zero/tie colors | `src/election/colors.js` |
@@ -89,7 +89,7 @@ The preparation preserves original county FIPS/precinct strings, shared boundari
 | Join exceptions | `sources/geometry/crosswalk-overrides.json`; require evidence |
 | Destination and approval state | `deployment/target.json` |
 
-Source metadata is canonical in races.json, not repeated in every precinct result. Additional contest files load on demand and cache in memory. Feature state changes colors without resending geometry. Precinct selection and race switching preserve the camera. Native grouped contest selection/search and county/precinct selection provide a non-pointer path. Text is inserted with textContent, not interpreted as source HTML.
+Source metadata is canonical in races.json, not repeated in every precinct result. Additional contest files load on demand and cache in memory. Feature state changes colors without resending geometry. Precinct selection and race switching preserve the camera. Keyboard readers can pan/zoom the map and use Enter or Space to select the area at its center crosshair. The fitted opening zoom is the minimum and is recalculated when the frame changes size. Text is inserted with textContent, not interpreted as source HTML.
 
 ## Local handoff build and plan
 

@@ -63,10 +63,101 @@ async function openMap(page) {
     )
     .toBe(true);
 }
+const counties = JSON.parse(
+  readFileSync("public/data/counties.geojson", "utf8"),
+);
+async function selectMapFeature(page, kind, feature) {
+  const bounds = [Infinity, Infinity, -Infinity, -Infinity];
+  const polygons =
+    feature.geometry.type === "Polygon"
+      ? [feature.geometry.coordinates]
+      : feature.geometry.coordinates;
+  for (const p of polygons)
+    for (const ring of p)
+      for (const [lon, lat] of ring) {
+        bounds[0] = Math.min(bounds[0], lon);
+        bounds[1] = Math.min(bounds[1], lat);
+        bounds[2] = Math.max(bounds[2], lon);
+        bounds[3] = Math.max(bounds[3], lat);
+      }
+  const id = kind === "county" ? feature.properties.FIPS : feature.id;
+  await page.evaluate(
+    ({ bounds, kind }) => {
+      const map = window.__testMap;
+      const camera = map.cameraForBounds(
+        [
+          [bounds[0], bounds[1]],
+          [bounds[2], bounds[3]],
+        ],
+        { padding: 50, maxZoom: 10 },
+      );
+      map.jumpTo({
+        center: camera.center,
+        zoom: kind === "county" ? map.getMinZoom() : Math.max(7, camera.zoom),
+      });
+    },
+    { bounds, kind },
+  );
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          window.__testMap.loaded() &&
+          window.__testMap.isSourceLoaded("precincts") &&
+          window.__testMap.isSourceLoaded("counties"),
+      ),
+    )
+    .toBe(true);
+  const target = await page.evaluate(
+    ({ bounds, id, kind }) => {
+      const map = window.__testMap,
+        layer = kind === "county" ? "county-hit-areas" : "precinct-fills";
+      const a = map.project([bounds[0], bounds[1]]),
+        b = map.project([bounds[2], bounds[3]]);
+      const box = {
+        left: Math.max(4, a.x),
+        right: Math.min(map.getCanvas().clientWidth - 4, b.x),
+        top: Math.max(4, b.y),
+        bottom: Math.min(map.getCanvas().clientHeight - 4, a.y),
+      };
+      for (const fy of Array.from({ length: 20 }, (_, i) => (i + 0.5) / 20))
+        for (const fx of Array.from({ length: 20 }, (_, i) => (i + 0.5) / 20)) {
+          const point = [
+            box.left + (box.right - box.left) * fx,
+            box.top + (box.bottom - box.top) * fy,
+          ];
+          const f = map.queryRenderedFeatures(point, { layers: [layer] })[0];
+          if (f && (kind === "county" ? f.properties.FIPS : f.id) === id)
+            return map.unproject(point).toArray();
+        }
+      return null;
+    },
+    { bounds, id, kind },
+  );
+  expect(target).not.toBeNull();
+  await page.evaluate((center) => window.__testMap.jumpTo({ center }), target);
+  await expect
+    .poll(() =>
+      page.evaluate(() => window.__testMap.isSourceLoaded("precincts")),
+    )
+    .toBe(true);
+  await page.locator(".mapboxgl-canvas").focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#close-details")).toBeVisible();
+}
 async function select(page, id) {
-  const f = precincts.features.find((f) => f.id === id);
-  await page.locator("#county").selectOption(f.properties.countyFips);
-  await page.locator("#precinct").selectOption(id);
+  await selectMapFeature(
+    page,
+    "precinct",
+    precincts.features.find((f) => f.id === id),
+  );
+}
+async function selectCounty(page, id) {
+  await selectMapFeature(
+    page,
+    "county",
+    counties.features.find((f) => f.properties.FIPS === id),
+  );
 }
 async function change(page, id) {
   await page.locator("#race").selectOption(id);
@@ -237,7 +328,13 @@ test("map hover supports county summaries and precinct vote details; clicking se
   });
   await page.mouse.click(bounds.x + point.x, bounds.y + point.y);
   await expect(page.locator("#close-details")).toBeVisible();
-  await expect(page.locator("#precinct")).toHaveValue(point.id);
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        window.__testMap.getFilter("precinct-selected").at(-1),
+      ),
+    )
+    .toBe(point.id);
 });
 test("unmatched and zero-vote precincts have explicit distinct states", async ({
   page,
@@ -270,30 +367,23 @@ test("district eligibility clears old colors and displays no contest message", a
       id,
     ),
   ).toBe("#fafafa");
-  await expect(page.locator('#race option[value="HD-30"]')).toHaveJSProperty(
-    "disabled",
-    true,
-  );
+  await expect(page.locator('#race option[value="HD-30"]')).toHaveCount(0);
 });
-test("keyboard selection, dismissal, search and map navigation are accessible", async ({
+test("keyboard map selection, dismissal and navigation remain accessible without geographic dropdowns", async ({
   page,
 }) => {
   await openMap(page);
-  await page.locator("#race-search").fill("ci-132");
-  await expect(page.locator("#race option")).toHaveCount(2);
-  await page.locator("#race-search").fill("");
-  await page.locator("#county").focus();
-  await page.locator("#county").selectOption("005");
-  await page.keyboard.press("Tab");
-  await expect(page.locator("#precinct")).toBeFocused();
-  await page.locator("#precinct").selectOption({ index: 1 });
-  await expect(page.locator("#close-details")).toBeVisible();
+  await expect(
+    page.locator(".masthead, #race-search, #county, #precinct"),
+  ).toHaveCount(0);
+  await selectCounty(page, "005");
+  await expect(page.locator("#details h2")).toHaveText("Blaine County");
+  await expect(page.locator(".map-crosshair")).toBeVisible();
   await page.locator("#details").focus();
   await page.keyboard.press("Escape");
   await expect(page.locator("#close-details")).toBeHidden();
-  await expect(page.locator("#county")).toBeFocused();
+  await expect(page.locator(".mapboxgl-canvas")).toBeFocused();
   const before = await page.evaluate(() => window.__testMap.getCenter().lng);
-  await page.locator(".mapboxgl-canvas").focus();
   await page.keyboard.press("ArrowRight");
   await expect
     .poll(() => page.evaluate(() => window.__testMap.getCenter().lng))
@@ -342,8 +432,10 @@ test("nested static build without token retains accessible text results and rela
   await page.goto("http://127.0.0.1:4176/elections/2026/precincts/index.html");
   await expect(page.locator("#map-status")).toContainText("VITE_MAPBOX_TOKEN");
   await expect(page.locator("#legend")).toContainText("SETH BODNAR");
-  await select(page, "30005-000001");
-  await expect(page.locator("#details tbody tr")).toHaveCount(4);
+  await expect(page.locator("#details")).toContainText(
+    "489,269 candidate votes",
+  );
+  await expect(page.locator("#county, #precinct")).toHaveCount(0);
   expect(failed).toEqual([]);
   await expect(page.locator("body")).not.toContainText("Pipeline");
 });
@@ -407,7 +499,6 @@ test("invalid Mapbox token shows a useful error while text results work", async 
   await page.goto("/");
   await expect(page.locator("#map-status")).toContainText("VITE_MAPBOX_TOKEN");
   await expect(page.locator("#legend")).toContainText("SETH BODNAR");
-  await select(page, "30005-000001");
   await expect(page.locator("#details tbody tr")).toHaveCount(4);
 });
 
@@ -586,8 +677,9 @@ test("article-width iframe demonstration retains usable controls without horizon
   await page.goto("http://127.0.0.1:4176/elections/2026/precincts/embed.html");
   const frame = page.frameLocator("iframe");
   await expect(frame.locator("#legend")).toContainText("SETH BODNAR");
-  await frame.locator("#county").selectOption("005");
-  await frame.locator("#precinct").selectOption("30005-000001");
+  await expect(frame.locator("#details")).toContainText(
+    "489,269 candidate votes",
+  );
   await expect(frame.locator("#details tbody tr")).toHaveCount(4);
   expect(
     await frame.locator("html").evaluate((e) => e.scrollWidth <= innerWidth),
@@ -612,7 +704,7 @@ test("sidebar starts with statewide totals including unmapped votes, selects cou
     path: "docs/screenshots/election-statewide.png",
     fullPage: true,
   });
-  await page.locator("#county").selectOption("009");
+  await selectCounty(page, "009");
   await expect(page.locator("#details h2")).toHaveText("Carbon County");
   const total = calculate(senate.counties["009"].votes).totalCandidateVotes;
   await expect(page.locator("#details")).toContainText(
@@ -827,7 +919,7 @@ test("tooltip leaves the hovered county and precinct visible; hover outlines are
   const counties = JSON.parse(
     readFileSync("public/data/counties.geojson", "utf8"),
   );
-  await page.locator("#county").selectOption("015");
+  await selectCounty(page, "015");
   await hoverActualFeature(
     page,
     "county",
@@ -877,4 +969,106 @@ test("tooltip leaves the hovered county and precinct visible; hover outlines are
     path: "docs/screenshots/tooltip-precinct-placement.png",
     fullPage: true,
   });
+});
+
+test("simplified interface exposes exactly nine contests and no removed controls or masthead", async ({
+  page,
+}) => {
+  await openMap(page);
+  await expect(page.locator("#race option")).toHaveCount(9);
+  expect(
+    await page
+      .locator("#race option")
+      .evaluateAll((options) => options.map((o) => o.value)),
+  ).toEqual([
+    "us-senate",
+    "us-house-west",
+    "us-house-east",
+    "ci-132",
+    "ci-133",
+    "i-194",
+    "supreme-court-4",
+    "psc-1",
+    "psc-5",
+  ]);
+  await expect(
+    page.locator(
+      "#race-search, #contest-filter, #county, #precinct, .precinct-controls, header, .masthead",
+    ),
+  ).toHaveCount(0);
+  await expect(page.locator("#map-status")).toBeHidden();
+  await page.screenshot({
+    path: "docs/screenshots/simplified-desktop.png",
+    fullPage: true,
+  });
+  await change(page, "psc-1");
+  await expect(page.locator("#details")).toContainText(
+    "Public Service Commission 1",
+  );
+  await expect(page.locator("#race")).toHaveValue("psc-1");
+  await expect(page.locator("#source-status")).toContainText("Unofficial");
+});
+
+for (const width of [390, 1200])
+  test(`minimum zoom is the fitted opening zoom at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await openMap(page);
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          Math.abs(window.__testMap.getZoom() - window.__testMap.getMinZoom()),
+        ),
+      )
+      .toBeLessThan(0.00001);
+    const floor = await page.evaluate(() => window.__testMap.getMinZoom());
+    if (width === 390) {
+      await expect(page.locator("#map-status")).toBeHidden();
+      await page.screenshot({
+        path: "docs/screenshots/simplified-mobile.png",
+        fullPage: true,
+      });
+    }
+    await expect(
+      page.getByRole("button", { name: "Zoom out", exact: true }),
+    ).toBeDisabled();
+    await page.evaluate(() => window.__testMap.jumpTo({ zoom: 0 }));
+    expect(await page.evaluate(() => window.__testMap.getZoom())).toBeCloseTo(
+      floor,
+      5,
+    );
+    await page.locator(".mapboxgl-canvas").focus();
+    await page.keyboard.press("-");
+    await expect
+      .poll(() => page.evaluate(() => window.__testMap.getZoom()))
+      .toBeCloseTo(floor, 5);
+    await page.getByRole("button", { name: "Zoom in", exact: true }).click();
+    await expect
+      .poll(() => page.evaluate(() => window.__testMap.getZoom()))
+      .toBeGreaterThan(floor);
+    await page.getByRole("button", { name: "Reset to Montana" }).click();
+    await expect
+      .poll(() => page.evaluate(() => window.__testMap.getZoom()))
+      .toBeCloseTo(floor, 5);
+  });
+
+test("minimum zoom refits when the embed changes width", async ({ page }) => {
+  await openMap(page);
+  const desktop = await page.evaluate(() => window.__testMap.getMinZoom());
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect
+    .poll(() => page.evaluate(() => window.__testMap.getMinZoom()))
+    .toBeLessThan(desktop);
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        Math.abs(window.__testMap.getZoom() - window.__testMap.getMinZoom()),
+      ),
+    )
+    .toBeLessThan(0.00001);
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await expect
+    .poll(() => page.evaluate(() => window.__testMap.getMinZoom()))
+    .toBeCloseTo(desktop, 4);
 });

@@ -241,7 +241,7 @@ for (const raceId of raceIds) {
   }
   const race = {
     id: raceId,
-    label: sourceMeta.race_name,
+    label: editorial.displayLabels?.[raceId] || sourceMeta.race_name,
     type: rr[0].type,
     group: raceId.startsWith("us-")
       ? "Federal"
@@ -378,13 +378,15 @@ for (const raceId of raceIds) {
     );
   for (const v of Object.values(records))
     v.votes.sort((a, b) => a.candidateId.localeCompare(b.candidateId));
-  outputFiles.set(race.resultsPath, {
-    raceId,
-    records: Object.fromEntries(Object.entries(records).sort()),
-    counties: countyRecords,
-    unmatched: sourceUnmatched,
-  });
-  races.push(race);
+  if (editorial.publishedRaceIds.includes(raceId)) {
+    outputFiles.set(race.resultsPath, {
+      raceId,
+      records: Object.fromEntries(Object.entries(records).sort()),
+      counties: countyRecords,
+      unmatched: sourceUnmatched,
+    });
+    races.push(race);
+  }
 }
 for (const [county, fips] of countyLookup) {
   const cw = crosswalk.filter((r) => r.countyFips === fips);
@@ -399,6 +401,18 @@ for (const f of geometry.features) {
   const cw = crosswalk.find((c) => c.precinctId === f.id);
   f.properties.resultPrecinct = cw?.resultPrecinct ?? null;
 }
+for (const id of editorial.publishedRaceIds)
+  if (!races.some((r) => r.id === id))
+    throw new Error(`Configured contest missing from source: ${id}`);
+races.sort(
+  (a, b) =>
+    editorial.publishedRaceIds.indexOf(a.id) -
+    editorial.publishedRaceIds.indexOf(b.id),
+);
+validation.publishedContests = races.map((r) => r.id);
+validation.excludedContests = raceIds.filter(
+  (id) => !editorial.publishedRaceIds.includes(id),
+);
 const out = opts["--out"] || "public/data";
 const temp = `${out}.staging`;
 rmSync(temp, { recursive: true, force: true });

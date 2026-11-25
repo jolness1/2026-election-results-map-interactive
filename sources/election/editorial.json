@@ -1,11 +1,49 @@
 {
   "defaultRace": "us-senate",
-  "partyPalettes": {"Republican":"R","Democrat":"D","Libertarian":"L","Independent":"I","Green":"G"},
-  "nonpartisanPalettes": {
-    "supreme-court-4": {"AMY EDDY":"NP1","DAN WILSON":"NP2"},
-    "district-court-judge-district-1-dept-3": {"DANIEL GUZYNSKI":"NP1"},
-    "district-court-judge-district-7-dept-2": {"BRETT IRIGOIN":"NP1","SCOTT W HERRING":"NP2"}
+  "partyPalettes": {
+    "Republican": "R",
+    "Democrat": "D",
+    "Libertarian": "L",
+    "Independent": "I",
+    "Green": "G"
   },
-  "choicePalettes": {"Yes":"Y","No":"N","YES":"Y","NO":"N"},
-  "caveats": ["Unofficial results captured November 20, 2026. Write-ins are not included.","The source reports 727 of 728 precincts reporting, with one partly reported precinct.","Carbon precinct 8 has conflicting ward labels and is not mapped. Legislative races with boundary conflicts are disabled pending review."]
+  "nonpartisanPalettes": {
+    "supreme-court-4": {
+      "AMY EDDY": "NP1",
+      "DAN WILSON": "NP2"
+    },
+    "district-court-judge-district-1-dept-3": {
+      "DANIEL GUZYNSKI": "NP1"
+    },
+    "district-court-judge-district-7-dept-2": {
+      "BRETT IRIGOIN": "NP1",
+      "SCOTT W HERRING": "NP2"
+    }
+  },
+  "choicePalettes": {
+    "Yes": "Y",
+    "No": "N",
+    "YES": "Y",
+    "NO": "N"
+  },
+  "caveats": [
+    "Unofficial results captured November 20, 2026. Write-ins are not included.",
+    "The source reports 727 of 728 precincts reporting, with one partly reported precinct.",
+    "Carbon precinct 8 has conflicting ward labels and is not mapped. Pondera 35_VALIER RURAL reports in both congressional districts and has no congressional lead color."
+  ],
+  "publishedRaceIds": [
+    "us-senate",
+    "us-house-west",
+    "us-house-east",
+    "ci-132",
+    "ci-133",
+    "i-194",
+    "supreme-court-4",
+    "psc-1",
+    "psc-5"
+  ],
+  "displayLabels": {
+    "psc-1": "Public Service Commission 1",
+    "psc-5": "Public Service Commission 5"
+  }
 }
