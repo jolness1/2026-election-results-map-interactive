@@ -977,7 +977,7 @@ test("tooltip leaves the hovered county and precinct visible; hover outlines are
       selectedColor: window.__testMap.getPaintProperty("county-selected", "line-color"),
       selectedWidth: window.__testMap.getPaintProperty("county-selected", "line-width"),
     })),
-  ).toEqual({ hoverColor: "#111111", hoverWidth: 2, selectedColor: "#ffffff", selectedWidth: 4 });
+  ).toEqual({ hoverColor: "#555555", hoverWidth: 2, selectedColor: "#111111", selectedWidth: 4 });
   for (const hover of [
     "county-hover",
     "precinct-hover",

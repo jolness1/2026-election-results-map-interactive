@@ -4,8 +4,8 @@
 
 PLAN ONLY: 43 files; entry document last; existing assets retained.
 "aws" "s3" "cp" "dist/assets/index-DhORK4lO.css" "s3://projects.montanafreepress.org/elections/2026/precincts/assets/index-DhORK4lO.css" "--content-type" "text/css" "--cache-control" "public,max-age=31536000,immutable" "--only-show-errors"
-"aws" "s3" "cp" "dist/assets/index-DQGtCbrS.js" "s3://projects.montanafreepress.org/elections/2026/precincts/assets/index-DQGtCbrS.js" "--content-type" "text/javascript" "--cache-control" "public,max-age=31536000,immutable" "--only-show-errors"
-"aws" "s3" "cp" "dist/assets/map-CBHouD7D.js" "s3://projects.montanafreepress.org/elections/2026/precincts/assets/map-CBHouD7D.js" "--content-type" "text/javascript" "--cache-control" "public,max-age=31536000,immutable" "--only-show-errors"
+"aws" "s3" "cp" "dist/assets/index-NUIVnh_O.js" "s3://projects.montanafreepress.org/elections/2026/precincts/assets/index-NUIVnh_O.js" "--content-type" "text/javascript" "--cache-control" "public,max-age=31536000,immutable" "--only-show-errors"
+"aws" "s3" "cp" "dist/assets/map-CHjoyuaD.js" "s3://projects.montanafreepress.org/elections/2026/precincts/assets/map-CHjoyuaD.js" "--content-type" "text/javascript" "--cache-control" "public,max-age=31536000,immutable" "--only-show-errors"
 "aws" "s3" "cp" "dist/data/congressional-parts.geojson" "s3://projects.montanafreepress.org/elections/2026/precincts/data/congressional-parts.geojson" "--content-type" "application/json" "--cache-control" "public,max-age=300,must-revalidate" "--only-show-errors"
 "aws" "s3" "cp" "dist/data/counties.geojson" "s3://projects.montanafreepress.org/elections/2026/precincts/data/counties.geojson" "--content-type" "application/json" "--cache-control" "public,max-age=300,must-revalidate" "--only-show-errors"
 "aws" "s3" "cp" "dist/data/crosswalk.json" "s3://projects.montanafreepress.org/elections/2026/precincts/data/crosswalk.json" "--content-type" "application/json" "--cache-control" "public,max-age=300,must-revalidate" "--only-show-errors"
