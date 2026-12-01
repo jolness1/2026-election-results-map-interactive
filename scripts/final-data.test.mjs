@@ -87,7 +87,6 @@ test("final import rejects duplicates, malformed votes/metadata and bad county j
   );
 });
 for (const [year, count] of [
-  [2022, 8029],
   [2024, 12791],
   [2026, 11948],
 ])

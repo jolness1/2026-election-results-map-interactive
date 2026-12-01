@@ -72,7 +72,7 @@ if (
 const commands = files.map((file) => {
   const extension = file.slice(file.lastIndexOf(".")).toLowerCase();
   if (
-    !/^(index\.html|embed\.html|assets\/[\w.-]+\.(?:js|css|woff2)|data\/(?:precincts|counties|state|districts|reservations|psc|congressional-parts)\.geojson|data\/(?:years|races|provenance|validation|crosswalk)\.json|data\/results\/[A-Za-z0-9-]+\.json|data\/history\/(?:2022|2024)\/(?:(?:precincts|congressional-parts)\.geojson|(?:races|provenance|validation|crosswalk)\.json|results\/[A-Za-z0-9-]+\.json))$/.test(
+    !/^(index\.html|embed\.html|assets\/[\w.-]+\.(?:js|css|woff2)|data\/(?:precincts|counties|state|districts|reservations|psc|congressional-parts)\.geojson|data\/(?:years|races|provenance|validation|crosswalk)\.json|data\/results\/[A-Za-z0-9-]+\.json|data\/history\/(?:2024)\/(?:(?:precincts|congressional-parts)\.geojson|(?:races|provenance|validation|crosswalk)\.json|results\/[A-Za-z0-9-]+\.json))$/.test(
       file,
     ) ||
     file.split("/").includes("..") ||

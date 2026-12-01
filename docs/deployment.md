@@ -62,7 +62,7 @@ Deployment unit tests execute apply branches only against a temporary fake `aws`
 
 ### Optional historical comparison assets
 
-The build now also includes `data/years.json` and the audited `data/history/2022/` and `data/history/2024/` static outputs. The upload allowlist admits only those two historical years, their known metadata/geometry files and normalized result files. All historical JSON/GeoJSON uses the same short cache policy and prefix-scoped `data/*` invalidation. No destination or approval status changed. Set `enableYearComparison: false` in `src/config.js` before rebuilding if the optional newsroom comparison should be absent from the final reader interface.
+The build now also includes `data/years.json` and the audited `data/history/2024/` static outputs. The upload allowlist admits only the published 2024 historical year, their known metadata/geometry files and normalized result files. All historical JSON/GeoJSON uses the same short cache policy and prefix-scoped `data/*` invalidation. No destination or approval status changed. Set `enableYearComparison: false` in `src/config.js` before rebuilding if the optional newsroom comparison should be absent from the final reader interface.
 
 ### Final-canvass update (December 1)
 
@@ -84,3 +84,7 @@ To prepare an actual release:
 4. Run `npm run deploy:plan -- --invalidate` and review the concrete release/destination. Publishing still requires explicit authorization. Only after that authorization, set `prefixApproved: true`, rerun the plan, retain the reviewed build/receipt for rollback, and run `npm run deploy:apply -- --invalidate`.
 
 The production release uploads assets and data before HTML and invalidates only the election prefix's mutable paths. The original pipeline prefix is rejected by the deploy script. No upload has occurred.
+
+### Two-year publication scope
+
+The year index now exposes 2026 (default) and 2024 only. The local build omits all `data/history/2022/` assets, and the release allowlist rejects that retired prefix. Original 2022 inputs/audits remain outside public output. Existing remote objects are never deleted by the deployment script; no live deployment or deletion occurred during this change. Both published years retain their own geometry and congressional portions.

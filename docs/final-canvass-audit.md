@@ -1,5 +1,7 @@
 # Final-canvass source update — December 1, 2026
 
+**Current publication scope:** 2026 (default) and 2024 only. 2022 is archived outside the public build. Each published year retains its own precinct geometry and congressional portions; see [year-specific-geography.md](year-specific-geography.md). Earlier three-year counts below are historical audit evidence.
+
 All election vote totals and candidate/choice labels now come exclusively from the newsroom-supplied files **`sources/final-results/{year}-general.csv`**. `metadata.json` records the user's final-canvass declaration and receipt date. The app labels all years **Final canvass**, rather than unofficial. No certification date is invented. Original CSV bytes remain unchanged; Git newline conversion is disabled for these files to preserve provenance hashes across platforms.
 
 ## Inspected source contracts

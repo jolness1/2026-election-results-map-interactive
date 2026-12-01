@@ -1,5 +1,7 @@
 # Local implementation handoff
 
+**Current publication scope:** 2026 (default) and 2024 only. 2022 is archived outside the public build. Each published year retains its own precinct geometry and congressional portions; see [year-specific-geography.md](year-specific-geography.md). Earlier three-year counts below are historical audit evidence.
+
 **Current source update — December 1, 2026:** All three years now use `sources/final-results/{year}-general.csv` as the authoritative final canvass. Earlier unofficial/workbook findings below describe the superseded inputs. See [final-canvass-audit.md](final-canvass-audit.md) for current schemas, status, counts, source checks and limits.
 
 Latest scope: optional 2026/2024/2022 comparison with year-specific geometry (see [historical-data-audit.md](historical-data-audit.md)); nine published 2026 contests; no masthead, search, or county/precinct dropdowns; keyboard center selection and a fitted minimum zoom. See [interface-updates.md](interface-updates.md). Historical inventory/counts below describe the initial migration unless marked current.

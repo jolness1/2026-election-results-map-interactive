@@ -26,10 +26,12 @@ A	docs/observable-map-1200.png
 A	docs/observable-map-390.png
 A	docs/performance-after.json
 A	docs/performance-before.json
+A	docs/precinct-2024-2026-comparison.json
 A	docs/rendering-benchmark.json
 A	docs/screenshots/compact-tooltip.png
 A	docs/screenshots/comparison-2022-mobile.png
 A	docs/screenshots/comparison-2024-desktop.png
+A	docs/screenshots/comparison-2024-mobile.png
 A	docs/screenshots/election-1200.png
 A	docs/screenshots/election-320.png
 A	docs/screenshots/election-390.png
@@ -45,6 +47,7 @@ A	docs/screenshots/valier-district-1.png
 A	docs/screenshots/valier-district-2-mobile.png
 A	docs/screenshots/valier-district-2.png
 A	docs/source-audit.md
+A	docs/year-specific-geography.md
 M	index.html
 M	package-lock.json
 M	package.json
@@ -91,20 +94,6 @@ M	public/data/counties.geojson
 A	public/data/crosswalk.json
 A	public/data/districts.geojson
 D	public/data/fort-peck-reservation.geojson
-A	public/data/history/2022/congressional-parts.geojson
-A	public/data/history/2022/crosswalk.json
-A	public/data/history/2022/precincts.geojson
-A	public/data/history/2022/provenance.json
-A	public/data/history/2022/races.json
-A	public/data/history/2022/results/ci-48.json
-A	public/data/history/2022/results/lr-131.json
-A	public/data/history/2022/results/psc-1.json
-A	public/data/history/2022/results/psc-5.json
-A	public/data/history/2022/results/supreme-court-1.json
-A	public/data/history/2022/results/supreme-court-2.json
-A	public/data/history/2022/results/us-house-east.json
-A	public/data/history/2022/results/us-house-west.json
-A	public/data/history/2022/validation.json
 A	public/data/history/2024/congressional-parts.geojson
 A	public/data/history/2024/crosswalk.json
 A	public/data/history/2024/precincts.geojson
@@ -270,6 +259,7 @@ A	scripts/audit-history-geometry.py
 A	scripts/build-all-election-data.mjs
 A	scripts/build-final-data.mjs
 M	scripts/build-production.mjs
+A	scripts/compare-precinct-years.py
 A	scripts/congressional-parts.test.mjs
 M	scripts/deploy.mjs
 M	scripts/deploy.test.mjs
@@ -292,6 +282,7 @@ A	scripts/profile-interaction.mjs
 A	scripts/tooltip-position.test.mjs
 A	scripts/validate-election-data.mjs
 A	scripts/validate-historical-data.mjs
+A	scripts/yearly-geography.test.mjs
 A	sources/election/2026-general-legislative-vote-counts.csv
 A	sources/election/2026-general-statewide-vote-counts.csv
 A	sources/election/2026-legislative-general-by-party-vote.csv
@@ -305,6 +296,7 @@ A	sources/final-results/2022-general.csv
 A	sources/final-results/2024-general.csv
 A	sources/final-results/2026-general.csv
 A	sources/final-results/metadata.json
+A	sources/final-results/publication.json
 A	sources/geometry/README.md
 A	sources/geometry/congressional-parts-audit.json
 A	sources/geometry/counties-original.geojson.gz

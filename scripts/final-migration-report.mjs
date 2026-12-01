@@ -27,7 +27,9 @@ const report = {
   auditOnlyCandidateAliases: aliases,
   years: [],
 };
-for (const year of [2022, 2024, 2026]) {
+for (const year of read("public/data/years.json").years.map((y) =>
+  Number(y.id),
+)) {
   const root = year === 2026 ? "public/data" : `public/data/history/${year}`,
     prior = old(`${root}/races.json`),
     next = read(`${root}/races.json`);

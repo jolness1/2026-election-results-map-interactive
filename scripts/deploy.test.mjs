@@ -222,7 +222,7 @@ test("unrecognized JSON is rejected even when inventoried in the receipt", (t) =
   assert.throws(() => readFileSync(f.env.AWS_TEST_LOG));
 });
 
-test("historical comparison files are allowed only for the two audited years and known data types", (t) => {
+test("historical comparison files allow only the published 2024 year and known data types", (t) => {
   const f = fixture(t),
     receiptPath = join(f.cwd, "dist/.production-build.json");
   const receipt = JSON.parse(readFileSync(receiptPath, "utf8"));
@@ -237,13 +237,13 @@ test("historical comparison files are allowed only for the two audited years and
     "data/years.json",
     "data/congressional-parts.geojson",
     "data/history/2024/congressional-parts.geojson",
-    "data/history/2022/precincts.geojson",
+    "data/history/2024/precincts.geojson",
     "data/history/2024/races.json",
     "data/history/2024/results/us-senate.json",
   ])
     add(file);
   assert.equal(f.run().status, 0);
-  add("data/history/2030/races.json");
+  add("data/history/2022/races.json");
   assert.notEqual(f.run().status, 0);
   assert.throws(() => readFileSync(f.env.AWS_TEST_LOG));
 });

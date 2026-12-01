@@ -11,7 +11,10 @@ import { validateYears } from "../src/data/load.js";
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
 test("year index restricts static paths and duplicate years", () => {
   const manifest = read("public/data/years.json");
-  assert.equal(validateYears(manifest).years.length, 3);
+  assert.deepEqual(
+    validateYears(manifest).years.map((y) => y.id),
+    ["2026", "2024"],
+  );
   for (const patch of [
     { id: "2024", label: "2024", base: "https://example.com/" },
     { id: "2024", label: "2024", base: "../2024/" },

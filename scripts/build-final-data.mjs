@@ -61,6 +61,12 @@ const expected = {
   2026: read("sources/election/editorial.json").publishedRaceIds,
 };
 export function buildFinalData({ input = "sources/final-results", out }) {
+  const publication = read("sources/final-results/publication.json");
+  if (
+    publication.defaultYear !== 2026 ||
+    JSON.stringify(publication.years) !== JSON.stringify([2026, 2024])
+  )
+    throw new Error("Publication must include 2026 (default) and 2024 only");
   const metadata = read(`${input}/metadata.json`);
   if (
     metadata.status !== "final-canvass" ||
@@ -96,7 +102,7 @@ export function buildFinalData({ input = "sources/final-results", out }) {
       sha(readFileSync("scripts/prepare-congressional-parts.py"))
   )
     throw new Error("Stale/failed congressional clipping audit");
-  for (const year of [2026, 2024, 2022]) {
+  for (const year of publication.years) {
     const sourceFile = `${year}-general.csv`,
       bytes = readFileSync(`${input}/${sourceFile}`);
     const source = parseFinalResults(
@@ -500,11 +506,11 @@ export function buildFinalData({ input = "sources/final-results", out }) {
   }
   write(`${out}/years.json`, {
     schemaVersion: 1,
-    defaultYear: "2026",
-    years: [
-      { id: "2026", label: "2026", base: "" },
-      { id: "2024", label: "2024", base: "history/2024/" },
-      { id: "2022", label: "2022", base: "history/2022/" },
-    ],
+    defaultYear: String(publication.defaultYear),
+    years: publication.years.map((year) => ({
+      id: String(year),
+      label: String(year),
+      base: year === 2026 ? "" : `history/${year}/`,
+    })),
   });
 }

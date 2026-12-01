@@ -35,7 +35,7 @@ test("audited intersections retain full precinct coverage with no overlap or dis
     }
   }
 });
-for (const year of [2022, 2024, 2026])
+for (const year of [2024, 2026])
   test(`${year}: district portions join only to their parent and district-specific results, without duplicating votes`, () => {
     const base = year === 2026 ? "public/data" : `public/data/history/${year}`;
     const parts = read(`${base}/congressional-parts.geojson`),

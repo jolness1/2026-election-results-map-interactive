@@ -1124,11 +1124,7 @@ test("year comparison loads historical data on demand, keeps the county and came
   });
   await openMap(page);
   expect(historicalRequests).toEqual([]);
-  await expect(page.locator("#year option")).toHaveText([
-    "2026",
-    "2024",
-    "2022",
-  ]);
+  await expect(page.locator("#year option")).toHaveText(["2026", "2024"]);
   await selectCounty(page, "005");
   const camera = await page.evaluate(() => ({
     center: window.__testMap.getCenter().toArray(),
@@ -1181,37 +1177,34 @@ test("year comparison loads historical data on demand, keeps the county and came
   ).toBe(728);
 });
 
-test("2022 uses its own boundaries, explains the absent Senate race, and preserves a House race across years", async ({
+test("2026 defaults on phones and 2024 uses its own precinct geometry", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openMap(page);
-  await changeYear(page, 2022);
-  await expect(page.locator("#race option")).toHaveCount(8);
-  await expect(page.locator("#race")).toHaveValue("us-house-west");
-  await expect(page.locator("#comparison-note")).toContainText(
-    "U.S. Senate is unavailable in 2022",
-  );
-  await expect(page.locator("#details")).toContainText("JONATHAN LAMB");
-  expect(
-    await page.evaluate(
-      () => window.__testMap.getSource("precincts")._data.features.length,
-    ),
-  ).toBe(666);
+  await expect(page.locator("#year")).toHaveValue("2026");
+  await expect(page.locator("#year option")).toHaveText(["2026", "2024"]);
   await change(page, "us-house-east");
-  await expect(page.locator("#comparison-note")).not.toContainText(
-    "showing U.S. House 1",
-  );
-  await expect(page.locator("#details")).toContainText("GARY BUCHANAN");
-  await page.screenshot({
-    path: "docs/screenshots/comparison-2022-mobile.png",
-    fullPage: true,
-  });
   const before = await page.evaluate(() => window.__testMap.getZoom());
   await changeYear(page, 2024);
   await expect(page.locator("#race")).toHaveValue("us-house-east");
   await expect(page.locator("#details")).toContainText("TROY DOWNING");
+  expect(
+    await page.evaluate(
+      () => window.__testMap.getSource("precincts")._data.features.length,
+    ),
+  ).toBe(727);
   expect(await page.evaluate(() => window.__testMap.getZoom())).toBe(before);
+  await page.screenshot({
+    path: "docs/screenshots/comparison-2024-mobile.png",
+    fullPage: true,
+  });
+  await changeYear(page, 2026);
+  expect(
+    await page.evaluate(
+      () => window.__testMap.getSource("precincts")._data.features.length,
+    ),
+  ).toBe(728);
   expect(await page.evaluate(() => window.__mapInstances)).toBe(1);
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
@@ -1262,7 +1255,7 @@ test("historical precinct selection uses historical votes, clears to county on y
       () => window.__testMap.getFilter("contest-psc-outline")[2],
     ),
   ).toBe("");
-  await changeYear(page, 2022);
+  await changeYear(page, 2026);
   await expect(page.locator("#details h2")).toHaveText("Beaverhead County");
   expect(
     await page.evaluate(
@@ -1271,7 +1264,7 @@ test("historical precinct selection uses historical votes, clears to county on y
   ).toBe("");
   await expect(
     page.locator('#methodology a[data-report="validation.json"]'),
-  ).toHaveAttribute("href", /history\/2022\/validation.json$/);
+  ).toHaveAttribute("href", /data\/validation.json$/);
 });
 
 test("rapid election changes cannot display a slower old year or cached candidate set", async ({
@@ -1283,12 +1276,12 @@ test("rapid election changes cannot display a slower old year or cached candidat
     await route.continue();
   });
   await page.locator("#year").selectOption("2024");
-  await page.locator("#year").selectOption("2022");
+  await page.locator("#year").selectOption("2026");
   await expect(page.locator("#legend")).toHaveAttribute("aria-busy", "false");
-  await expect(page.locator("#details")).toContainText("MONICA TRANEL");
+  await expect(page.locator("#details")).toContainText("KURT ALME");
   await page.waitForTimeout(800);
-  await expect(page.locator("#year")).toHaveValue("2022");
-  await expect(page.locator("#race option")).toHaveCount(8);
+  await expect(page.locator("#year")).toHaveValue("2026");
+  await expect(page.locator("#race option")).toHaveCount(9);
   await changeYear(page, 2026);
   await change(page, "us-senate");
   await expect(page.locator("#details")).toContainText("KURT ALME");
@@ -1321,8 +1314,8 @@ test("historical year assets work under the production nested path without a tok
   await expect(page.locator("#race")).toBeEnabled();
   await changeYear(page, 2024);
   await expect(page.locator("#details")).toContainText("JON TESTER");
-  await changeYear(page, 2022);
-  await expect(page.locator("#details")).toContainText("MONICA TRANEL");
+  await changeYear(page, 2026);
+  await expect(page.locator("#details")).toContainText("KURT ALME");
   await expect(page.locator("#source-status")).toContainText("Final canvass");
 });
 
@@ -1379,8 +1372,8 @@ test("clipped fill and selection switch sides without coloring the other portion
   await select(page, "30073-000035");
   await change(page, "us-house-west");
   await frameSplit(page);
-  expect(await visiblePartAt(page, 2026, "1")).toEqual(["1"]);
-  expect(await visiblePartAt(page, 2026, "2")).toEqual([]);
+  await expect.poll(() => visiblePartAt(page, 2026, "1")).toEqual(["1"]);
+  await expect.poll(() => visiblePartAt(page, 2026, "2")).toEqual([]);
   expect(
     await page.evaluate(
       () => window.__testMap.getFilter("precinct-selected")[2],
@@ -1396,8 +1389,8 @@ test("clipped fill and selection switch sides without coloring the other portion
     fullPage: true,
   });
   await change(page, "us-house-east");
-  expect(await visiblePartAt(page, 2026, "2")).toEqual(["2"]);
-  expect(await visiblePartAt(page, 2026, "1")).toEqual([]);
+  await expect.poll(() => visiblePartAt(page, 2026, "2")).toEqual(["2"]);
+  await expect.poll(() => visiblePartAt(page, 2026, "1")).toEqual([]);
   await expect(page.locator("#details")).toContainText(
     "Congressional District 2 portion only",
   );
@@ -1423,8 +1416,8 @@ test("clipped fill and selection switch sides without coloring the other portion
     fullPage: true,
   });
   await change(page, "us-senate");
-  expect(await visiblePartAt(page, 2026, "1")).toEqual([]);
-  expect(await visiblePartAt(page, 2026, "2")).toEqual([]);
+  await expect.poll(() => visiblePartAt(page, 2026, "1")).toEqual([]);
+  await expect.poll(() => visiblePartAt(page, 2026, "2")).toEqual([]);
   expect(
     await page.evaluate(
       () =>
@@ -1476,8 +1469,8 @@ test("synthetic opposite-party winner colors its own clipped district only and t
         }).color,
     ),
   ).toBe("#fafafa");
-  expect(await visiblePartAt(page, 2026, "1")).toEqual(["1"]);
-  expect(await visiblePartAt(page, 2026, "2")).toEqual([]);
+  await expect.poll(() => visiblePartAt(page, 2026, "1")).toEqual(["1"]);
+  await expect.poll(() => visiblePartAt(page, 2026, "2")).toEqual([]);
   await change(page, "us-house-east");
   const data = readResults("us-house-east").records["30073-000035"];
   const expected = colorFor(calculate(data.votes), race("us-house-east"));
@@ -1505,12 +1498,12 @@ test("historical congressional portions are year-specific and clipping files loa
   expect(requests).toEqual([]);
   await change(page, "us-house-west");
   await frameSplit(page, 2024);
-  expect(await visiblePartAt(page, 2024, "1")).toEqual(["1"]);
+  await expect.poll(() => visiblePartAt(page, 2024, "1")).toEqual(["1"]);
   await change(page, "us-house-east");
   expect(requests).toHaveLength(1);
-  await changeYear(page, 2022);
-  await frameSplit(page, 2022);
-  expect(await visiblePartAt(page, 2022, "2")).toEqual(["2"]);
+  await changeYear(page, 2026);
+  await frameSplit(page, 2026);
+  await expect.poll(() => visiblePartAt(page, 2026, "2")).toEqual(["2"]);
   expect(requests).toHaveLength(2);
   expect(await page.evaluate(() => window.__mapInstances)).toBe(1);
 });
@@ -1571,7 +1564,7 @@ test("invalid clipped geometry clears the old result and can retry without paint
   await change(page, "us-senate");
   await change(page, "us-house-west");
   await frameSplit(page);
-  expect(await visiblePartAt(page, 2026, "1")).toEqual(["1"]);
+  await expect.poll(() => visiblePartAt(page, 2026, "1")).toEqual(["1"]);
 });
 
 for (const width of [390, 1200])

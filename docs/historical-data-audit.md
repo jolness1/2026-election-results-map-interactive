@@ -1,5 +1,7 @@
 # Historical comparison — November 25, 2026
 
+**Current publication scope:** 2026 (default) and 2024 only. 2022 is archived outside the public build. Each published year retains its own precinct geometry and congressional portions; see [year-specific-geography.md](year-specific-geography.md). Earlier three-year counts below are historical audit evidence.
+
 **Current source update — December 1, 2026:** All three years now use `sources/final-results/{year}-general.csv` as the authoritative final canvass. Earlier unofficial/workbook findings below describe the superseded inputs. See [final-canvass-audit.md](final-canvass-audit.md) for current schemas, status, counts, source checks and limits.
 
 The optional year selector adds **2024 and 2022** to the existing 2026 map. It compares election snapshots, not calculated precinct swings. No deployment occurred.
