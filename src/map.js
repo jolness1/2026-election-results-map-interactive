@@ -108,12 +108,32 @@ export function createElectionMap({
   });
   map.touchZoomRotate.disableRotation();
   function updateMinimumZoom() {
-    // Temporarily release the old floor so a narrower resized frame can refit.
+    // Recompute both constraints for the actual frame; tight state bounds alone
+    // would force a phone to zoom in and clip the opening statewide view.
+    map.setMaxBounds(null);
     map.setMinZoom(0);
     const camera = map.cameraForBounds(config.bounds, {
       padding: viewPadding(),
     });
-    if (camera && Number.isFinite(camera.zoom)) map.setMinZoom(camera.zoom);
+    if (camera && Number.isFinite(camera.zoom)) {
+      const center = mapboxgl.MercatorCoordinate.fromLngLat(camera.center);
+      const worldSize = 512 * 2 ** camera.zoom;
+      const halfWidth = map.getCanvas().clientWidth / (2 * worldSize);
+      const halfHeight = map.getCanvas().clientHeight / (2 * worldSize);
+      // Tiny numerical tolerance prevents the bounds constraint adding a
+      // fractional zoom step above the existing exact minimum.
+      const epsilon = 1e-12;
+      const southwest = new mapboxgl.MercatorCoordinate(
+        center.x - halfWidth - epsilon,
+        center.y + halfHeight + epsilon,
+      ).toLngLat();
+      const northeast = new mapboxgl.MercatorCoordinate(
+        center.x + halfWidth + epsilon,
+        center.y - halfHeight - epsilon,
+      ).toLngLat();
+      map.setMaxBounds([southwest, northeast]);
+      map.setMinZoom(camera.zoom);
+    }
     return camera;
   }
   const openingCamera = updateMinimumZoom();
@@ -492,6 +512,11 @@ export function createElectionMap({
   });
   map.on("zoomend", () => {
     if (ready) onScaleChange?.(scale());
+  });
+  map.on("moveend", () => {
+    // A constrained drag at the floor is still the full-state overview, so
+    // rotating a phone afterward should continue to refit the entire state.
+    if (Math.abs(map.getZoom() - map.getMinZoom()) < 1e-7) overview = true;
   });
   function select(id) {
     selected = id;

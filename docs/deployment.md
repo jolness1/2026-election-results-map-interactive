@@ -71,3 +71,16 @@ Production votes for all three years now build exclusively from `sources/final-r
 ### Congressional clipping assets
 
 Each year now includes the specifically allowlisted `congressional-parts.geojson`. House contests load that local file on demand. The prefix, approval flag, plan-only default, MIME policy and mutable-data caching/invalidation remain unchanged; no resources or existing pipeline files were altered.
+
+## Current release preparation (December 1)
+
+The configured destination remains `https://projects.montanafreepress.org/elections/2026/precincts/index.html`; `prefixApproved` is still false. The AWS CLI is installed locally, but no account/credential/permission check or AWS operation was performed. No `.env.production.local` file exists. A token may instead be supplied through the build environment; no secret values were inspected. The current local `build:plan` receipt is deliberately non-publishable.
+
+To prepare an actual release:
+
+1. Create/use a dedicated Mapbox **public** browser token with the required map-reading scopes and restrictions for the approved hosting/preview URLs. [Mapbox's URL restriction documentation](https://docs.mapbox.com/accounts/guides/tokens/) explains how these work. The default public token cannot receive URL restrictions; use a separately created public token. Put `VITE_MAPBOX_TOKEN=pk.…` in ignored `.env.production.local` or the build environment. Allow the chosen preview origin if testing the production token locally.
+2. Use an authorized AWS profile/credentials with uploads limited to the existing election prefix in `projects.montanafreepress.org` and invalidation permission for distribution `E1G7ISX2SZFY34`. No infrastructure creation or shared policy change is required by this app. `AWS_PROFILE=your-profile` may be set in your terminal; authenticate using your organization's normal workflow. This has not been done automatically.
+3. Run `npm run build:production`, preview the nested URL with `BUILD_ROOT=dist node tests/serve-build.js` in a separate terminal, and review the actual basemap plus the article iframe. Fixture-based browser checks cover the map/data/UI, but cannot validate the approved real token or the host's response headers. The iframe source and framing requirements are documented above and in `deployment/newspack-embed.html`.
+4. Run `npm run deploy:plan -- --invalidate` and review the concrete release/destination. Publishing still requires explicit authorization. Only after that authorization, set `prefixApproved: true`, rerun the plan, retain the reviewed build/receipt for rollback, and run `npm run deploy:apply -- --invalidate`.
+
+The production release uploads assets and data before HTML and invalidates only the election prefix's mutable paths. The original pipeline prefix is rejected by the deploy script. No upload has occurred.

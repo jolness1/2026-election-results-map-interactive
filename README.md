@@ -121,7 +121,7 @@ This optional GIS step uses the pinned environment described above. It verifies 
 | Join exceptions | `sources/geometry/crosswalk-overrides.json`; require evidence |
 | Destination and approval state | `deployment/target.json` |
 
-Source metadata is canonical in races.json, not repeated in every precinct result. Additional contest files load on demand and cache in memory. Feature state changes colors without resending geometry. Precinct selection and race switching preserve the camera. Keyboard readers can pan/zoom the map and use Enter or Space to select the area at its center crosshair. The fitted opening zoom is the minimum and is recalculated when the frame changes size. Text is inserted with textContent, not interpreted as source HTML.
+Source metadata is canonical in races.json, not repeated in every precinct result. Additional contest files load on demand and cache in memory. Feature state changes colors without resending geometry. Precinct selection and race switching preserve the camera. Keyboard readers can pan/zoom the map and use Enter or Space to select the area at its center crosshair. The fitted opening zoom is the minimum; maximum pan bounds match that opening viewport, keeping exploration inside its extent. Both constraints are recalculated when the frame changes size. Text is inserted with textContent, not interpreted as source HTML.
 
 ## Local handoff build and plan
 

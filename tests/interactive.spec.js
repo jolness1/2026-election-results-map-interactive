@@ -135,6 +135,16 @@ async function selectMapFeature(page, kind, feature) {
     { bounds, id, kind },
   );
   expect(target).not.toBeNull();
+  if (kind === "county") {
+    const point = await page.evaluate((center) => {
+      const p = window.__testMap.project(center);
+      return { x: p.x, y: p.y };
+    }, target);
+    const box = await page.locator(".mapboxgl-canvas").boundingBox();
+    await page.mouse.click(box.x + point.x, box.y + point.y);
+    await expect(page.locator("#close-details")).toBeVisible();
+    return;
+  }
   await page.evaluate((center) => window.__testMap.jumpTo({ center }), target);
   await expect
     .poll(() =>
@@ -376,13 +386,32 @@ test("keyboard map selection, dismissal and navigation remain accessible without
   await expect(
     page.locator(".masthead, #race-search, #county, #precinct"),
   ).toHaveCount(0);
-  await selectCounty(page, "005");
-  await expect(page.locator("#details h2")).toHaveText("Blaine County");
+  const centerCounty = await page.evaluate(() => {
+    const m = window.__testMap;
+    return m.queryRenderedFeatures(
+      [m.getCanvas().clientWidth / 2, m.getCanvas().clientHeight / 2],
+      { layers: ["county-hit-areas"] },
+    )[0].properties.FIPS;
+  });
+  await page.locator(".mapboxgl-canvas").focus();
+  await page.keyboard.press("Enter");
+  const county = counties.features.find(
+    (f) => f.properties.FIPS === centerCounty,
+  );
+  await expect(page.locator("#details h2")).toHaveText(
+    `${county.properties.NAMELABEL || county.properties.NAME} County`,
+  );
   await expect(page.locator(".map-crosshair")).toBeVisible();
   await page.locator("#details").focus();
   await page.keyboard.press("Escape");
   await expect(page.locator("#close-details")).toBeHidden();
   await expect(page.locator(".mapboxgl-canvas")).toBeFocused();
+  const floor = await page.evaluate(() => window.__testMap.getMinZoom());
+  await page.getByRole("button", { name: "Zoom in", exact: true }).click();
+  await expect
+    .poll(() => page.evaluate(() => window.__testMap.getZoom()))
+    .toBeGreaterThan(floor);
+  await page.locator(".mapboxgl-canvas").focus();
   const before = await page.evaluate(() => window.__testMap.getCenter().lng);
   await page.keyboard.press("ArrowRight");
   await expect
@@ -1544,3 +1573,93 @@ test("invalid clipped geometry clears the old result and can retry without paint
   await frameSplit(page);
   expect(await visiblePartAt(page, 2026, "1")).toEqual(["1"]);
 });
+
+for (const width of [390, 1200])
+  test(`panning stays within the opening extent at ${width}px, including keyboard, zoom and resize`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await openMap(page);
+    const initial = await page.evaluate(() => ({
+      bounds: window.__testMap.getBounds().toArray(),
+      center: window.__testMap.getCenter().toArray(),
+      zoom: window.__testMap.getZoom(),
+    }));
+    const max = await page.evaluate(() =>
+      window.__testMap.getMaxBounds().toArray(),
+    );
+    for (let i = 0; i < 2; i++)
+      for (let j = 0; j < 2; j++)
+        expect(max[i][j]).toBeCloseTo(initial.bounds[i][j], 6);
+    await page.locator(".mapboxgl-canvas").focus();
+    for (const key of ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"])
+      await page.keyboard.press(key);
+    await expect
+      .poll(() => page.evaluate(() => window.__testMap.isMoving()))
+      .toBe(false);
+    const center = await page.evaluate(() =>
+      window.__testMap.getCenter().toArray(),
+    );
+    expect(center[0]).toBeCloseTo(initial.center[0], 5);
+    expect(center[1]).toBeCloseTo(initial.center[1], 5);
+    // Attempting to pan the locked overview must not stop later responsive fitting.
+    await page.setViewportSize({
+      width: width === 390 ? 1200 : 390,
+      height: 844,
+    });
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          Math.abs(window.__testMap.getZoom() - window.__testMap.getMinZoom()),
+        ),
+      )
+      .toBeLessThan(1e-5);
+    await page.setViewportSize({ width, height: 844 });
+    await expect
+      .poll(() => page.evaluate(() => window.__testMap.getZoom()))
+      .toBeCloseTo(initial.zoom, 5);
+
+    await page.evaluate(() => {
+      const m = window.__testMap;
+      m.jumpTo({ zoom: m.getMinZoom() + 2 });
+    });
+    for (const point of [
+      [0, 0],
+      [-150, 70],
+      [-70, 15],
+    ]) {
+      await page.evaluate(
+        (center) => window.__testMap.jumpTo({ center }),
+        point,
+      );
+      const b = await page.evaluate(() =>
+        window.__testMap.getBounds().toArray(),
+      );
+      expect(b[0][0]).toBeGreaterThanOrEqual(initial.bounds[0][0] - 1e-6);
+      expect(b[0][1]).toBeGreaterThanOrEqual(initial.bounds[0][1] - 1e-6);
+      expect(b[1][0]).toBeLessThanOrEqual(initial.bounds[1][0] + 1e-6);
+      expect(b[1][1]).toBeLessThanOrEqual(initial.bounds[1][1] + 1e-6);
+    }
+    await page.getByRole("button", { name: "Reset to Montana" }).click();
+    await expect
+      .poll(() => page.evaluate(() => window.__testMap.getZoom()))
+      .toBeCloseTo(initial.zoom, 5);
+    await page.setViewportSize({
+      width: width === 390 ? 1200 : 390,
+      height: 844,
+    });
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          Math.abs(window.__testMap.getZoom() - window.__testMap.getMinZoom()),
+        ),
+      )
+      .toBeLessThan(1e-5);
+    const after = await page.evaluate(() => ({
+      max: window.__testMap.getMaxBounds().toArray(),
+      visible: window.__testMap.getBounds().toArray(),
+    }));
+    for (let i = 0; i < 2; i++)
+      for (let j = 0; j < 2; j++)
+        expect(after.max[i][j]).toBeCloseTo(after.visible[i][j], 5);
+  });
