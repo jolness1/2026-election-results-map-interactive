@@ -419,8 +419,8 @@ export function createElectionMap({
         source: "counties",
         filter: ["==", ["get", "FIPS"], ""],
         paint: {
-          "line-color": id === "county-selected" ? "#111111" : "#ffffff",
-          "line-width": id === "county-selected" ? 3 : 4,
+          "line-color": id === "county-selected" ? "#ffffff" : "#111111",
+          "line-width": id === "county-selected" ? 4 : 2,
         },
       });
     add({
