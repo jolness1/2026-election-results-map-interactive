@@ -418,7 +418,7 @@ test("keyboard map selection, dismissal and navigation remain accessible without
     .poll(() => page.evaluate(() => window.__testMap.getCenter().lng))
     .not.toBe(before);
   await page.getByRole("button", { name: "Zoom in", exact: true }).click();
-  await page.getByRole("button", { name: "Reset to Montana" }).click();
+  await page.getByRole("button", { name: "Reset map" }).click();
   await expect(page.locator(".mapboxgl-ctrl-attrib")).toBeVisible();
 });
 test("invalid and missing data produce useful errors without old result counts", async ({
@@ -1026,6 +1026,10 @@ test("simplified interface exposes exactly nine contests and no removed controls
     ),
   ).toHaveCount(0);
   await expect(page.locator("#map-status")).toBeHidden();
+  const reset = page.getByRole("button", { name: "Reset map", exact: true });
+  const buttonBounds = await reset.boundingBox();
+  const mapBounds = await page.locator(".map-viewport").boundingBox();
+  expect(buttonBounds.y + buttonBounds.height).toBeLessThanOrEqual(mapBounds.y);
   await page.screenshot({
     path: "docs/screenshots/simplified-desktop.png",
     fullPage: true,
@@ -1076,7 +1080,7 @@ for (const width of [390, 1200])
     await expect
       .poll(() => page.evaluate(() => window.__testMap.getZoom()))
       .toBeGreaterThan(floor);
-    await page.getByRole("button", { name: "Reset to Montana" }).click();
+    await page.getByRole("button", { name: "Reset map" }).click();
     await expect
       .poll(() => page.evaluate(() => window.__testMap.getZoom()))
       .toBeCloseTo(floor, 5);
@@ -1159,7 +1163,7 @@ test("year comparison loads historical data on demand, keeps the county and came
     ),
   ).toBe(727);
   await page.locator("#close-details").click();
-  await page.getByRole("button", { name: "Reset to Montana" }).click();
+  await page.getByRole("button", { name: "Reset map" }).click();
   await expect
     .poll(() => page.evaluate(() => window.__testMap.isMoving()))
     .toBe(false);
@@ -1633,7 +1637,7 @@ for (const width of [390, 1200])
       expect(b[1][0]).toBeLessThanOrEqual(initial.bounds[1][0] + 1e-6);
       expect(b[1][1]).toBeLessThanOrEqual(initial.bounds[1][1] + 1e-6);
     }
-    await page.getByRole("button", { name: "Reset to Montana" }).click();
+    await page.getByRole("button", { name: "Reset map" }).click();
     await expect
       .poll(() => page.evaluate(() => window.__testMap.getZoom()))
       .toBeCloseTo(initial.zoom, 5);
