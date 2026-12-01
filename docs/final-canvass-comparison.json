@@ -1,0 +1,88 @@
+{
+  "baseline": "7317241",
+  "comparison": "Earlier published snapshot versus supplied final canvass. Alias table below is used only for this audit, never to change final votes or labels.",
+  "auditOnlyCandidateAliases": {
+    "BILL D'ALTON": "BILL DALTON",
+    "JONATHAN LAMB": "JOHN LAMB",
+    "RYAN ZINKE": "RYAN K ZINKE",
+    "MATTHEW ROSENDALE": "MATT ROSENDALE",
+    "SAMUEL RANKIN": "SAM RANKIN",
+    "RANDALL PINOCCI": "RANDY PINOCCI",
+    "For": "YES",
+    "Against": "NO"
+  },
+  "years": [
+    {
+      "year": 2022,
+      "checkedCandidatePrecinctRows": 8029,
+      "voteDifferences": [],
+      "candidateLabelChanges": [
+        {
+          "raceId": "us-house-west",
+          "previous": "JOHN LAMB",
+          "final": "JONATHAN LAMB"
+        },
+        {
+          "raceId": "us-house-west",
+          "previous": "RYAN K ZINKE",
+          "final": "RYAN ZINKE"
+        },
+        {
+          "raceId": "us-house-east",
+          "previous": "MATT ROSENDALE",
+          "final": "MATTHEW ROSENDALE"
+        },
+        {
+          "raceId": "us-house-east",
+          "previous": "SAM RANKIN",
+          "final": "SAMUEL RANKIN"
+        },
+        {
+          "raceId": "ci-48",
+          "previous": "NO",
+          "final": "Against"
+        },
+        {
+          "raceId": "ci-48",
+          "previous": "YES",
+          "final": "For"
+        },
+        {
+          "raceId": "lr-131",
+          "previous": "NO",
+          "final": "Against"
+        },
+        {
+          "raceId": "lr-131",
+          "previous": "YES",
+          "final": "For"
+        },
+        {
+          "raceId": "supreme-court-1",
+          "previous": "BILL DALTON",
+          "final": "BILL D'ALTON"
+        },
+        {
+          "raceId": "psc-1",
+          "previous": "RANDY PINOCCI",
+          "final": "RANDALL PINOCCI"
+        }
+      ],
+      "unmatchedComparison": []
+    },
+    {
+      "year": 2024,
+      "checkedCandidatePrecinctRows": 12791,
+      "voteDifferences": [],
+      "candidateLabelChanges": [],
+      "unmatchedComparison": []
+    },
+    {
+      "year": 2026,
+      "checkedCandidatePrecinctRows": 11948,
+      "voteDifferences": [],
+      "candidateLabelChanges": [],
+      "unmatchedComparison": []
+    }
+  ]
+}

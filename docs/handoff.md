@@ -1,5 +1,7 @@
 # Local implementation handoff
 
+**Current source update — December 1, 2026:** All three years now use `sources/final-results/{year}-general.csv` as the authoritative final canvass. Earlier unofficial/workbook findings below describe the superseded inputs. See [final-canvass-audit.md](final-canvass-audit.md) for current schemas, status, counts, source checks and limits.
+
 Latest scope: optional 2026/2024/2022 comparison with year-specific geometry (see [historical-data-audit.md](historical-data-audit.md)); nine published 2026 contests; no masthead, search, or county/precinct dropdowns; keyboard center selection and a fitted minimum zoom. See [interface-updates.md](interface-updates.md). Historical inventory/counts below describe the initial migration unless marked current.
 
 Subsequent requested changes: see [interface-updates.md](interface-updates.md) for performance improvements, county/statewide sidebar behavior and purple/gold/teal color updates, and [boundary-review.md](boundary-review.md) for the evidence needed to resolve disabled races.

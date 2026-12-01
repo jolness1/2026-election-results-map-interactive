@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { calculate } from "../src/election/calculations.js";
 import { colorFor } from "../src/election/colors.js";
 import { validateGeometry } from "./election-lib.mjs";
+import { validateProvenance, validateResults } from "../src/data/load.js";
 const root = process.argv[2] || "public/data";
 const read = (n) => JSON.parse(readFileSync(`${root}/${n}`, "utf8"));
 const geometry = validateGeometry(read("precincts.geojson"));
@@ -15,7 +16,7 @@ const totals = [];
 for (const race of index.races) {
   if (!race.id || !race.label || !race.candidates.length)
     throw new Error("Missing race metadata");
-  const data = read(race.resultsPath);
+  const data = validateResults(read(race.resultsPath), race, ids);
   if (data.raceId !== race.id) throw new Error("Wrong results file");
   const candidateIds = new Set(race.candidates.map((c) => c.id));
   if (candidateIds.size !== race.candidates.length)
@@ -52,7 +53,7 @@ const expected = new Set(
 const actual = readdirSync(`${root}/results`);
 if (actual.length !== expected.size || actual.some((n) => !expected.has(n)))
   throw new Error("Unexpected/missing result files");
-read("provenance.json");
+validateProvenance(read("provenance.json"), 2026);
 for (const n of ["counties", "districts", "reservations", "psc"])
   validateGeometry(read(`${n}.geojson`));
 validateGeometry(read("state.geojson"), false);

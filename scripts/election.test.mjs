@@ -128,17 +128,21 @@ test("real crosswalk reports Carbon ambiguity and preserves county-scoped overri
     ),
     true,
   );
-  assert.equal(v.jurisdictionConflicts.length, 5);
+  assert.equal(v.jurisdictionConflicts.length, 0);
+  assert.equal(v.independentAggregateAvailable, false);
 });
 test("actual Blaine Senate record matches raw rows, ordering and exact metric", () => {
-  const rows = parseCSV(
-    readFileSync("sources/election/precinct-results.csv", "utf8"),
-  ).filter(
-    (r) =>
-      r.county === "BLAINE" &&
-      r.precinct === "BIG FLAT 1" &&
-      r.race === "us-senate",
+  const raw = parseCSV(
+    readFileSync("sources/final-results/2026-general.csv", "utf8"),
   );
+  const rows = raw
+    .filter(
+      (r) =>
+        r.County === "BLAINE" &&
+        r.Precinct === "BIG FLAT 1" &&
+        r.Race === "UNITED STATES SENATOR",
+    )
+    .map((r) => ({ candidate: r["Full Name On Ballot"], votes: r.Votes }));
   const race = read("races.json").races.find((r) => r.id === "us-senate");
   const data = read(race.resultsPath);
   const result = calculate(
@@ -278,6 +282,6 @@ test("publication contains only the nine requested contests, with full commissio
     r.id.startsWith("psc-"),
   ))
     assert.match(r.label, /^Public Service Commission /);
-  assert.equal(read("validation.json").reconciliation.length, 146);
-  assert.equal(read("validation.json").excludedContests.length, 137);
+  assert.equal(read("validation.json").reconciliation.length, 9);
+  assert.ok(read("validation.json").excludedRows > 0);
 });

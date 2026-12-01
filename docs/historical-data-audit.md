@@ -1,5 +1,7 @@
 # Historical comparison — November 25, 2026
 
+**Current source update — December 1, 2026:** All three years now use `sources/final-results/{year}-general.csv` as the authoritative final canvass. Earlier unofficial/workbook findings below describe the superseded inputs. See [final-canvass-audit.md](final-canvass-audit.md) for current schemas, status, counts, source checks and limits.
+
 The optional year selector adds **2024 and 2022** to the existing 2026 map. It compares election snapshots, not calculated precinct swings. No deployment occurred.
 
 ## Source inspection and reproducibility

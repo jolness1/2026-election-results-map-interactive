@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { validatePrecincts } from "../src/data.js";
 import {
   validateYears,
+  validateProvenance,
   validateIndex,
   validateResults,
 } from "../src/data/load.js";
@@ -47,11 +48,11 @@ for (const year of validateYears(read("years.json")).years.filter(
         r.discrepancies.length ||
         r.sourceVotes !== r.authoritativeVotes ||
         r.mappedVotes + r.unmatchedVotes !== r.sourceVotes,
-    ) ||
-    v.statewideReconciliation.some((r) => r.difference !== 0)
+    )
   )
     throw new Error("Historical reconciliation failed");
-  if (!p.geometry.audit.passed || p.status !== "unofficial")
+  validateProvenance(p, year.id);
+  if (!p.geometry.audit.passed || p.status !== "final-canvass")
     throw new Error("Invalid historical provenance");
   console.log(
     `Validated ${year.id}: ${index.races.length} contests, ${ids.size} features, ${v.unmatchedResults.length} unmatched source precincts.`,

@@ -1006,7 +1006,7 @@ test("simplified interface exposes exactly nine contests and no removed controls
     "Public Service Commission 1",
   );
   await expect(page.locator("#race")).toHaveValue("psc-1");
-  await expect(page.locator("#source-status")).toContainText("Unofficial");
+  await expect(page.locator("#source-status")).toContainText("Final canvass");
 });
 
 for (const width of [390, 1200])
@@ -1163,7 +1163,7 @@ test("2022 uses its own boundaries, explains the absent Senate race, and preserv
   await expect(page.locator("#comparison-note")).toContainText(
     "U.S. Senate is unavailable in 2022",
   );
-  await expect(page.locator("#details")).toContainText("JOHN LAMB");
+  await expect(page.locator("#details")).toContainText("JONATHAN LAMB");
   expect(
     await page.evaluate(
       () => window.__testMap.getSource("precincts")._data.features.length,
@@ -1294,7 +1294,5 @@ test("historical year assets work under the production nested path without a tok
   await expect(page.locator("#details")).toContainText("JON TESTER");
   await changeYear(page, 2022);
   await expect(page.locator("#details")).toContainText("MONICA TRANEL");
-  await expect(page.locator("#source-status")).toContainText(
-    "Archived unofficial",
-  );
+  await expect(page.locator("#source-status")).toContainText("Final canvass");
 });

@@ -15,6 +15,19 @@ export async function fetchJSON(path) {
     throw new Error(`Invalid JSON in ${path}.`);
   }
 }
+export function validateProvenance(data, year) {
+  if (
+    data?.status !== "final-canvass" ||
+    String(data.year) !== String(year) ||
+    data.source?.kind !== "supplied-final-canvass" ||
+    !/^[a-f0-9]{64}$/.test(data.source.sha256 || "") ||
+    !data.source.file?.endsWith(`${year}-general.csv`) ||
+    !data.source.receivedDate ||
+    !Array.isArray(data.caveats)
+  )
+    throw new Error("Final-canvass provenance/status is invalid.");
+  return data;
+}
 export function validateYears(data) {
   if (
     data?.schemaVersion !== 1 ||
@@ -50,6 +63,7 @@ export function validateIndex(index) {
       !race.id ||
       ids.has(race.id) ||
       !race.label ||
+      race.status !== "final-canvass" ||
       (index.year != null && race.year !== index.year) ||
       !race.candidates?.length ||
       race.resultsPath !== `results/${race.id}.json` ||

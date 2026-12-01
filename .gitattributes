@@ -1,0 +1,2 @@
+# Preserve authoritative input bytes and provenance hashes across checkouts.
+sources/final-results/*.csv -text whitespace=cr-at-eol

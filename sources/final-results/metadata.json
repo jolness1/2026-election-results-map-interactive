@@ -1,0 +1,8 @@
+{
+  "status": "final-canvass",
+  "authority": "Final canvass CSVs supplied by MTFP on December 1, 2026",
+  "receivedDate": "2026-12-01",
+  "certificationDate": null,
+  "writeIns": "No separate write-in category is present in the mapped contests; all supplied candidate and choice rows are included.",
+  "files": ["2022-general.csv", "2024-general.csv", "2026-general.csv"]
+}

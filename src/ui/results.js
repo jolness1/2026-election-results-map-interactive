@@ -189,7 +189,7 @@ export function resultContent(
     container.append(table);
     const total = document.createElement("p");
     total.className = "total";
-    total.textContent = `${number(result.totalCandidateVotes)} candidate votes · excludes write-ins`;
+    total.textContent = `${number(result.totalCandidateVotes)} candidate votes`;
     container.append(total);
   }
 }

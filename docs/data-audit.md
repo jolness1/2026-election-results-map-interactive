@@ -1,5 +1,7 @@
 # Data audit — 22 November 2026
 
+**Current source update — December 1, 2026:** All three years now use `sources/final-results/{year}-general.csv` as the authoritative final canvass. Earlier unofficial/workbook findings below describe the superseded inputs. See [final-canvass-audit.md](final-canvass-audit.md) for current schemas, status, counts, source checks and limits.
+
 Repository: https://github.com/mtfreepress/sos-election-data-interface at `f265c997357082f30e3ca7dd680376c8bb19517d`, cloned read-only to a temporary directory. Snapshotted inputs and source manifest are retained in `sources/election/` for offline reproducibility. Processing code inspected: `process/election_results.py`, README, cleaned validation, original snapshot manifest and headers. The captured live SOS election is General Election, November 3, 2026.
 
 ## Actual schema

@@ -4,6 +4,7 @@ import { config } from "./config.js";
 import {
   fetchJSON,
   validateIndex,
+  validateProvenance,
   validateYears,
   resultLoader,
 } from "./data/load.js";
@@ -316,16 +317,13 @@ function comparisonNote(extra = "") {
   note.textContent = `${extra ? extra + " " : ""}${currentYear} precinct boundaries. Contests and precincts differ by year; compare county totals for consistent geography.`;
 }
 function renderProvenance(provenance, base, year) {
-  if (provenance.status !== "unofficial")
-    throw new Error("Election provenance/status is invalid.");
-  const date = provenance.processedAt
-    ? new Intl.DateTimeFormat("en-US", {
-        dateStyle: "medium",
-        timeZone: "UTC",
-      }).format(new Date(provenance.processedAt))
-    : null;
+  validateProvenance(provenance, year);
+  const date = new Intl.DateTimeFormat("en-US", {
+    dateStyle: "medium",
+    timeZone: "UTC",
+  }).format(new Date(`${provenance.source.receivedDate}T00:00:00Z`));
   $("#source-status").textContent =
-    `${year} · ${date ? `Unofficial · Source processed ${date}` : "Archived unofficial results"} · Write-ins excluded`;
+    `${year} · Final canvass · CSV received ${date}`;
   const methodology = $("#year-methodology");
   methodology.replaceChildren();
   for (const text of [
@@ -359,8 +357,7 @@ function loadYear(definition) {
             throw new Error(
               "The contest index belongs to a different election year.",
             );
-          if (provenance.status !== "unofficial")
-            throw new Error("Invalid election-year provenance.");
+          validateProvenance(provenance, definition.id);
           return {
             index,
             precincts,

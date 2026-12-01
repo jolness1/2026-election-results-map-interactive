@@ -65,7 +65,7 @@ export function renderLegend(container, race, data) {
   const note = document.createElement("p");
   note.className = "legend-note";
   note.textContent =
-    "* Overall leader in the source totals. Shares include every candidate; write-ins are absent.";
+    "* Overall leader in the supplied final canvass. Shares include every supplied candidate/choice.";
   container.append(note);
   const keys = document.createElement("div");
   keys.className = "state-keys";

@@ -2,7 +2,9 @@
 
 A standalone static newsroom graphic using Vite, Mapbox GL JS and native JavaScript modules. Actual 2026, 2024 and 2022 general-election counts, year-specific precinct geography and per-contest results ship locally. There is one map instance, no Observable runtime, backend, geocoder or live election-data dependency.
 
-The source capture is **unofficial**, processed November 20, 2026, with write-ins excluded. Of 728 source precincts, 727 match geometry. Carbon precinct 8 remains unmatched. Nine requested federal, ballot-measure, Supreme Court and Public Service Commission contests are published; legislative and district-court races are excluded. The full source audit retains five legislative boundary conflicts for future reference. Pondera's split congressional precinct has textual counts but no lead fill. See [methodology](docs/methodology.md), [source audit](docs/source-audit.md), [data audit](docs/data-audit.md) and [editorial checks](docs/editorial-spot-checks.md).
+The authoritative results are the newsroom-supplied **final canvass CSVs** in `sources/final-results/{year}-general.csv` for 2022, 2024 and 2026. The pipeline uses only these files for votes and candidate/choice labels; earlier live/archived results remain reference material. File checksums, source-row references and the newsroom's final-status declaration are recorded in each year's provenance. No separate write-in category or independent final county/state aggregate export was supplied; all supplied candidate/choice rows are included, and county/contest totals are derived sums.
+
+Of 728 source precincts in 2026, 727 match geometry. Carbon precinct 8 remains unmatched because its ward label conflicts with the boundary source; its votes remain in county/contest totals. All 727 source precincts in 2024 and all 663 in 2022 match their year-specific geometry. Pondera's split congressional precinct retains counts without a district-specific lead color. See [final-canvass audit](docs/final-canvass-audit.md), [methodology](docs/methodology.md) and [editorial checks](docs/editorial-spot-checks.md).
 
 The app starts in 2026 with a nine-contest selector and an optional election-year dropdown. There is no masthead, search or geographic dropdown. The sidebar shows Montana totals until a county or precinct is chosen. Overview hover previews county totals; close zoom enables precinct selection. Independent/Libertarian ramps use the newsroom's purple/gold bases, with dashed teal reservation outlines. See [interface/performance changes](docs/interface-updates.md) and [how to resolve boundary review](docs/boundary-review.md).
 
@@ -34,21 +36,10 @@ npm run build
 npm run preview
 ```
 
-To use a new source capture:
+To update the authoritative data, replace the relevant CSV in `sources/final-results/` with a reviewed final canvass file. Keep the original columns and exact counts; update `metadata.json` to record its authority/receipt date without inventing a certification date. Then run:
 
 ```sh
-git clone https://github.com/mtfreepress/sos-election-data-interface.git ../sos-election-data-interface
-git -C ../sos-election-data-interface rev-parse HEAD
-npm run data:build -- \
-  --input ../sos-election-data-interface/outputs/2026/general \
-  --geometry sources/geometry/prepared/precincts.geojson
-```
-
-The outputs directory has aggregate CSVs; the command locates its repository-relative `cleaned/2026/general` sibling containing precinct votes, county totals and source validation. You can supply that cleaned directory directly. It rejects aggregate-only input. Pin/review the desired source commit before building; the command records the actual SHA and file checksums. Do not edit normalized votes to resolve discrepancies.
-
-Review `public/data/validation.json` for all unmatched records, explicit overrides, zeros, split precincts, district conflicts, county coverage and per-contest county reconciliation. A successful count reconciliation does not authorize a geographic override. Obtain county/editorial verification before changing crosswalks or district metadata. Commit the new raw snapshots/source manifest under `sources/election` together with processed outputs; regenerate the editorial checks against that snapshot. Never retain stale raw snapshots while claiming a new source capture. The upstream README documents fetching/parsing corrected or certified workbooks; this app does not assert certification automatically.
-
-```sh
+npm run data:build
 npm run data:validate
 npm run data:spot-check
 npm run test:unit
@@ -56,29 +47,21 @@ npm test
 npm run build
 ```
 
-Build to an alternate local directory with `npm run data:build -- --out /tmp/election-data-review` for comparison. Normal data builds validate completely before replacing the prior local output directory. Identical inputs yield byte-identical outputs, including source timestamps.
+The three final CSV schemas are explicitly configured in `scripts/final-results-lib.mjs`. County IDs in the CSVs are SOS alphabetical IDs, **not FIPS**; the importer verifies ID/name agreement against the county lookup. It rejects invalid counts, duplicate candidate/contest/precinct rows, unexpected schemas, unknown parties, ambiguous joins and unexpected mapped contests. It preserves legitimate zeroes, leading zeroes and raw source labels. 2022 `1For`/`2Against` choices display as For/Against using explicit affirmative/negative colors.
+
+Review every year's `validation.json`, `crosswalk.json` and `provenance.json` for missing geometry, splits, vote conservation and source hashes. Conservation checks compare every published candidate count with the supplied precinct CSV; these are **not independent county/state reconciliation**. A final vote file does not authorize changing a geographic crosswalk. Obtain boundary evidence before resolving Carbon precinct 8.
+
+All years are staged and validated before replacing `public/data/`. A failure leaves the prior output intact. Identical inputs produce byte-identical data outputs. Review in an alternate directory with `npm run data:build -- --out /tmp/election-data-review`. `--input` accepts an alternate directory containing all three final CSVs plus the same metadata declaration. Commit the authoritative CSVs and regenerated outputs together. Old workbook/live-result conversion commands were removed to prevent overwriting the final data.
 
 ## Optional 2022 / 2024 comparison
 
-The year dropdown switches the same map between 2026 (9 contests), 2024 (11) and 2022 (8). It keeps the contest when available, otherwise uses that year's default and explains the fallback. No U.S. Senate race appears in 2022. Each year includes only the requested federal, ballot-measure, Supreme Court and Public Service Commission categories. The archived raw county workbooks supply court/ballot/commission races omitted from the old cleaned CSVs.
+The year dropdown switches the same map between 2026 (9 contests), 2024 (11) and 2022 (8). It keeps the contest when available, otherwise uses that year's default and explains the fallback. No U.S. Senate race appears in 2022. Each year includes only the requested federal, ballot-measure, Supreme Court and Public Service Commission categories. All years now use the supplied final canvass CSVs; the archived workbook import was superseded.
 
-Year changes preserve the camera and selected **county**. A selected precinct falls back to its county because redistricting, numbering and boundaries changed; the app never claims precinct IDs are longitudinal matches. Compare county totals for consistent geography. Historical district outlines are omitted rather than applying today's commission boundaries to old elections. Counts remain archived **unofficial**, excluding write-ins; the app does not infer certification from age. See [historical data audit and reconciliation](docs/historical-data-audit.md).
+Year changes preserve the camera and selected **county**. A selected precinct falls back to its county because redistricting, numbering and boundaries changed; the app never claims precinct IDs are longitudinal matches. Compare county totals for consistent geography. Historical district outlines are omitted rather than applying today's commission boundaries to old elections. Counts and candidate labels come from the final canvass files. No separate write-in category is present; all supplied candidate/choice rows are included. See [final-canvass audit](docs/final-canvass-audit.md).
 
 Only 2026 data loads initially. Historical geometry/index/provenance and the selected result file load when requested, then cache for the session. Year switching retains one Mapbox instance. To remove this optional comparison from the final UI, set **`enableYearComparison: false`** in `src/config.js`, then rebuild. The default stays 2026 and no historical data is requested.
 
-Routine `npm run data:build` rebuilds all three years offline from committed snapshots and publishes the local output only after validation passes for every year. To refresh the historical snapshots from a reviewed source checkout:
-
-```sh
-git -C ../sos-election-data-interface rev-parse HEAD
-npm run data:import:history -- --repo ../sos-election-data-interface
-# Optional: --year 2022 or --year 2024
-npm run data:build
-npm run data:validate
-npm run test:unit
-npm test
-```
-
-The import command requires only Python 3's standard library. It reads all 56 county workbooks for each year, validates election/status headers and integer counts, and snapshots the relevant precinct rows plus independent TOTALS. It records the source commit and SHA-256 of every workbook. It never fetches live election results or changes the upstream checkout. Routine Node data builds need no Python.
+Routine `npm run data:build` rebuilds all three years offline from the final CSVs and publishes local output only after every year validates. Earlier workbook snapshots remain under `sources/history/` for reference and the migration comparison; they are never read by the production result builder. The application and ordinary data builds require no Python.
 
 Historical boundaries are local copies of the original notebooks' MSL attachments. To reproduce their preparation/audit (only when reviewing geometry), use the GIS environment described below:
 
@@ -110,14 +93,15 @@ The preparation preserves original county FIPS/precinct strings, shared boundari
 | Edit | Location |
 | --- | --- |
 | Document title, optional year-comparison toggle, map instructions, extent, basemap | `src/config.js` |
-| Published contest IDs/order, label overrides, default contest, candidate/choice palette assignment, caveats | `sources/election/editorial.json`, then data:build |
-| Source race names and candidate labels | Actual county/precinct input records; correct upstream, then rebuild |
-| Contest grouping/order and boundary eligibility validation | `scripts/build-election-data.mjs` |
+| Published 2026 contest IDs/order | `sources/election/editorial.json` (`publishedRaceIds`), then data:build |
+| Year inventories/default contests, source labels and explicit candidate/choice palettes | `scripts/build-final-data.mjs` and `scripts/final-results-lib.mjs`, then data:build |
+| Source race names and candidate labels | Authoritative final CSVs; review corrections, then rebuild |
+| Contest grouping/order and boundary eligibility validation | `scripts/build-final-data.mjs` / `scripts/final-results-lib.mjs` |
 | Exact notebook palettes, thresholds, missing/zero/tie colors | `src/election/colors.js` |
 | Legend labels and overall share explanation | `src/ui/legend.js` |
 | Display rounding and textual result messages | `src/ui/results.js` |
 | Breakpoints, map/panel sizing and typography | `src/style.css` |
-| Source status/date/reporting header | Generated `public/data/provenance.json`, from source validation |
+| Final status, received date and source declaration | `sources/final-results/metadata.json`, then data:build |
 | Join exceptions | `sources/geometry/crosswalk-overrides.json`; require evidence |
 | Destination and approval state | `deployment/target.json` |
 

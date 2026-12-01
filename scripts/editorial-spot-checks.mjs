@@ -1,13 +1,15 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import { parseCSV } from "./election-lib.mjs";
+import { parseFinalResults } from "./final-results-lib.mjs";
 import { calculate } from "../src/election/calculations.js";
 import { colorFor } from "../src/election/colors.js";
 const read = (n) => JSON.parse(readFileSync(`public/data/${n}`, "utf8"));
 const index = read("races.json");
 const crosswalk = read("crosswalk.json");
-const rows = parseCSV(
-  readFileSync("sources/election/precinct-results.csv", "utf8"),
+const { rows } = parseFinalResults(
+  readFileSync("sources/final-results/2026-general.csv", "utf8"),
+  2026,
+  read("counties.geojson"),
 );
 // Independent raw-label comparison against every normalized candidate record.
 let checked = 0;

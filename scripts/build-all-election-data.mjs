@@ -1,27 +1,24 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, rmSync, renameSync } from "node:fs";
+import { buildFinalData } from "./build-final-data.mjs";
 const args = process.argv.slice(2),
-  outIndex = args.indexOf("--out");
-if (outIndex !== -1 && !args[outIndex + 1])
-  throw new Error("--out requires a directory");
-const target = outIndex === -1 ? "public/data" : args[outIndex + 1];
+  opts = {};
+for (let i = 0; i < args.length; i += 2) {
+  if (!["--input", "--out"].includes(args[i]) || !args[i + 1])
+    throw new Error(
+      "Usage: data:build -- [--input final-results-directory] [--out output-directory]",
+    );
+  opts[args[i]] = args[i + 1];
+}
+const target = opts["--out"] || "public/data";
 const staging = `${target}.all-staging`,
   previous = `${target}.all-previous`;
-const buildArgs = [...args];
-if (outIndex === -1) buildArgs.push("--out", staging);
-else buildArgs[outIndex + 1] = staging;
 rmSync(staging, { recursive: true, force: true });
 try {
-  execFileSync(
-    process.execPath,
-    ["scripts/build-election-data.mjs", ...buildArgs],
-    { stdio: "inherit" },
-  );
-  execFileSync(
-    process.execPath,
-    ["scripts/build-historical-data.mjs", staging],
-    { stdio: "inherit" },
-  );
+  buildFinalData({
+    input: opts["--input"] || "sources/final-results",
+    out: staging,
+  });
   execFileSync(
     process.execPath,
     ["scripts/validate-election-data.mjs", staging],

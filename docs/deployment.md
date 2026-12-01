@@ -63,3 +63,7 @@ Deployment unit tests execute apply branches only against a temporary fake `aws`
 ### Optional historical comparison assets
 
 The build now also includes `data/years.json` and the audited `data/history/2022/` and `data/history/2024/` static outputs. The upload allowlist admits only those two historical years, their known metadata/geometry files and normalized result files. All historical JSON/GeoJSON uses the same short cache policy and prefix-scoped `data/*` invalidation. No destination or approval status changed. Set `enableYearComparison: false` in `src/config.js` before rebuilding if the optional newsroom comparison should be absent from the final reader interface.
+
+### Final-canvass update (December 1)
+
+Production votes for all three years now build exclusively from `sources/final-results/{year}-general.csv` plus its source declaration. No upload layout, prefix, approval flag or cache policy changed. Rebuild and review `npm run data:build`, `data:validate`, `data:spot-check`, unit/browser checks and the plan before any authorized release. Do not use archived workbook/live-result scripts to update the final result files.

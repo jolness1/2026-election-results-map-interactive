@@ -19,9 +19,7 @@
     "test:unit": "node --test scripts/*.test.mjs",
     "prebuild:production": "npm run data:validate",
     "data:spot-check": "node scripts/editorial-spot-checks.mjs",
-    "build:plan": "npm run data:validate && node scripts/build-production.mjs --plan-only",
-    "data:import:history": "python3 scripts/import-historical-data.py",
-    "data:build:history": "node scripts/build-historical-data.mjs"
+    "build:plan": "npm run data:validate && node scripts/build-production.mjs --plan-only"
   },
   "engines": {
     "node": ">=22.12.0"

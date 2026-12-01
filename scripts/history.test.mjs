@@ -1,32 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  readFileSync,
-  mkdtempSync,
-  mkdirSync,
-  copyFileSync,
-  readdirSync,
-  rmSync,
-} from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { gunzipSync } from "node:zlib";
-import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import {
   historicalName,
   validateHistoricalRows,
   joinHistorical,
   reconcileHistorical,
 } from "./history-lib.mjs";
-import { candidateId } from "./election-lib.mjs";
-import { calculate, aggregateVotes } from "../src/election/calculations.js";
 import { validateYears } from "../src/data/load.js";
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
-const snapshot = (year) =>
-  JSON.parse(
-    gunzipSync(readFileSync(`sources/history/${year}/workbooks.json.gz`)),
-  );
 test("year index restricts static paths and duplicate years", () => {
   const manifest = read("public/data/years.json");
   assert.equal(validateYears(manifest).years.length, 3);
@@ -124,114 +106,4 @@ test("historical records reject duplicates, negative, missing and malformed coun
       .difference,
     -1,
   );
-});
-for (const year of [2022, 2024])
-  test(`${year} every published candidate count and county total equals the archived workbook snapshot`, () => {
-    const source = snapshot(year),
-      root = `public/data/history/${year}`,
-      index = read(`${root}/races.json`),
-      crosswalk = read(`${root}/crosswalk.json`);
-    const cross = new Map(
-      crosswalk.map((c) => [
-        JSON.stringify([c.county, c.resultPrecinct]),
-        c.precinctId,
-      ]),
-    );
-    const files = new Map(
-      index.races.map((r) => [r.id, read(`${root}/${r.resultsPath}`)]),
-    );
-    const checks = reconcileHistorical(source.rows, source.totals);
-    assert.ok(checks.every((c) => c.difference === 0));
-    assert.equal(checks.length, year === 2022 ? 690 : 976);
-    for (const row of source.rows) {
-      const id = cross.get(JSON.stringify([row.county, row.precinct]));
-      assert.ok(id);
-      const record = files.get(row.race).records[id];
-      assert.equal(
-        record.votes.find(
-          (v) => v.candidateId === candidateId(row.candidate, row.party),
-        )?.votes,
-        row.votes,
-      );
-    }
-    for (const race of index.races) {
-      const data = files.get(race.id);
-      const expected = source.totals
-        .filter((r) => r.race === race.id)
-        .reduce((s, r) => s + r.votes, 0);
-      assert.equal(
-        aggregateVotes(Object.values(data.counties)).totalCandidateVotes,
-        expected,
-      );
-      for (const record of Object.values(data.records))
-        assert.equal(
-          calculate(record.votes).totalCandidateVotes,
-          record.totalCandidateVotes,
-        );
-    }
-    assert.ok(index.races.some((r) => r.id.startsWith("psc-")));
-    assert.ok(index.races.some((r) => r.type === "ballot"));
-    assert.ok(
-      index.races.some((r) =>
-        r.candidates.some((c) => c.party === "Independent"),
-      ),
-    );
-    assert.ok(
-      index.races
-        .filter((r) => r.type === "judicial")
-        .every((r) =>
-          r.candidates.every((c) => ["NP1", "NP2"].includes(c.palette)),
-        ),
-    );
-    assert.equal(
-      index.races.some((r) => r.id === "us-senate"),
-      year === 2024,
-    );
-    const v = read(`${root}/validation.json`);
-    assert.equal(v.unmatchedResults.length, 0);
-    assert.ok(v.statewideReconciliation.every((c) => c.difference === 0));
-    const audit = read(`sources/history/${year}/geometry-audit.json`);
-    assert.equal(
-      audit.preparedSha256,
-      createHash("sha256")
-        .update(readFileSync(`sources/history/${year}/precincts.geojson`))
-        .digest("hex"),
-    );
-    assert.ok(audit.passed);
-  });
-test("historical outputs are deterministic on repeated offline builds", () => {
-  const temp = mkdtempSync(join(tmpdir(), "mtfp-history-test-"));
-  try {
-    copyFileSync(
-      "public/data/counties.geojson",
-      join(temp, "counties.geojson"),
-    );
-    const build = () =>
-      execFileSync(
-        process.execPath,
-        ["scripts/build-historical-data.mjs", temp],
-        { stdio: "pipe" },
-      );
-    const hashes = (dir, prefix = "") =>
-      Object.fromEntries(
-        readdirSync(dir, { withFileTypes: true }).flatMap((f) =>
-          f.isDirectory()
-            ? Object.entries(hashes(join(dir, f.name), `${prefix}${f.name}/`))
-            : [
-                [
-                  `${prefix}${f.name}`,
-                  createHash("sha256")
-                    .update(readFileSync(join(dir, f.name)))
-                    .digest("hex"),
-                ],
-              ],
-        ),
-      );
-    build();
-    const first = hashes(temp);
-    build();
-    assert.deepEqual(hashes(temp), first);
-  } finally {
-    rmSync(temp, { recursive: true, force: true });
-  }
 });

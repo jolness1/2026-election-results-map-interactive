@@ -1,5 +1,7 @@
 # Methodology
 
+**Current source update — December 1, 2026:** All three years now use `sources/final-results/{year}-general.csv` as the authoritative final canvass. Earlier unofficial/workbook findings below describe the superseded inputs. See [final-canvass-audit.md](final-canvass-audit.md) for current schemas, status, counts, source checks and limits.
+
 This static application uses the Montana Secretary of State's November 20, 2026 unofficial general-election capture, processed by MTFP's `sos-election-data-interface` at commit `f265c997357082f30e3ca7dd680376c8bb19517d`. Election day was November 3. The capture reports 727 of 728 precincts reporting and one partly reported. Write-ins are absent. Export completeness is not certification or evidence that every precinct is complete.
 
 ## Votes and colors

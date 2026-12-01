@@ -27,7 +27,14 @@ export function validateHistoricalRows(rows, precinct = true) {
   }
   return rows;
 }
-export function joinHistorical(rows, geometry, countyLookup, overrides, year) {
+export function joinHistorical(
+  rows,
+  geometry,
+  countyLookup,
+  overrides,
+  year,
+  prefix = `${year}-`,
+) {
   const aliases = new Map(),
     features = new Map();
   const key = (fips, name) => JSON.stringify([fips, historicalName(name)]);
@@ -43,7 +50,7 @@ export function joinHistorical(rows, geometry, countyLookup, overrides, year) {
     if (!fips || (p.COUNTYFP20 && p.COUNTYFP20 !== fips))
       throw new Error("Historical county/FIPS mismatch");
     // Three original 2022 no-election placeholders have NA identifiers, two share a number.
-    const id = `${year}-${precinctId(fips, p.NUMBER)}${p.NAME === "NA" ? `-unreported-${i}` : ""}`;
+    const id = `${prefix}${precinctId(fips, p.NUMBER)}${p.NAME === "NA" ? `-unreported-${i}` : ""}`;
     if (features.has(id))
       throw new Error(`Duplicate historical geometry ${id}`);
     f.id = id;
@@ -60,7 +67,7 @@ export function joinHistorical(rows, geometry, countyLookup, overrides, year) {
       alias(fips, name, id);
   }
   for (const o of overrides) {
-    const id = `${year}-${precinctId(o.countyFips, o.geometryNumber)}`;
+    const id = `${prefix}${precinctId(o.countyFips, o.geometryNumber)}`;
     if (features.get(id)?.properties.NAME !== o.geometryName || !o.reason)
       throw new Error("Stale historical crosswalk override");
     alias(o.countyFips, o.resultPrecinct, id);
