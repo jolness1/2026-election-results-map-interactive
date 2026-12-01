@@ -1054,10 +1054,9 @@ test("simplified interface exposes exactly nine contests and no removed controls
   );
   await expect(page.locator("#legend .state-keys")).toContainText("Tie");
   await expect(page.locator("#legend .state-keys")).toContainText("Zero votes");
-  const reset = page.getByRole("button", { name: "Reset map", exact: true });
-  const buttonBounds = await reset.boundingBox();
-  const mapBounds = await page.locator(".map-viewport").boundingBox();
-  expect(buttonBounds.y + buttonBounds.height).toBeLessThanOrEqual(mapBounds.y);
+  const reset = page.locator("#reset-map");
+  await expect(reset).toHaveText("Reset map");
+  await expect(reset).toBeHidden();
   await page.screenshot({
     path: "docs/screenshots/simplified-desktop.png",
     fullPage: true,
@@ -1076,6 +1075,8 @@ for (const width of [390, 1200])
   }) => {
     await page.setViewportSize({ width, height: 900 });
     await openMap(page);
+    const reset = page.locator("#reset-map");
+    await expect(reset).toBeHidden();
     await expect
       .poll(() =>
         page.evaluate(() =>
@@ -1108,10 +1109,16 @@ for (const width of [390, 1200])
     await expect
       .poll(() => page.evaluate(() => window.__testMap.getZoom()))
       .toBeGreaterThan(floor);
+    await expect(reset).toBeVisible();
+    const buttonBounds = await reset.boundingBox();
+    const mapBounds = await page.locator(".map-viewport").boundingBox();
+    expect(buttonBounds.x).toBeCloseTo(mapBounds.x + 10, 0);
+    expect(buttonBounds.y).toBeCloseTo(mapBounds.y + 10, 0);
     await page.getByRole("button", { name: "Reset map" }).click();
     await expect
       .poll(() => page.evaluate(() => window.__testMap.getZoom()))
       .toBeCloseTo(floor, 5);
+    await expect(reset).toBeHidden();
   });
 
 test("minimum zoom refits when the embed changes width", async ({ page }) => {
@@ -1191,7 +1198,6 @@ test("year comparison loads historical data on demand, keeps the county and came
     ),
   ).toBe(727);
   await page.locator("#close-details").click();
-  await page.getByRole("button", { name: "Reset map" }).click();
   await expect
     .poll(() => page.evaluate(() => window.__testMap.isMoving()))
     .toBe(false);
@@ -1665,6 +1671,13 @@ for (const width of [390, 1200])
       expect(b[1][0]).toBeLessThanOrEqual(initial.bounds[1][0] + 1e-6);
       expect(b[1][1]).toBeLessThanOrEqual(initial.bounds[1][1] + 1e-6);
     }
+    // Extreme out-of-bounds moves can already restore the opening camera.
+    // Move away again before exercising the conditional reset control.
+    await page.evaluate(() => {
+      const m = window.__testMap;
+      m.jumpTo({ zoom: m.getMinZoom() + 1 });
+    });
+    await expect(page.locator("#reset-map")).toBeVisible();
     await page.getByRole("button", { name: "Reset map" }).click();
     await expect
       .poll(() => page.evaluate(() => window.__testMap.getZoom()))

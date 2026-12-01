@@ -16,6 +16,8 @@ export function createElectionMap({
   onStatus,
 }) {
   const stage = document.querySelector(".map-viewport");
+  const resetControl = document.querySelector("#reset-map");
+  let fittedCamera = null;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const canHover = matchMedia("(hover: hover)");
   let ready = false,
@@ -107,6 +109,16 @@ export function createElectionMap({
     trackResize: false,
   });
   map.touchZoomRotate.disableRotation();
+  function updateResetControl() {
+    if (!fittedCamera) return;
+    const center = map.getCenter();
+    const target = mapboxgl.LngLat.convert(fittedCamera.center);
+    const atOpeningView =
+      Math.abs(map.getZoom() - fittedCamera.zoom) < 1e-6 &&
+      Math.abs(center.lng - target.lng) < 1e-6 &&
+      Math.abs(center.lat - target.lat) < 1e-6;
+    resetControl.hidden = !ready || atOpeningView;
+  }
   function updateMinimumZoom() {
     // Recompute both constraints for the actual frame; tight state bounds alone
     // would force a phone to zoom in and clip the opening statewide view.
@@ -116,6 +128,7 @@ export function createElectionMap({
       padding: viewPadding(),
     });
     if (camera && Number.isFinite(camera.zoom)) {
+      fittedCamera = camera;
       const center = mapboxgl.MercatorCoordinate.fromLngLat(camera.center);
       const worldSize = 512 * 2 ** camera.zoom;
       const halfWidth = map.getCanvas().clientWidth / (2 * worldSize);
@@ -457,6 +470,7 @@ export function createElectionMap({
     ])
       map.moveLayer(id, before);
     ready = true;
+    updateResetControl();
     applyColors();
     select(selected);
     selectCounty(selectedCounty);
@@ -513,6 +527,7 @@ export function createElectionMap({
   map.on("zoomend", () => {
     if (ready) onScaleChange?.(scale());
   });
+  map.on("move", updateResetControl);
   map.on("moveend", () => {
     // A constrained drag at the floor is still the full-state overview, so
     // rotating a phone afterward should continue to refit the entire state.
@@ -548,6 +563,7 @@ export function createElectionMap({
       const camera = updateMinimumZoom();
       if (overview && camera)
         map.jumpTo({ ...camera, zoom: map.getMinZoom(), padding: 0 });
+      updateResetControl();
       if (ready) onScaleChange?.(scale());
     });
   });

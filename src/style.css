@@ -170,18 +170,10 @@ a {
 }
 .instructions {
   font-size: 0.875rem;
-  margin: 0;
-  flex: 1 1 18rem;
+  margin: 10px 0;
 }
 .instructions:empty {
   display: none;
-}
-.map-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 16px;
-  padding: 10px 0;
 }
 #status {
   padding: 12px;
@@ -206,7 +198,10 @@ a {
   inset: 0;
 }
 #reset-map {
-  margin-left: auto;
+  position: absolute;
+  z-index: 1;
+  left: 10px;
+  top: 10px;
   font-size: 0.875rem;
   background: #fff;
 }

@@ -26,15 +26,13 @@
       </section>
       <p id="comparison-note" class="comparison-note" hidden></p>
       <section id="legend" aria-label="Map legend"></section>
-      <div class="map-toolbar">
-        <p id="instructions" class="instructions"></p>
-        <button id="reset-map" type="button" disabled>Reset map</button>
-      </div>
+      <p id="instructions" class="instructions"></p>
       <div id="status" role="status" aria-live="polite"></div>
       <section class="map-layout" aria-label="Election results map and details">
         <div class="map-viewport">
           <div id="map"></div>
           <div class="map-crosshair" aria-hidden="true"></div>
+          <button id="reset-map" type="button" hidden disabled>Reset map</button>
           <div id="tooltip" role="tooltip" hidden></div>
           <p id="map-status" role="status" aria-live="polite"></p>
         </div>
