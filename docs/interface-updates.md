@@ -4,13 +4,13 @@
 
 The initial card shows **Montana totals** for the selected contest, calculated from independent county totals, including unmapped precinct votes. For district contests it is labeled contest-wide instead of implying every Montana voter was eligible.
 
-At overview scale, hovering a county temporarily previews its county totals; leaving restores the pinned selection or Montana totals. Clicking/tapping a county pins it. The county dropdown provides the same keyboard path. At close zoom, clicking a precinct shows its record. Explicitly choosing a precinct in the native control also opens it at any map zoom. Zooming back out changes a pinned precinct's card to its county totals. Clearing selection returns to Montana totals. Every scope updates on contest changes without moving the camera.
+At overview scale, clicking/tapping a county pins its totals. At close zoom, clicking/tapping a precinct pins its record. Hovering either scope shows only a tooltip and never replaces the pinned sidebar. Without a selection, the sidebar retains Montana totals. Keyboard users can pan with arrows and select the center area with Enter. Zooming back out changes a pinned precinct's card to its county totals. Clearing selection returns to Montana totals. Every scope updates on contest changes without moving the camera.
 
 The county/precinct cutoff remains zoom 6 for map viewports wider than 600px, otherwise 4.5. Higher map zoom numbers mean a closer precinct view; “overview” here means the view of the whole state. County summaries never replace the precinct choropleth.
 
 ## Less work during interaction
 
-The earlier implementation queried geographic features, reset outline filters and rebuilt the entire tooltip table on every mousemove. The revised map coalesces moves into one callback per animation frame, changes outline filters only when the geographic target changes and reuses tooltip content for the same target/contest. County hit-testing at overview uses the county layer directly. The sidebar changes only when the hovered county changes. County/statewide calculations and number formatting are cached.
+The earlier implementation queried geographic features, reset outline filters and rebuilt the entire tooltip table on every mousemove. The revised map coalesces moves into one callback per animation frame, changes outline filters only when the geographic target changes and reuses tooltip content for the same target/contest. County hit-testing at overview uses the county layer directly. The sidebar changes only on selection, scope or contest changes. County/statewide calculations and number formatting are cached.
 
 Precinct highlights now filter to the relevant feature instead of running an opacity-zero outline over every precinct. Worker GeoJSON contains only the properties required for rendering; full source identifiers/audit fields remain in the published files. Sources use a smaller tile buffer (16 pixels) and stop generating new source tiles above zoom 12, overscaling to the existing maximum zoom 14. No source votes or published geographic coordinates were changed.
 
@@ -101,3 +101,8 @@ Flathead precinct 56 now shares the exact Bob Marshall Wilderness note between t
 ## Conditional Reset map control
 
 Reset map is back in its original upper-left position inside the geographic viewport. It stays hidden at the opening camera and appears after zooming or panning away; resetting hides it again. Visibility compares the actual center and zoom with the fitted opening camera and updates on movement and responsive resizing. Montana's framing is unchanged, and northwest Montana is unobstructed at load. Empty instructions remain hidden. Desktop and phone screenshots were inspected. Nine targeted browser scenarios passed, including camera limits, responsive fitting, keyboard navigation, year switching and tooltip placement; the pan-limit tests were updated because an extreme constrained move can already return to the opening view. The local build and read-only deployment plan passed. No deployment occurred.
+
+
+## Pinned county sidebar and complete map reset
+
+County hover now follows precinct behavior: it shows a tooltip while the sidebar retains the selected area or Montana totals. The county hover stroke is white and 4px wide; the selected county uses a 3px black stroke above it, preserving the selection on shared edges. Reset map clears county/precinct selections, hover highlights and tooltips and returns the opening camera, retaining the election year and contest. The reset button also appears for a selection at opening zoom, so selections can be cleared without zooming. Eleven focused browser scenarios passed for sidebar pinning, reset, hover styling/layer order, keyboard interaction, year switching and desktop/phone camera limits. The county and precinct screenshots were inspected. The local build and read-only deployment plan passed. No deployment occurred.

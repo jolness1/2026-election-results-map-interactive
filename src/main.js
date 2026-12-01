@@ -28,7 +28,6 @@ let electionMap,
   requestedYear = "2026",
   selectedId = null,
   selectedCounty = null,
-  hoveredCounty = null,
   detailMode = "county",
   explicitPrecinct = false,
   summaries = new Map(),
@@ -72,8 +71,7 @@ function renderDetails() {
     selectedId && (detailMode === "precinct" || explicitPrecinct);
   const county = showPrecinct
     ? null
-    : hoveredCounty ||
-      selectedCounty ||
+    : selectedCounty ||
       (selectedId ? features.get(selectedId).properties.countyFips : null);
   const scope = showPrecinct
     ? "Precinct"
@@ -123,7 +121,6 @@ function selectPrecinct(id, origin) {
   if (!features.has(id)) return;
   selectedId = id;
   selectedCounty = null;
-  hoveredCounty = null;
   explicitPrecinct = true;
   selectionOrigin = origin || document.querySelector(".mapboxgl-canvas");
   const f = features.get(id);
@@ -136,7 +133,6 @@ function selectPrecinct(id, origin) {
 function selectCounty(id, origin) {
   selectedId = null;
   selectedCounty = id || null;
-  hoveredCounty = null;
   explicitPrecinct = false;
   selectionOrigin = origin || document.querySelector(".mapboxgl-canvas");
   updateSelectionOutline();
@@ -150,7 +146,6 @@ function selectCounty(id, origin) {
 function clearSelection() {
   selectedId = null;
   selectedCounty = null;
-  hoveredCounty = null;
   explicitPrecinct = false;
   updateSelectionOutline();
   renderDetails();
@@ -169,11 +164,6 @@ function hideTooltip() {
   tooltipPosition = null;
 }
 function hover(info) {
-  const nextCounty = info?.kind === "county" ? info.id : null;
-  if (nextCounty !== hoveredCounty) {
-    hoveredCounty = nextCounty;
-    if (detailMode === "county" && !explicitPrecinct) renderDetails();
-  }
   if (!info || !currentData) {
     hideTooltip();
     return;
@@ -392,7 +382,6 @@ async function changeYear(id) {
     selectedCounty = features.get(selectedId)?.properties.countyFips || null;
   selectedId = null;
   explicitPrecinct = false;
-  hoveredCounty = null;
   currentData = null;
   summaries.clear();
   hideTooltip();
@@ -514,7 +503,6 @@ async function start() {
           if (mode !== detailMode) {
             detailMode = mode;
             explicitPrecinct = false;
-            hoveredCounty = null;
             updateSelectionOutline();
             renderDetails();
           }
@@ -540,7 +528,11 @@ $("#detail-panel").addEventListener("keydown", (e) => {
     clearSelection();
   }
 });
-$("#reset-map").addEventListener("click", () => electionMap?.resetView());
+$("#reset-map").addEventListener("click", () => {
+  clearSelection();
+  electionMap?.resetView();
+  announce("Map reset. Selection cleared. Montana totals displayed.");
+});
 start().catch((e) => {
   status(`Election data could not load. ${e.message}`);
   $("#source-status").textContent = "Election data unavailable";

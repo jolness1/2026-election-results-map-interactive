@@ -773,17 +773,34 @@ test("sidebar starts with statewide totals including unmapped votes, selects cou
   );
 });
 
-test("overview hover previews county results in the sidebar and leaving restores statewide totals", async ({
+test("county hover only previews the tooltip; selection stays pinned and reset clears it at opening zoom", async ({
   page,
 }) => {
   await openMap(page);
   const point = await visiblePoint(page);
   const bounds = await page.locator("#map").boundingBox();
   await page.mouse.move(bounds.x + point.x, bounds.y + point.y);
-  await expect(page.locator("#details-label")).toHaveText("County results");
-  await expect(page.locator("#details h2")).toContainText("County");
-  await page.mouse.move(1, 1);
+  await expect(page.locator("#tooltip")).toBeVisible();
+  await expect(page.locator("#details-label")).toHaveText("Statewide results");
   await expect(page.locator("#details h2")).toHaveText("Montana totals");
+  await selectCounty(page, "015");
+  await hoverActualFeature(
+    page,
+    "county",
+    counties.features.find((f) => f.properties.FIPS === "079"),
+  );
+  await expect(page.locator("#tooltip")).toContainText("Prairie County");
+  await expect(page.locator("#details h2")).toHaveText("Chouteau County");
+  await page.mouse.move(1, 1);
+  await expect(page.locator("#details h2")).toHaveText("Chouteau County");
+  await expect(page.locator("#reset-map")).toBeVisible();
+  await page.locator("#reset-map").click();
+  await expect(page.locator("#details h2")).toHaveText("Montana totals");
+  await expect(page.locator("#close-details")).toBeHidden();
+  await expect(page.locator("#reset-map")).toBeHidden();
+  expect(
+    await page.evaluate(() => window.__testMap.getFilter("county-selected").at(-1)),
+  ).toBe("");
 });
 
 test("zooming out from a selected precinct shows its county totals", async ({
@@ -950,6 +967,16 @@ test("tooltip leaves the hovered county and precinct visible; hover outlines are
   const layers = await page.evaluate(() =>
     window.__testMap.getStyle().layers.map((l) => l.id),
   );
+  expect(layers.indexOf("county-selected")).toBeGreaterThan(
+    layers.indexOf("county-hover"),
+  );
+  expect(
+    await page.evaluate(() => ({
+      hoverColor: window.__testMap.getPaintProperty("county-hover", "line-color"),
+      hoverWidth: window.__testMap.getPaintProperty("county-hover", "line-width"),
+      selectedColor: window.__testMap.getPaintProperty("county-selected", "line-color"),
+    })),
+  ).toEqual({ hoverColor: "#ffffff", hoverWidth: 4, selectedColor: "#111111" });
   for (const hover of [
     "county-hover",
     "precinct-hover",
@@ -975,6 +1002,7 @@ test("tooltip leaves the hovered county and precinct visible; hover outlines are
     counties.features.find((f) => f.properties.FIPS === "079"),
   );
   await expect(page.locator("#tooltip")).toContainText("Prairie County");
+  await expect(page.locator("#details h2")).toHaveText("Chouteau County");
   const coveredCounties = await page.evaluate(() => {
     const tip = document.querySelector("#tooltip").getBoundingClientRect(),
       stage = document.querySelector("#map").getBoundingClientRect();
@@ -994,6 +1022,7 @@ test("tooltip leaves the hovered county and precinct visible; hover outlines are
     fullPage: true,
   });
   await page.locator("#close-details").click();
+  await select(page, "30005-000001");
   await page.evaluate(() =>
     window.__testMap.jumpTo({ center: [-111.0, 47.6], zoom: 7 }),
   );
@@ -1009,6 +1038,7 @@ test("tooltip leaves the hovered county and precinct visible; hover outlines are
   );
   await hoverActualFeature(page, "precinct", feature);
   await expect(page.locator("#tooltip")).toContainText("CARTER 4");
+  await expect(page.locator("#details h2")).toContainText("Blaine County");
   await expect
     .poll(() =>
       page.evaluate(() => window.__testMap.getFilter("precinct-hover").at(-1)),
@@ -1018,6 +1048,23 @@ test("tooltip leaves the hovered county and precinct visible; hover outlines are
     path: "docs/screenshots/tooltip-precinct-placement.png",
     fullPage: true,
   });
+  await page.locator("#reset-map").click();
+  await expect(page.locator("#details h2")).toHaveText("Montana totals");
+  await expect(page.locator("#tooltip")).toBeHidden();
+  await expect(page.locator("#close-details")).toBeHidden();
+  await expect(page.locator("#reset-map")).toBeHidden();
+  await expect(page.locator("#year")).toHaveValue("2026");
+  await expect(page.locator("#race")).toHaveValue("us-senate");
+  for (const layer of [
+    "precinct-selected", "precinct-part-selected", "county-selected",
+    "precinct-hover", "precinct-part-hover", "county-hover",
+  ])
+    expect(
+      await page.evaluate((id) => window.__testMap.getFilter(id).at(-1), layer),
+    ).toBe("");
+  expect(await page.evaluate(() => window.__testMap.getZoom())).toBeCloseTo(
+    await page.evaluate(() => window.__testMap.getMinZoom()), 5,
+  );
 });
 
 test("simplified interface exposes exactly nine contests and no removed controls or masthead", async ({
@@ -1197,7 +1244,11 @@ test("year comparison loads historical data on demand, keeps the county and came
       () => window.__testMap.getSource("precincts")._data.features.length,
     ),
   ).toBe(727);
-  await page.locator("#close-details").click();
+  const historicalRace = await page.locator("#race").inputValue();
+  await page.locator("#reset-map").click();
+  await expect(page.locator("#details h2")).toHaveText("Montana totals");
+  await expect(page.locator("#year")).toHaveValue("2024");
+  await expect(page.locator("#race")).toHaveValue(historicalRace);
   await expect
     .poll(() => page.evaluate(() => window.__testMap.isMoving()))
     .toBe(false);

@@ -117,7 +117,7 @@ export function createElectionMap({
       Math.abs(map.getZoom() - fittedCamera.zoom) < 1e-6 &&
       Math.abs(center.lng - target.lng) < 1e-6 &&
       Math.abs(center.lat - target.lat) < 1e-6;
-    resetControl.hidden = !ready || atOpeningView;
+    resetControl.hidden = !ready || (atOpeningView && !selected && !selectedCounty);
   }
   function updateMinimumZoom() {
     // Recompute both constraints for the actual frame; tight state bounds alone
@@ -419,8 +419,8 @@ export function createElectionMap({
         source: "counties",
         filter: ["==", ["get", "FIPS"], ""],
         paint: {
-          "line-color": "#111111",
-          "line-width": id === "county-selected" ? 3 : 2,
+          "line-color": id === "county-selected" ? "#111111" : "#ffffff",
+          "line-width": id === "county-selected" ? 3 : 4,
         },
       });
     add({
@@ -461,12 +461,12 @@ export function createElectionMap({
       });
     // Interactive outlines must remain above every static boundary stroke/casing.
     for (const id of [
-      "county-selected",
-      "precinct-selected",
-      "precinct-part-selected",
       "county-hover",
+      "county-selected",
       "precinct-hover",
       "precinct-part-hover",
+      "precinct-selected",
+      "precinct-part-selected",
     ])
       map.moveLayer(id, before);
     ready = true;
@@ -536,12 +536,15 @@ export function createElectionMap({
   function select(id) {
     selected = id;
     if (ready) highlightPrecinct("selected", id);
+    updateResetControl();
   }
   function selectCounty(id) {
     selectedCounty = id;
     if (ready) filter("county-selected", "FIPS", id);
+    updateResetControl();
   }
   function resetView() {
+    clearHover();
     overview = true;
     const camera = updateMinimumZoom();
     if (camera)
