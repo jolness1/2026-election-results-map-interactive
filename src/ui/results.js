@@ -16,15 +16,20 @@ export const messages = {
     "The reported contest district conflicts with the boundary source. Awaiting verification.",
 };
 export function presentation(record, feature, race) {
+  const wilderness =
+    feature?.properties.countyFips === "029" &&
+    feature.properties.NUMBER === "000056";
   if (!record)
     return {
       status:
         feature?.properties.resultPrecinct === null ? "unmatched" : "missing",
       candidates: [],
+      wilderness,
     };
   const result = calculate(record.votes);
   return {
     ...result,
+    wilderness,
     districtPartId: record.districtPartId,
     status:
       ["incomplete", "jurisdiction"].includes(record.status) ||
@@ -62,6 +67,26 @@ export function resultContent(
     note.textContent = `Congressional District ${race.congressionalDistrict} portion only.`;
     container.append(note);
   }
+  if (compact) {
+    h.replaceChildren();
+    for (const line of [countyLabel || title, precinctLabel].filter(Boolean)) {
+      const element = document.createElement("span");
+      element.textContent = line;
+      h.append(element);
+    }
+  }
+  if (
+    (wilderness || result.wilderness) &&
+    ["zero", "missing"].includes(result.status)
+  ) {
+    label.remove();
+    const note = document.createElement("p");
+    note.className = compact ? "tooltip-wilderness" : "result-summary";
+    note.textContent =
+      "This precinct contains the Bob Marshall Wilderness and doesn't conduct elections.";
+    container.append(note);
+    return;
+  }
   const summary = document.createElement("p");
   summary.className = "result-summary";
   const leader = race.candidates.find((c) => c.id === result.leaderId);
@@ -73,21 +98,6 @@ export function resultContent(
         : messages[result.status] || messages.missing;
   if (compact) {
     // The notebook-style tooltip uses compact sections, not a second result table.
-    h.replaceChildren();
-    for (const line of [countyLabel || title, precinctLabel].filter(Boolean)) {
-      const element = document.createElement("span");
-      element.textContent = line;
-      h.append(element);
-    }
-    if (wilderness && result.status === "zero") {
-      label.remove();
-      const note = document.createElement("p");
-      note.className = "tooltip-wilderness";
-      note.textContent =
-        "This precinct contains the Bob Marshall Wilderness and doesn't conduct elections.";
-      container.append(note);
-      return;
-    }
     const shortMessages = {
       missing: "No reported results for this contest.",
       unmatched: "Boundary match awaiting review.",

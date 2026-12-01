@@ -357,8 +357,28 @@ test("unmatched and zero-vote precincts have explicit distinct states", async ({
   const v = JSON.parse(readFileSync("public/data/validation.json"));
   const zero = v.zeroVoteRecords.find((r) => r.raceId === "us-senate");
   await select(page, zero.precinctId);
-  await expect(page.locator("#details")).toContainText("zero candidate votes");
+  const wildernessNote =
+    "This precinct contains the Bob Marshall Wilderness and doesn't conduct elections.";
+  await expect(page.locator("#details")).toContainText(wildernessNote);
+  await expect(page.locator("#details table")).toHaveCount(0);
+  await page.screenshot({
+    path: "docs/screenshots/flathead-56-results.png",
+    fullPage: true,
+  });
   await expect(page.locator("#details")).not.toContainText("NaN");
+  await changeYear(page, 2024);
+  const historical = JSON.parse(
+    readFileSync("public/data/history/2024/precincts.geojson", "utf8"),
+  );
+  await selectMapFeature(
+    page,
+    "precinct",
+    historical.features.find(
+      (f) =>
+        f.properties.countyFips === "029" && f.properties.NUMBER === "000056",
+    ),
+  );
+  await expect(page.locator("#details")).toContainText(wildernessNote);
 });
 test("district eligibility clears old colors and displays no contest message", async ({
   page,
@@ -1026,6 +1046,14 @@ test("simplified interface exposes exactly nine contests and no removed controls
     ),
   ).toHaveCount(0);
   await expect(page.locator("#map-status")).toBeHidden();
+  await expect(page.locator("#legend .state-keys")).not.toContainText(
+    "Missing / unverified",
+  );
+  await expect(page.locator("#legend .state-keys")).not.toContainText(
+    "No reported contest",
+  );
+  await expect(page.locator("#legend .state-keys")).toContainText("Tie");
+  await expect(page.locator("#legend .state-keys")).toContainText("Zero votes");
   const reset = page.getByRole("button", { name: "Reset map", exact: true });
   const buttonBounds = await reset.boundingBox();
   const mapBounds = await page.locator(".map-viewport").boundingBox();

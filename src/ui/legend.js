@@ -72,8 +72,6 @@ export function renderLegend(container, race, data) {
   for (const [key, label] of [
     ["tie", "Tie"],
     ["zero", "Zero votes"],
-    ["missing", "Missing / unverified"],
-    ["ineligible", "No reported contest"],
   ]) {
     const span = document.createElement("span");
     const swatch = document.createElement("i");

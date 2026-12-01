@@ -38,6 +38,7 @@ A	docs/screenshots/election-390.png
 A	docs/screenshots/election-760.png
 A	docs/screenshots/election-county.png
 A	docs/screenshots/election-statewide.png
+A	docs/screenshots/flathead-56-results.png
 A	docs/screenshots/nested-production.png
 A	docs/screenshots/simplified-desktop.png
 A	docs/screenshots/simplified-mobile.png
