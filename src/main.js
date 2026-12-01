@@ -315,8 +315,7 @@ function renderProvenance(provenance, base, year) {
     dateStyle: "medium",
     timeZone: "UTC",
   }).format(new Date(`${provenance.source.receivedDate}T00:00:00Z`));
-  $("#source-status").textContent =
-    `${year} · Final canvass · CSV received ${date}`;
+  $("#source-status").textContent = `${year} · Final canvass retrieved ${date}`;
   const methodology = $("#year-methodology");
   methodology.replaceChildren();
   for (const text of [

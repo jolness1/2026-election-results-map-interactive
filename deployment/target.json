@@ -2,5 +2,5 @@
   "bucket": "projects.montanafreepress.org",
   "prefix": "elections/2026/precincts",
   "distributionId": "E1G7ISX2SZFY34",
-  "prefixApproved": false
+  "prefixApproved": true
 }

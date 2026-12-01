@@ -4,7 +4,7 @@ export const config = {
   // Set false to remove the optional historical comparison from publication.
   enableYearComparison: true,
   instructions:
-    "Select a county, or zoom in to select a precinct. Keyboard: use arrow keys to pan, +/− to zoom and Enter to select the map center.",
+    "",
   bounds: [
     [-116.2, 44.1],
     [-103.8, 49.2],
