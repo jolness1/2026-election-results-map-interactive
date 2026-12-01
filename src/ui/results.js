@@ -25,9 +25,12 @@ export function presentation(record, feature, race) {
   const result = calculate(record.votes);
   return {
     ...result,
-    status: ["incomplete", "jurisdiction", "split"].includes(record.status)
-      ? record.status
-      : result.status,
+    districtPartId: record.districtPartId,
+    status:
+      ["incomplete", "jurisdiction"].includes(record.status) ||
+      (record.status === "split" && !record.districtPartId)
+        ? record.status
+        : result.status,
   };
 }
 export function resultContent(
@@ -53,6 +56,12 @@ export function resultContent(
   label.textContent = race.label;
   label.title = race.label;
   container.append(label);
+  if (result.districtPartId) {
+    const note = document.createElement("p");
+    note.className = "district-part-note";
+    note.textContent = `Congressional District ${race.congressionalDistrict} portion only.`;
+    container.append(note);
+  }
   const summary = document.createElement("p");
   summary.className = "result-summary";
   const leader = race.candidates.find((c) => c.id === result.leaderId);

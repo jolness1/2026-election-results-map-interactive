@@ -67,3 +67,7 @@ The build now also includes `data/years.json` and the audited `data/history/2022
 ### Final-canvass update (December 1)
 
 Production votes for all three years now build exclusively from `sources/final-results/{year}-general.csv` plus its source declaration. No upload layout, prefix, approval flag or cache policy changed. Rebuild and review `npm run data:build`, `data:validate`, `data:spot-check`, unit/browser checks and the plan before any authorized release. Do not use archived workbook/live-result scripts to update the final result files.
+
+### Congressional clipping assets
+
+Each year now includes the specifically allowlisted `congressional-parts.geojson`. House contests load that local file on demand. The prefix, approval flag, plan-only default, MIME policy and mutable-data caching/invalidation remain unchanged; no resources or existing pipeline files were altered.

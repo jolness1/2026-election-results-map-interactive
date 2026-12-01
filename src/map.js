@@ -28,6 +28,15 @@ export function createElectionMap({
     race = null,
     hoverFrame = 0,
     pendingPoint = null;
+  let partData = null,
+    partDistrict = "",
+    partColors = new Map();
+  const partFeatures = new Map(),
+    appliedPartColors = new Map();
+  const partFor = (id) =>
+    partDistrict && partColors.has(`${id}-cd${partDistrict}`)
+      ? partFeatures.get(`${id}-cd${partDistrict}`)
+      : null;
   const appliedColors = new Map(),
     boundaryLoads = new Map();
   const compactPrecincts = (data) => ({
@@ -46,8 +55,9 @@ export function createElectionMap({
   ]);
   const geographicBounds = new Map();
   function getScreenBounds(kind, id) {
-    const key = `${kind}:${id}`;
-    const feature = featureLookup.get(key);
+    const part = kind === "precinct" ? partFor(id) : null;
+    const key = part ? `part:${part.id}` : `${kind}:${id}`;
+    const feature = part || featureLookup.get(key);
     if (!feature) return null;
     if (!geographicBounds.has(key)) {
       const bounds = [Infinity, Infinity, -Infinity, -Infinity];
@@ -134,12 +144,17 @@ export function createElectionMap({
   function filter(id, property, value) {
     map.setFilter(id, ["==", ["get", property], value || ""]);
   }
+  function highlightPrecinct(kind, id) {
+    const part = partFor(id);
+    filter(`precinct-${kind}`, "id", part ? "" : id);
+    filter(`precinct-part-${kind}`, "id", part?.id || "");
+  }
   function clearHover() {
     cancelAnimationFrame(hoverFrame);
     hoverFrame = 0;
     pendingPoint = null;
     if (ready && hoveredKey) {
-      filter("precinct-hover", "id", "");
+      highlightPrecinct("hover", "");
       filter("county-hover", "FIPS", "");
     }
     hoveredKey = null;
@@ -190,13 +205,40 @@ export function createElectionMap({
         appliedColors.set(f.id, color);
       }
     }
+    for (const f of partFeatures.values()) {
+      const color = partColors.get(f.id) || states.ineligible;
+      if (appliedPartColors.get(f.id) !== color) {
+        map.setFeatureState(
+          { source: "congressional-parts", id: f.id },
+          { color },
+        );
+        appliedPartColors.set(f.id, color);
+      }
+    }
+    const partFilter = [
+      "all",
+      ["==", ["get", "district"], partDistrict],
+      ["in", ["get", "id"], ["literal", [...partColors.keys()]]],
+    ];
+    map.setFilter("precinct-part-fills", partFilter);
+    map.setFilter("precinct-part-outlines", partFilter);
+    highlightPrecinct("selected", selected);
     borders();
   }
   function hit(point) {
     const kind = scale();
-    const f = map.queryRenderedFeatures(point, {
-      layers: [kind === "county" ? "county-hit-areas" : "precinct-fills"],
-    })[0];
+    const hits = map.queryRenderedFeatures(point, {
+      layers:
+        kind === "county"
+          ? ["county-hit-areas"]
+          : ["precinct-part-fills", "precinct-fills"],
+    });
+    const piece = hits.find((f) => f.layer.id === "precinct-part-fills");
+    if (piece)
+      return { kind: "precinct", id: piece.properties.parentId, point };
+    const f = hits[0];
+    // The opposite district's portion is ineligible for the selected contest.
+    if (kind === "precinct" && f && partFor(f.id)) return null;
     return f
       ? { kind, id: kind === "county" ? f.properties.FIPS : f.id, point }
       : null;
@@ -211,7 +253,7 @@ export function createElectionMap({
     }
     const key = `${info.kind}:${info.id}`;
     if (key !== hoveredKey) {
-      filter("precinct-hover", "id", info.kind === "precinct" ? info.id : "");
+      highlightPrecinct("hover", info.kind === "precinct" ? info.id : "");
       filter("county-hover", "FIPS", info.kind === "county" ? info.id : "");
       hoveredKey = key;
     }
@@ -226,6 +268,7 @@ export function createElectionMap({
       ...geography,
       districts: empty(),
       psc: empty(),
+      "congressional-parts": partData || empty(),
     })) {
       // Keep complete audit properties in published files; send only render keys to the tile worker.
       const compact = {
@@ -245,7 +288,9 @@ export function createElectionMap({
         data: compact,
         buffer: 16,
         maxzoom: 12,
-        ...(name === "precincts" ? { promoteId: "id" } : {}),
+        ...(["precincts", "congressional-parts"].includes(name)
+          ? { promoteId: "id" }
+          : {}),
       });
     }
     const before = map
@@ -282,6 +327,34 @@ export function createElectionMap({
         ],
       },
     });
+    add({
+      id: "precinct-part-fills",
+      type: "fill",
+      source: "congressional-parts",
+      filter: ["==", ["get", "district"], ""],
+      paint: {
+        "fill-color": ["coalesce", ["feature-state", "color"], states.missing],
+        "fill-opacity": 0.6,
+      },
+    });
+    add({
+      id: "precinct-part-outlines",
+      type: "line",
+      source: "congressional-parts",
+      filter: ["==", ["get", "district"], ""],
+      paint: { "line-color": "#ffffff", "line-width": 0.6 },
+    });
+    for (const [kind, width] of [
+      ["hover", 2],
+      ["selected", 3],
+    ])
+      add({
+        id: `precinct-part-${kind}`,
+        type: "line",
+        source: "congressional-parts",
+        filter: ["==", ["get", "id"], ""],
+        paint: { "line-color": "#111111", "line-width": width },
+      });
     // Filter highlights to the actual feature instead of drawing every vertex with zero opacity.
     for (const [id, width] of [
       ["precinct-hover", 2],
@@ -357,8 +430,10 @@ export function createElectionMap({
     for (const id of [
       "county-selected",
       "precinct-selected",
+      "precinct-part-selected",
       "county-hover",
       "precinct-hover",
+      "precinct-part-hover",
     ])
       map.moveLayer(id, before);
     ready = true;
@@ -420,7 +495,7 @@ export function createElectionMap({
   });
   function select(id) {
     selected = id;
-    if (ready) filter("precinct-selected", "id", id);
+    if (ready) highlightPrecinct("selected", id);
   }
   function selectCounty(id) {
     selectedCounty = id;
@@ -490,9 +565,27 @@ export function createElectionMap({
         map.getSource("precincts").setData(compactPrecincts(precincts));
       });
     },
-    setPresentation(nextColors, nextRace) {
+    setPresentation(
+      nextColors,
+      nextRace,
+      nextParts = null,
+      nextPartColors = new Map(),
+    ) {
       colors = nextColors;
       race = nextRace;
+      if (nextParts && nextParts !== partData) {
+        partData = nextParts;
+        partFeatures.clear();
+        for (const f of partData.features) partFeatures.set(f.id, f);
+        appliedPartColors.clear();
+        geographicBounds.clear();
+        if (ready) {
+          map.removeFeatureState({ source: "congressional-parts" });
+          map.getSource("congressional-parts").setData(partData);
+        }
+      }
+      partDistrict = nextParts ? nextRace?.congressionalDistrict || "" : "";
+      partColors = nextPartColors;
       clearHover();
       applyColors();
     },

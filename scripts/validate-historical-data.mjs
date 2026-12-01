@@ -5,6 +5,7 @@ import {
   validateProvenance,
   validateIndex,
   validateResults,
+  validateDistrictParts,
 } from "../src/data/load.js";
 import { calculate, aggregateVotes } from "../src/election/calculations.js";
 const root = process.argv[2] || "public/data";
@@ -25,6 +26,13 @@ for (const year of validateYears(read("years.json")).years.filter(
     throw new Error("Unexpected historical result files");
   for (const race of index.races) {
     const data = validateResults(read(`${base}${race.resultsPath}`), race, ids);
+    if (race.congressionalPartsPath)
+      validateDistrictParts(
+        read(`${base}${race.congressionalPartsPath}`),
+        race,
+        data,
+        ids,
+      );
     if (data.year !== index.year)
       throw new Error("Wrong historical result year");
     const mapped = aggregateVotes(

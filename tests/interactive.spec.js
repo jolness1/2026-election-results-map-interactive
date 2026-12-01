@@ -502,14 +502,14 @@ test("invalid Mapbox token shows a useful error while text results work", async 
   await expect(page.locator("#details tbody tr")).toHaveCount(4);
 });
 
-test("split congressional precinct keeps counts but does not color an unverified district portion", async ({
+test("split congressional precinct colors only its verified selected-district portion", async ({
   page,
 }) => {
   await openMap(page);
   await select(page, "30073-000035");
   await change(page, "us-house-west");
   await expect(page.locator("#details")).toContainText(
-    "both congressional districts",
+    "Congressional District 1 portion only",
   );
   await expect(page.locator("#details")).toContainText("181 candidate votes");
   expect(
@@ -520,7 +520,7 @@ test("split congressional precinct keeps counts but does not color an unverified
           id: "30073-000035",
         }).color,
     ),
-  ).toBe("#d4d4d4");
+  ).toBe("#fafafa");
   await change(page, "us-house-east");
   await expect(page.locator("#details")).toContainText("34 candidate votes");
 });
@@ -1295,4 +1295,252 @@ test("historical year assets work under the production nested path without a tok
   await changeYear(page, 2022);
   await expect(page.locator("#details")).toContainText("MONICA TRANEL");
   await expect(page.locator("#source-status")).toContainText("Final canvass");
+});
+
+const partAudit = JSON.parse(
+  readFileSync("sources/geometry/congressional-parts-audit.json", "utf8"),
+);
+async function frameSplit(page, year = 2026) {
+  const yearRoot =
+    year === 2026 ? "public/data" : `public/data/history/${year}`;
+  const all = JSON.parse(readFileSync(`${yearRoot}/precincts.geojson`, "utf8"));
+  const id = partAudit.years.find((y) => y.year === year).parentId;
+  const f = all.features.find((f) => f.id === id);
+  const xy =
+    f.geometry.type === "Polygon"
+      ? f.geometry.coordinates.flat()
+      : f.geometry.coordinates.flat(2);
+  const bounds = [
+    [Math.min(...xy.map((p) => p[0])), Math.min(...xy.map((p) => p[1]))],
+    [Math.max(...xy.map((p) => p[0])), Math.max(...xy.map((p) => p[1]))],
+  ];
+  await page.evaluate((bounds) => {
+    const m = window.__testMap;
+    const c = m.cameraForBounds(bounds, { padding: 70 });
+    m.jumpTo({ ...c, zoom: Math.max(7, c.zoom) });
+  }, bounds);
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          window.__testMap.loaded() &&
+          window.__testMap.isSourceLoaded("congressional-parts"),
+      ),
+    )
+    .toBe(true);
+}
+async function visiblePartAt(page, year, district) {
+  const coordinate = partAudit.years
+    .find((y) => y.year === year)
+    .parts.find((p) => p.district === district).pointOnSurface;
+  return page.evaluate(
+    (coordinate) =>
+      window.__testMap
+        .queryRenderedFeatures(window.__testMap.project(coordinate), {
+          layers: ["precinct-part-fills"],
+        })
+        .map((f) => f.properties.district),
+    coordinate,
+  );
+}
+test("clipped fill and selection switch sides without coloring the other portion, then restore the whole precinct for statewide races", async ({
+  page,
+}) => {
+  await openMap(page);
+  await select(page, "30073-000035");
+  await change(page, "us-house-west");
+  await frameSplit(page);
+  expect(await visiblePartAt(page, 2026, "1")).toEqual(["1"]);
+  expect(await visiblePartAt(page, 2026, "2")).toEqual([]);
+  expect(
+    await page.evaluate(
+      () => window.__testMap.getFilter("precinct-selected")[2],
+    ),
+  ).toBe("");
+  expect(
+    await page.evaluate(
+      () => window.__testMap.getFilter("precinct-part-selected")[2],
+    ),
+  ).toBe("30073-000035-cd1");
+  await page.screenshot({
+    path: "docs/screenshots/valier-district-1.png",
+    fullPage: true,
+  });
+  await change(page, "us-house-east");
+  expect(await visiblePartAt(page, 2026, "2")).toEqual(["2"]);
+  expect(await visiblePartAt(page, 2026, "1")).toEqual([]);
+  await expect(page.locator("#details")).toContainText(
+    "Congressional District 2 portion only",
+  );
+  expect(
+    await page.evaluate(
+      () => window.__testMap.getFilter("precinct-part-selected")[2],
+    ),
+  ).toBe("30073-000035-cd2");
+  await page.screenshot({
+    path: "docs/screenshots/valier-district-2.png",
+    fullPage: true,
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await frameSplit(page);
+  await expect(page.locator("#details")).toContainText(
+    "Congressional District 2 portion only",
+  );
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(390);
+  await page.screenshot({
+    path: "docs/screenshots/valier-district-2-mobile.png",
+    fullPage: true,
+  });
+  await change(page, "us-senate");
+  expect(await visiblePartAt(page, 2026, "1")).toEqual([]);
+  expect(await visiblePartAt(page, 2026, "2")).toEqual([]);
+  expect(
+    await page.evaluate(
+      () =>
+        window.__testMap.getFeatureState({
+          source: "precincts",
+          id: "30073-000035",
+        }).color,
+    ),
+  ).not.toBe("#fafafa");
+  expect(
+    await page.evaluate(
+      () => window.__testMap.getFilter("precinct-selected")[2],
+    ),
+  ).toBe("30073-000035");
+});
+test("synthetic opposite-party winner colors its own clipped district only and the other side stays ineligible", async ({
+  page,
+}) => {
+  const synthetic = structuredClone(readResults("us-house-west"));
+  const meta = race("us-house-west");
+  const r = synthetic.records["30073-000035"];
+  for (const v of r.votes)
+    v.votes =
+      meta.candidates.find((c) => c.id === v.candidateId).party === "Democrat"
+        ? 1000
+        : 1;
+  r.totalCandidateVotes = r.votes.reduce((s, v) => s + v.votes, 0);
+  await page.route("**/data/results/us-house-west.json", (route) =>
+    route.fulfill({ json: synthetic }),
+  );
+  await openMap(page);
+  await change(page, "us-house-west");
+  await frameSplit(page);
+  expect(
+    await page.evaluate(
+      () =>
+        window.__testMap.getFeatureState({
+          source: "congressional-parts",
+          id: "30073-000035-cd1",
+        }).color,
+    ),
+  ).toBe("#08519c");
+  expect(
+    await page.evaluate(
+      () =>
+        window.__testMap.getFeatureState({
+          source: "precincts",
+          id: "30073-000035",
+        }).color,
+    ),
+  ).toBe("#fafafa");
+  expect(await visiblePartAt(page, 2026, "1")).toEqual(["1"]);
+  expect(await visiblePartAt(page, 2026, "2")).toEqual([]);
+  await change(page, "us-house-east");
+  const data = readResults("us-house-east").records["30073-000035"];
+  const expected = colorFor(calculate(data.votes), race("us-house-east"));
+  expect(
+    await page.evaluate(
+      () =>
+        window.__testMap.getFeatureState({
+          source: "congressional-parts",
+          id: "30073-000035-cd2",
+        }).color,
+    ),
+  ).toBe(expected);
+});
+test("historical congressional portions are year-specific and clipping files load only on demand", async ({
+  page,
+}) => {
+  const requests = [];
+  page.on("request", (r) => {
+    if (r.url().endsWith("/congressional-parts.geojson"))
+      requests.push(r.url());
+  });
+  await openMap(page);
+  expect(requests).toEqual([]);
+  await changeYear(page, 2024);
+  expect(requests).toEqual([]);
+  await change(page, "us-house-west");
+  await frameSplit(page, 2024);
+  expect(await visiblePartAt(page, 2024, "1")).toEqual(["1"]);
+  await change(page, "us-house-east");
+  expect(requests).toHaveLength(1);
+  await changeYear(page, 2022);
+  await frameSplit(page, 2022);
+  expect(await visiblePartAt(page, 2022, "2")).toEqual(["2"]);
+  expect(requests).toHaveLength(2);
+  expect(await page.evaluate(() => window.__mapInstances)).toBe(1);
+});
+
+test("hover and click use the clipped portion, with no selectable result on its opposite side", async ({
+  page,
+}) => {
+  await openMap(page);
+  await change(page, "us-house-west");
+  await frameSplit(page);
+  async function target(district) {
+    const coord = partAudit.years
+      .find((y) => y.year === 2026)
+      .parts.find((p) => p.district === district).pointOnSurface;
+    const p = await page.evaluate((coord) => {
+      const p = window.__testMap.project(coord);
+      return { x: p.x, y: p.y };
+    }, coord);
+    const box = await page.locator(".mapboxgl-canvas").boundingBox();
+    return { x: box.x + p.x, y: box.y + p.y };
+  }
+  const active = await target("1");
+  await page.mouse.move(active.x, active.y);
+  await expect(page.locator("#tooltip")).toBeVisible();
+  await expect(page.locator("#tooltip")).toContainText(
+    "Congressional District 1 portion only",
+  );
+  expect(
+    await page.evaluate(() => window.__testMap.getFilter("precinct-hover")[2]),
+  ).toBe("");
+  expect(
+    await page.evaluate(
+      () => window.__testMap.getFilter("precinct-part-hover")[2],
+    ),
+  ).toBe("30073-000035-cd1");
+  await page.mouse.click(active.x, active.y);
+  await expect(page.locator("#details")).toContainText("181 candidate votes");
+  await page.locator("#close-details").click();
+  const outside = await target("2");
+  await page.mouse.move(outside.x, outside.y);
+  await expect(page.locator("#tooltip")).toBeHidden();
+  await page.mouse.click(outside.x, outside.y);
+  await expect(page.locator("#close-details")).toBeHidden();
+});
+test("invalid clipped geometry clears the old result and can retry without painting a whole split precinct", async ({
+  page,
+}) => {
+  await openMap(page);
+  await page.route("**/data/congressional-parts.geojson", (route) =>
+    route.fulfill({ json: { type: "FeatureCollection", features: [] } }),
+  );
+  await page.locator("#race").selectOption("us-house-west");
+  await expect(page.locator("#status")).toContainText(
+    "Boundary data is empty or malformed",
+  );
+  await expect(page.locator("#details")).not.toContainText("SETH BODNAR");
+  await page.unroute("**/data/congressional-parts.geojson");
+  await change(page, "us-senate");
+  await change(page, "us-house-west");
+  await frameSplit(page);
+  expect(await visiblePartAt(page, 2026, "1")).toEqual(["1"]);
 });

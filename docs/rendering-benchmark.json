@@ -1,14 +1,14 @@
 {
   "features": 728,
   "stateMilliseconds": [
-    53.599999994039536,
-    17.100000008940697,
-    18.299999997019768
+    51.599999994039536,
+    17.400000005960464,
+    18.5
   ],
   "setDataMilliseconds": [
-    334.09999999403954,
-    71.1000000089407,
-    82.79999999701977
+    342.3999999910593,
+    85,
+    72.20000000298023
   ],
   "environment": "Local Chromium / actual simplified precincts / local style fixture / 1200×800",
   "decision": "Feature state retains geometry and avoids the source serialization and tile rebuild required by setData. Timings are local QA observations, not a device performance guarantee."

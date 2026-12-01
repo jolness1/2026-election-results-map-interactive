@@ -1,3 +1,4 @@
+import { validateBoundaries } from "../data.js";
 import { calculate } from "../election/calculations.js";
 export async function fetchJSON(path) {
   if (!/^[a-zA-Z0-9/.-]+$/.test(path) || path.includes(".."))
@@ -63,6 +64,14 @@ export function validateIndex(index) {
       !race.id ||
       ids.has(race.id) ||
       !race.label ||
+      (race.congressionalPartsPath != null &&
+        (race.congressionalPartsPath !== "congressional-parts.geojson" ||
+          race.congressionalDistrict !==
+            (race.id === "us-house-west"
+              ? "1"
+              : race.id === "us-house-east"
+                ? "2"
+                : null))) ||
       race.status !== "final-canvass" ||
       (index.year != null && race.year !== index.year) ||
       !race.candidates?.length ||
@@ -100,24 +109,78 @@ export function validateResults(data, race, precinctIds) {
   }
   return data;
 }
+export function validateDistrictParts(parts, race, data, precinctIds) {
+  validateBoundaries(parts);
+  const ids = new Map();
+  for (const f of parts.features) {
+    const p = f.properties;
+    if (
+      !p ||
+      !precinctIds.has(p.parentId) ||
+      !["1", "2"].includes(p.district) ||
+      p.year !== race.year ||
+      f.id !== `${p.parentId}-cd${p.district}` ||
+      p.id !== f.id ||
+      ids.has(f.id)
+    )
+      throw new Error("Invalid congressional precinct part.");
+    ids.set(f.id, f);
+  }
+  for (const [id, record] of Object.entries(data.records))
+    if (record.districtPartId) {
+      const part = ids.get(record.districtPartId);
+      if (
+        part?.properties.parentId !== id ||
+        part.properties.district !== race.congressionalDistrict
+      )
+        throw new Error(
+          "Results reference the wrong congressional precinct part.",
+        );
+    }
+  return parts;
+}
 export function resultLoader(precinctIds, initial = null, base = "") {
   const cache = new Map();
+  let partsPromise;
+  async function hydrate(data, race) {
+    validateResults(data, race, precinctIds);
+    if (!race.congressionalPartsPath) return data;
+    if (!partsPromise)
+      partsPromise = fetchJSON(`${base}${race.congressionalPartsPath}`).catch(
+        (e) => {
+          partsPromise = null;
+          throw e;
+        },
+      );
+    let districtParts;
+    try {
+      districtParts = validateDistrictParts(
+        await partsPromise,
+        race,
+        data,
+        precinctIds,
+      );
+    } catch (e) {
+      partsPromise = null;
+      throw e;
+    }
+    return { ...data, districtParts };
+  }
+  const cached = (race, promise) =>
+    promise
+      .then((data) => hydrate(data, race))
+      .catch((e) => {
+        cache.delete(race.id);
+        throw e;
+      });
   if (initial)
     cache.set(
       initial.race.id,
-      Promise.resolve(validateResults(initial.data, initial.race, precinctIds)),
+      cached(initial.race, Promise.resolve(initial.data)),
     );
   return (race) => {
     if (!cache.has(race.id))
-      cache.set(
-        race.id,
-        fetchJSON(`${base}${race.resultsPath}`)
-          .then((d) => validateResults(d, race, precinctIds))
-          .catch((e) => {
-            cache.delete(race.id);
-            throw e;
-          }),
-      );
+      cache.set(race.id, cached(race, fetchJSON(`${base}${race.resultsPath}`)));
     return cache.get(race.id);
   };
 }

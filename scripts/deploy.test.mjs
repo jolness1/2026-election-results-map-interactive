@@ -235,6 +235,8 @@ test("historical comparison files are allowed only for the two audited years and
   };
   for (const file of [
     "data/years.json",
+    "data/congressional-parts.geojson",
+    "data/history/2024/congressional-parts.geojson",
     "data/history/2022/precincts.geojson",
     "data/history/2024/races.json",
     "data/history/2024/results/us-senate.json",

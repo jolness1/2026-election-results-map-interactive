@@ -5,6 +5,7 @@ M	deployment/newspack-embed.html
 M	deployment/target.json
 A	docs/boundary-review.md
 A	docs/changed-files.txt
+A	docs/congressional-clipping.md
 A	docs/data-audit.md
 A	docs/deployment-plan.txt
 A	docs/deployment.md
@@ -40,6 +41,9 @@ A	docs/screenshots/simplified-desktop.png
 A	docs/screenshots/simplified-mobile.png
 A	docs/screenshots/tooltip-county-placement.png
 A	docs/screenshots/tooltip-precinct-placement.png
+A	docs/screenshots/valier-district-1.png
+A	docs/screenshots/valier-district-2-mobile.png
+A	docs/screenshots/valier-district-2.png
 A	docs/source-audit.md
 M	index.html
 M	package-lock.json
@@ -82,10 +86,12 @@ D	pipeline-geometry/BridgerShapefile_20260326.shp.xml
 D	pipeline-geometry/BridgerShapefile_20260326.shx
 D	pipeline-geometry/README.md
 M	playwright.config.js
+A	public/data/congressional-parts.geojson
 M	public/data/counties.geojson
 A	public/data/crosswalk.json
 A	public/data/districts.geojson
 D	public/data/fort-peck-reservation.geojson
+A	public/data/history/2022/congressional-parts.geojson
 A	public/data/history/2022/crosswalk.json
 A	public/data/history/2022/precincts.geojson
 A	public/data/history/2022/provenance.json
@@ -99,6 +105,7 @@ A	public/data/history/2022/results/supreme-court-2.json
 A	public/data/history/2022/results/us-house-east.json
 A	public/data/history/2022/results/us-house-west.json
 A	public/data/history/2022/validation.json
+A	public/data/history/2024/congressional-parts.geojson
 A	public/data/history/2024/crosswalk.json
 A	public/data/history/2024/precincts.geojson
 A	public/data/history/2024/provenance.json
@@ -263,6 +270,7 @@ A	scripts/audit-history-geometry.py
 A	scripts/build-all-election-data.mjs
 A	scripts/build-final-data.mjs
 M	scripts/build-production.mjs
+A	scripts/congressional-parts.test.mjs
 M	scripts/deploy.mjs
 M	scripts/deploy.test.mjs
 A	scripts/editorial-spot-checks.mjs
@@ -277,6 +285,7 @@ D	scripts/import-captions.mjs
 D	scripts/import-captions.test.mjs
 D	scripts/import-photos.mjs
 D	scripts/import-photos.test.mjs
+A	scripts/prepare-congressional-parts.py
 A	scripts/prepare-geometry.mjs
 A	scripts/prepare-history-geometry.py
 A	scripts/profile-interaction.mjs
@@ -297,12 +306,16 @@ A	sources/final-results/2024-general.csv
 A	sources/final-results/2026-general.csv
 A	sources/final-results/metadata.json
 A	sources/geometry/README.md
+A	sources/geometry/congressional-parts-audit.json
 A	sources/geometry/counties-original.geojson.gz
 A	sources/geometry/crosswalk-overrides.json
 A	sources/geometry/districts-original.geojson.gz
 A	sources/geometry/metadata.html
 A	sources/geometry/precinct-layer.json
 R051	pictures-pipeline-story/kleeman-1.jpg	sources/geometry/precincts-original.geojson.gz
+A	sources/geometry/prepared/congressional-parts-2022.geojson
+A	sources/geometry/prepared/congressional-parts-2024.geojson
+A	sources/geometry/prepared/congressional-parts-2026.geojson
 A	sources/geometry/prepared/counties.geojson
 A	sources/geometry/prepared/districts.geojson
 A	sources/geometry/prepared/precincts.geojson

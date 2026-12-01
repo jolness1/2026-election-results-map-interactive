@@ -50,3 +50,7 @@ Publication scope is now nine requested contests: Senate, both House districts, 
 ## Optional historical comparison
 
 The year menu also offers actual 2022 and 2024 archived results with each election's original precinct geometry. Precinct IDs/boundaries are not longitudinal matches; switching years retains the county and camera and clears a precinct selection to its county. Contests not held or absent in the selected year fall back explicitly to that year's default. All years retain the same all-candidate margin calculation and current newsroom color ramps. Historical counts are archived unofficial, excluding write-ins; no certification is inferred. Full source schemas, independent totals, geometry repairs, crosswalks and limits: [historical-data-audit.md](historical-data-audit.md).
+
+## Congressional precinct portions
+
+Rural Valier's House 1/2 results now color only the verified intersection of the election-year precinct with the selected congressional district. The other portion is ineligible for that selected race. Counts remain the supplied district-specific precinct totals, without any area/population allocation or duplicate aggregation. Hover and selection show the portion; statewide races restore the complete precinct. See [congressional-clipping.md](congressional-clipping.md) for geometry provenance and validation.

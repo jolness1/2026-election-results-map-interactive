@@ -70,11 +70,16 @@ const checks = specs.map(([county, precinct, raceId]) => {
         (r) => r.county === county && r.precinct === precinct,
       );
   const result = calculate(record.votes);
-  const status = !cw.precinctId ? "unmatched" : record.status;
+  const status = !cw.precinctId
+    ? "unmatched"
+    : record.districtPartId && record.status === "split"
+      ? result.status
+      : record.status;
   return {
     county,
     precinct,
     precinctId: cw.precinctId,
+    districtPartId: record.districtPartId || null,
     raceId,
     status,
     total: result.totalCandidateVotes,

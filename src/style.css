@@ -519,3 +519,13 @@ summary {
     gap: 8px;
   }
 }
+
+.district-part-note {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin: 6px 0;
+}
+#tooltip .district-part-note {
+  font-size: 0.6875rem;
+  line-height: 1.25;
+}

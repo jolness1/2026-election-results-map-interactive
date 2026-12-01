@@ -1,0 +1,123 @@
+{
+  "engine": "Shapely 2.2.0",
+  "method": "Intersection of prepared election-year precinct polygons with unsimplified adopted congressional polygons in WGS84; area audit in EPSG:6514. No area-based vote allocation.",
+  "districtSource": "sources/geometry/districts-original.geojson.gz",
+  "districtSha256": "b7bbc28f5ecc7a574c89b68b7af449e1a7d77800d4508721e876c3ea38554d2d",
+  "adopted": "2021-11-12",
+  "electionYears": [
+    2022,
+    2024,
+    2026
+  ],
+  "authority": "https://mtredistricting.gov/congressional-maps/",
+  "metadata": "https://mslservices.mt.gov/geographic_information/data/datalist/datalist_Details.aspx?did=%7B5ea8a756-ac11-46a5-88a4-f9e451ff418e%7D",
+  "years": [
+    {
+      "year": 2022,
+      "precinctSource": "sources/history/2022/precincts.geojson",
+      "precinctSha256": "b41ec173aa059d738016c19c4bd3921360bbd5caba7f8fbb781e3b525fd384c5",
+      "parentId": "2022-30073-000035",
+      "sourceName": "VALIER (RURAL)_35",
+      "output": "sources/geometry/prepared/congressional-parts-2022.geojson",
+      "outputSha256": "c8a35f19214af8ae56c83309d95ae6dafc83d5545c2c515c0d5e507205e6735b",
+      "overlapSqMeters": 0.0,
+      "uncoveredSqMeters": 0.0,
+      "parts": [
+        {
+          "district": "1",
+          "partId": "2022-30073-000035-cd1",
+          "areaSqKm": 790.6991899401468,
+          "outsidePrecinctSqMeters": 0.0,
+          "outsideDistrictSqMeters": 0.0,
+          "pointOnSurface": [
+            -112.35538138761166,
+            48.34218445589319
+          ]
+        },
+        {
+          "district": "2",
+          "partId": "2022-30073-000035-cd2",
+          "areaSqKm": 722.3836303756747,
+          "outsidePrecinctSqMeters": 0.0,
+          "outsideDistrictSqMeters": 0.0,
+          "pointOnSurface": [
+            -111.99605814897951,
+            48.28405714901773
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "precinctSource": "sources/history/2024/precincts.geojson",
+      "precinctSha256": "d8359b976b3045ed058bce744bcd52f77239430b0694e71a9ed7d239569a7cf3",
+      "parentId": "2024-30073-000035",
+      "sourceName": "VALIER (RURAL)_35",
+      "output": "sources/geometry/prepared/congressional-parts-2024.geojson",
+      "outputSha256": "f80d9093c174059de74ba8044dda0e6d061527052ad146866562feba16dea85d",
+      "overlapSqMeters": 0.0,
+      "uncoveredSqMeters": 0.0,
+      "parts": [
+        {
+          "district": "1",
+          "partId": "2024-30073-000035-cd1",
+          "areaSqKm": 738.5174338490776,
+          "outsidePrecinctSqMeters": 0.0,
+          "outsideDistrictSqMeters": 0.0,
+          "pointOnSurface": [
+            -112.45599895528062,
+            48.35178561839004
+          ]
+        },
+        {
+          "district": "2",
+          "partId": "2024-30073-000035-cd2",
+          "areaSqKm": 176.31627408867982,
+          "outsidePrecinctSqMeters": 0.0,
+          "outsideDistrictSqMeters": 0.0,
+          "pointOnSurface": [
+            -112.227295077228,
+            48.39503253255707
+          ]
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "precinctSource": "sources/geometry/prepared/precincts.geojson",
+      "precinctSha256": "87e7099486d824091dccdaa103efd1fd704f70310ea6a4e9806807e1efd429c4",
+      "parentId": "30073-000035",
+      "sourceName": "35_VALIER RURAL",
+      "output": "sources/geometry/prepared/congressional-parts-2026.geojson",
+      "outputSha256": "21dbf34991dd0408129fa5b18cb639b7b7777c4c2641d0b6d346cda7067b441f",
+      "overlapSqMeters": 0.0,
+      "uncoveredSqMeters": 0.0,
+      "parts": [
+        {
+          "district": "1",
+          "partId": "30073-000035-cd1",
+          "areaSqKm": 738.5725647393795,
+          "outsidePrecinctSqMeters": 0.0,
+          "outsideDistrictSqMeters": 0.0,
+          "pointOnSurface": [
+            -112.45586753271766,
+            48.35177814029859
+          ]
+        },
+        {
+          "district": "2",
+          "partId": "30073-000035-cd2",
+          "areaSqKm": 176.3224979818833,
+          "outsidePrecinctSqMeters": 0.0,
+          "outsideDistrictSqMeters": 0.0,
+          "pointOnSurface": [
+            -112.22730654338076,
+            48.39503907559886
+          ]
+        }
+      ]
+    }
+  ],
+  "scriptSha256": "a97b87c60ff2c9bd03fe3054a0b1bbd3233b3cc01120ff050166071ec4b30496",
+  "passed": true
+}

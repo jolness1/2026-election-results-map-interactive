@@ -10,8 +10,8 @@ Run `npm run data:spot-check`. Independently compared 11,948 recognized raw cand
 | GALLATIN | 57A | supreme-court-4 | 694 | result | #6a51a3 |
 | LINCOLN | TOWN OF REXFORD 3 | us-senate | 32 | result | #a50f15 |
 | FLATHEAD | PCT 56 | us-senate | 0 | zero | #b9c3ca |
-| PONDERA | 35_VALIER RURAL | us-house-west | 181 | split | #d4d4d4 |
-| PONDERA | 35_VALIER RURAL | us-house-east | 34 | split | #d4d4d4 |
+| PONDERA | 35_VALIER RURAL | us-house-west | 181 | result | #a50f15 |
+| PONDERA | 35_VALIER RURAL | us-house-east | 34 | result | #a50f15 |
 | CARBON | P 8 RED LODGE WARD 1 | us-senate | 470 | unmatched | #d4d4d4 |
 | MADISON | BIG SKY HD69 | us-senate | 19 | result | #fb6a4a |
 | GALLATIN | 59A | us-senate | 1930 | result | #6e5cb6 |

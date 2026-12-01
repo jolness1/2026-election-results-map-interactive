@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { gunzipSync } from "node:zlib";
 import { canonical, candidateId, validateGeometry } from "./election-lib.mjs";
 import { parseFinalResults } from "./final-results-lib.mjs";
 import { joinHistorical, historicalRecord } from "./history-lib.mjs";
@@ -86,6 +87,15 @@ export function buildFinalData({ input = "sources/final-results", out }) {
       `${out}/${name}.geojson`,
       read(`sources/geometry/prepared/${name}.geojson`),
     );
+  const partsAudit = read("sources/geometry/congressional-parts-audit.json");
+  if (
+    !partsAudit.passed ||
+    partsAudit.districtSha256 !==
+      sha(gunzipSync(readFileSync(partsAudit.districtSource))) ||
+    partsAudit.scriptSha256 !==
+      sha(readFileSync("scripts/prepare-congressional-parts.py"))
+  )
+    throw new Error("Stale/failed congressional clipping audit");
   for (const year of [2026, 2024, 2022]) {
     const sourceFile = `${year}-general.csv`,
       bytes = readFileSync(`${input}/${sourceFile}`);
@@ -148,6 +158,22 @@ export function buildFinalData({ input = "sources/final-results", out }) {
         .map(sourceKey)
         .filter((k) => west.has(k)),
     );
+    const partAudit = partsAudit.years.find((a) => a.year === year);
+    const partBytes = readFileSync(partAudit.output);
+    if (
+      partAudit.precinctSha256 !== sha(geometryBytes) ||
+      partAudit.outputSha256 !== sha(partBytes)
+    )
+      throw new Error(`Stale ${year} clipped precinct geometry`);
+    const parts = validateGeometry(JSON.parse(partBytes));
+    const partById = new Map(parts.features.map((f) => [f.id, f]));
+    for (const f of parts.features)
+      if (
+        !features.has(f.properties.parentId) ||
+        f.properties.year !== year ||
+        !["1", "2"].includes(f.properties.district)
+      )
+        throw new Error("Invalid district part join");
     const validation = {
       year,
       sourceStatus: "final-canvass",
@@ -186,6 +212,7 @@ export function buildFinalData({ input = "sources/final-results", out }) {
       reconciliationBasis:
         "Supplied final precinct CSV rows. County and statewide figures are sums of these rows, not independent final aggregate exports.",
       independentAggregateAvailable: false,
+      congressionalClipping: partAudit,
     };
     const races = [],
       outputFiles = new Map();
@@ -254,6 +281,12 @@ export function buildFinalData({ input = "sources/final-results", out }) {
         suitable: true,
         resultsPath: `results/${raceId}.json`,
         historical: year !== 2026,
+        ...(["us-house-west", "us-house-east"].includes(raceId)
+          ? {
+              congressionalDistrict: raceId === "us-house-west" ? "1" : "2",
+              congressionalPartsPath: "congressional-parts.geojson",
+            }
+          : {}),
         voteCoverage:
           "All candidate/choice rows in supplied final CSV; no separate write-in category.",
       };
@@ -300,8 +333,12 @@ export function buildFinalData({ input = "sources/final-results", out }) {
           });
           continue;
         }
-        if (split.has(key) && raceId.startsWith("us-house-"))
-          record.status = "split";
+        if (split.has(key) && raceId.startsWith("us-house-")) {
+          if (record.status !== "incomplete") record.status = "split";
+          const partId = `${id}-cd${race.congressionalDistrict}`;
+          if (partById.get(partId)?.properties.parentId === id)
+            record.districtPartId = partId;
+        }
         if (record.status === "zero")
           validation.zeroVoteRecords.push({ raceId, precinctId: id });
         records[id] = record;
@@ -398,6 +435,7 @@ export function buildFinalData({ input = "sources/final-results", out }) {
     const defaultRace = year === 2022 ? "us-house-west" : "us-senate";
     write(`${root}/races.json`, { schemaVersion: 1, year, defaultRace, races });
     write(`${root}/precincts.geojson`, geometry);
+    write(`${root}/congressional-parts.geojson`, parts);
     write(`${root}/crosswalk.json`, crosswalk);
     write(`${root}/validation.json`, validation);
     for (const [name, data] of outputFiles) write(`${root}/${name}`, data);
@@ -425,6 +463,11 @@ export function buildFinalData({ input = "sources/final-results", out }) {
           : read(`sources/history/${year}/geometry-source.json`)),
         sha256: sha(geometryBytes),
         audit: spatialAudit,
+        congressionalClipping: {
+          districtSha256: partsAudit.districtSha256,
+          authority: partsAudit.authority,
+          ...partAudit,
+        },
       },
       crosswalkOverridesSha256: sha(readFileSync(overridesPath)),
       scriptVersion: 2,
@@ -441,12 +484,12 @@ export function buildFinalData({ input = "sources/final-results", out }) {
           : []),
         ...(split.size
           ? [
-              "Undivided precincts reporting in both congressional districts retain district-specific counts but have no congressional lead color.",
+              "Split precincts are clipped to the adopted congressional districts. Each colored portion uses only that district’s reported votes; statewide contests retain the full precinct.",
             ]
           : []),
         ...(year !== 2026
           ? [
-              "Historical district outlines are omitted because the current boundary inputs are not verified for those elections.",
+              "Historical full-district outlines are omitted; congressional precinct clipping uses verified 2022–2030 boundaries, and commission boundaries are not retroactively applied.",
             ]
           : []),
       ],

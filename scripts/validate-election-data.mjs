@@ -2,7 +2,11 @@ import { readFileSync, readdirSync } from "node:fs";
 import { calculate } from "../src/election/calculations.js";
 import { colorFor } from "../src/election/colors.js";
 import { validateGeometry } from "./election-lib.mjs";
-import { validateProvenance, validateResults } from "../src/data/load.js";
+import {
+  validateProvenance,
+  validateResults,
+  validateDistrictParts,
+} from "../src/data/load.js";
 const root = process.argv[2] || "public/data";
 const read = (n) => JSON.parse(readFileSync(`${root}/${n}`, "utf8"));
 const geometry = validateGeometry(read("precincts.geojson"));
@@ -17,6 +21,8 @@ for (const race of index.races) {
   if (!race.id || !race.label || !race.candidates.length)
     throw new Error("Missing race metadata");
   const data = validateResults(read(race.resultsPath), race, ids);
+  if (race.congressionalPartsPath)
+    validateDistrictParts(read(race.congressionalPartsPath), race, data, ids);
   if (data.raceId !== race.id) throw new Error("Wrong results file");
   const candidateIds = new Set(race.candidates.map((c) => c.id));
   if (candidateIds.size !== race.candidates.length)

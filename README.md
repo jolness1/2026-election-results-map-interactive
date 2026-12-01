@@ -4,7 +4,7 @@ A standalone static newsroom graphic using Vite, Mapbox GL JS and native JavaScr
 
 The authoritative results are the newsroom-supplied **final canvass CSVs** in `sources/final-results/{year}-general.csv` for 2022, 2024 and 2026. The pipeline uses only these files for votes and candidate/choice labels; earlier live/archived results remain reference material. File checksums, source-row references and the newsroom's final-status declaration are recorded in each year's provenance. No separate write-in category or independent final county/state aggregate export was supplied; all supplied candidate/choice rows are included, and county/contest totals are derived sums.
 
-Of 728 source precincts in 2026, 727 match geometry. Carbon precinct 8 remains unmatched because its ward label conflicts with the boundary source; its votes remain in county/contest totals. All 727 source precincts in 2024 and all 663 in 2022 match their year-specific geometry. Pondera's split congressional precinct retains counts without a district-specific lead color. See [final-canvass audit](docs/final-canvass-audit.md), [methodology](docs/methodology.md) and [editorial checks](docs/editorial-spot-checks.md).
+Of 728 source precincts in 2026, 727 match geometry. Carbon precinct 8 remains unmatched because its ward label conflicts with the boundary source; its votes remain in county/contest totals. All 727 source precincts in 2024 and all 663 in 2022 match their year-specific geometry. Pondera's rural Valier precinct is clipped to the selected congressional district and colored using only that district's results. See [final-canvass audit](docs/final-canvass-audit.md), [methodology](docs/methodology.md) and [editorial checks](docs/editorial-spot-checks.md).
 
 The app starts in 2026 with a nine-contest selector and an optional election-year dropdown. There is no masthead, search or geographic dropdown. The sidebar shows Montana totals until a county or precinct is chosen. Overview hover previews county totals; close zoom enables precinct selection. Independent/Libertarian ramps use the newsroom's purple/gold bases, with dashed teal reservation outlines. See [interface/performance changes](docs/interface-updates.md) and [how to resolve boundary review](docs/boundary-review.md).
 
@@ -57,7 +57,7 @@ All years are staged and validated before replacing `public/data/`. A failure le
 
 The year dropdown switches the same map between 2026 (9 contests), 2024 (11) and 2022 (8). It keeps the contest when available, otherwise uses that year's default and explains the fallback. No U.S. Senate race appears in 2022. Each year includes only the requested federal, ballot-measure, Supreme Court and Public Service Commission categories. All years now use the supplied final canvass CSVs; the archived workbook import was superseded.
 
-Year changes preserve the camera and selected **county**. A selected precinct falls back to its county because redistricting, numbering and boundaries changed; the app never claims precinct IDs are longitudinal matches. Compare county totals for consistent geography. Historical district outlines are omitted rather than applying today's commission boundaries to old elections. Counts and candidate labels come from the final canvass files. No separate write-in category is present; all supplied candidate/choice rows are included. See [final-canvass audit](docs/final-canvass-audit.md).
+Year changes preserve the camera and selected **county**. A selected precinct falls back to its county because redistricting, numbering and boundaries changed; the app never claims precinct IDs are longitudinal matches. Compare county totals for consistent geography. Historical full-district outlines are omitted rather than applying today's commission boundaries to old elections. Rural Valier's congressional portions use the verified 2022–2030 congressional boundaries for all three years. Counts and candidate labels come from the final canvass files. No separate write-in category is present; all supplied candidate/choice rows are included. See [final-canvass audit](docs/final-canvass-audit.md).
 
 Only 2026 data loads initially. Historical geometry/index/provenance and the selected result file load when requested, then cache for the session. Year switching retains one Mapbox instance. To remove this optional comparison from the final UI, set **`enableYearComparison: false`** in `src/config.js`, then rebuild. The default stays 2026 and no historical data is requested.
 
@@ -87,6 +87,22 @@ npm run data:validate
 ```
 
 The preparation preserves original county FIPS/precinct strings, shared boundaries and multipart shapes; the independent spatial audit verifies validity, distortion and geographic coverage. Keep the original geometry whenever simplification changes parts/holes or fails validity. Explicit preservation exceptions are documented in `sources/geometry/preserve-originals.json`. Do not repair a shape by drawing or inventing boundaries. The data build checks the audit against prepared-geometry hashes.
+
+## Congressional split precincts
+
+Rural Valier reports separate House 1 and House 2 results. The map draws only the precinct's intersection with the selected district; its other portion is shown as no reported contest. Hover, selection outlines and result cards follow the clipped portion. Statewide races use the original complete precinct. Votes are never allocated by polygon area or repeated in totals.
+
+The two clipped features per year are loaded only on first use of a House race, cached and drawn in a small separate Mapbox source. Routine data builds need no GIS dependency. Their audit pins both source geometries, clipping script and output hashes. To regenerate after an approved geometry update:
+
+```sh
+/tmp/mtfp-geometry-tools/bin/python scripts/prepare-congressional-parts.py
+npm run data:build
+npm run data:validate
+npm run test:unit
+npm test
+```
+
+This optional GIS step uses the pinned environment described above. It verifies valid nonempty polygons, no area outside either input, no overlap between the two portions and complete original precinct coverage. See [congressional clipping](docs/congressional-clipping.md) for boundary provenance, areas and interaction details. Unverified/new split precincts retain the explicit gray fallback until clipping is prepared and validated.
 
 ## Editorial configuration
 

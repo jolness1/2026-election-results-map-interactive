@@ -286,16 +286,19 @@ async function changeRace(id, comparisonFallback = "") {
       ]),
     );
     summaries.set("statewide", aggregateVotes(Object.values(data.counties)));
-    const colors = new Map();
+    const colors = new Map(),
+      partColors = new Map();
     for (const f of geography.precincts.features) {
-      const result = presentation(data.records[f.id], f, race);
+      const record = data.records[f.id];
+      const result = presentation(record, f, race);
       const color =
         !data.records[f.id] && f.properties.resultPrecinct !== null
           ? states.ineligible
           : colorFor(result, race);
-      colors.set(f.id, color);
+      colors.set(f.id, record?.districtPartId ? states.ineligible : color);
+      if (record?.districtPartId) partColors.set(record.districtPartId, color);
     }
-    electionMap?.setPresentation(colors, race);
+    electionMap?.setPresentation(colors, race, data.districtParts, partColors);
     renderLegend($("#legend"), race, data);
     renderDetails();
     status("");
