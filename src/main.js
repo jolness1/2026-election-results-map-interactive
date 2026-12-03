@@ -13,8 +13,10 @@ import { calculate, aggregateVotes } from "./election/calculations.js";
 import { colorFor, states } from "./election/colors.js";
 import { renderLegend } from "./ui/legend.js";
 import { positionTooltip } from "./ui/tooltip-position.js";
+import { reportEmbedHeight } from "./ui/embed-height.js";
 import { resultContent, presentation } from "./ui/results.js";
 const $ = (s) => document.querySelector(s);
+reportEmbedHeight($("#app"));
 const yearCache = new Map();
 let electionMap,
   index,
@@ -168,6 +170,17 @@ function hover(info) {
     hideTooltip();
     return;
   }
+  const feature = info.kind === "precinct" ? features.get(info.id) : null;
+  const outsideDistrict = currentRace.district && (
+    info.kind === "county"
+      ? !currentData.counties[info.id]
+      : !currentRace.jurisdictionCounties.includes(feature?.properties.countyFips) ||
+        (!currentData.records[info.id] && feature?.properties.resultPrecinct !== null)
+  );
+  if (outsideDistrict) {
+    hideTooltip();
+    return;
+  }
   const key = `${currentYear}:${currentRace.id}:${info.kind}:${info.id}`;
   const tooltip = $("#tooltip");
   if (tooltipKey !== key) {
@@ -309,30 +322,13 @@ function comparisonNote(extra = "") {
   note.hidden = !config.enableYearComparison;
   note.textContent = `${extra ? extra + " " : ""}${currentYear} precinct boundaries. Contests and precincts differ by year; compare county totals for consistent geography.`;
 }
-function renderProvenance(provenance, base, year) {
+function renderProvenance(provenance, year) {
   validateProvenance(provenance, year);
   const date = new Intl.DateTimeFormat("en-US", {
     dateStyle: "medium",
     timeZone: "UTC",
   }).format(new Date(`${provenance.source.receivedDate}T00:00:00Z`));
   $("#source-status").textContent = `${year} · Final canvass retrieved ${date}`;
-  const methodology = $("#year-methodology");
-  methodology.replaceChildren();
-  for (const text of [
-    provenance.reporting?.header,
-    ...(provenance.caveats || []),
-    ...(provenance.sourceDownloads || []),
-  ].filter(Boolean)) {
-    const p = document.createElement("p");
-    p.textContent = text;
-    methodology.append(p);
-  }
-  $("#current-methodology").hidden = year !== "2026";
-  for (const link of document.querySelectorAll("[data-report]"))
-    link.href = new URL(
-      `./data/${base}${link.dataset.report}`,
-      document.baseURI,
-    );
 }
 function loadYear(definition) {
   if (!yearCache.has(definition.id)) {
@@ -390,8 +386,6 @@ async function changeYear(id) {
   $("#legend").setAttribute("aria-busy", "true");
   $("#details").textContent = `Loading ${id} election results…`;
   $("#source-status").textContent = `Loading ${id} source information…`;
-  $("#year-methodology").replaceChildren();
-  $("#current-methodology").hidden = true;
   $("#comparison-note").textContent = `Loading ${id} election-year boundaries…`;
   status(`Loading ${id} election…`);
   try {
@@ -409,7 +403,7 @@ async function changeYear(id) {
       index.races.find((r) => r.id === previousRace?.id) ||
       index.races.find((r) => r.id === index.defaultRace);
     renderRaceOptions();
-    renderProvenance(context.provenance, definition.base, id);
+    renderProvenance(context.provenance, id);
     const fallback =
       previousRace && previousRace.id !== currentRace.id
         ? `${previousRace.label} is unavailable in ${id}; showing ${currentRace.label}.`
@@ -467,7 +461,7 @@ async function start() {
     race: index.races.find((r) => r.id === index.defaultRace),
     data: defaultResults,
   });
-  renderProvenance(provenance, "", "2026");
+  renderProvenance(provenance, "2026");
   years = validateYears(await fetchJSON("years.json"));
   $("#year-control").hidden = !config.enableYearComparison;
   $("#year").replaceChildren(

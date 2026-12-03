@@ -280,7 +280,9 @@ export function createElectionMap({
     hoverFrame = 0;
     if (!pendingPoint || map.isMoving() || !canHover.matches) return;
     const info = hit(pendingPoint);
-    if (!info) {
+    const outsideDistrict = info?.kind === "county" && race?.district &&
+      !race.jurisdictionCounties.includes(info.id);
+    if (!info || outsideDistrict) {
       clearHover();
       return;
     }

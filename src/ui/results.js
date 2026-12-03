@@ -92,7 +92,7 @@ export function resultContent(
   const leader = race.candidates.find((c) => c.id === result.leaderId);
   summary.textContent =
     result.status === "result"
-      ? `${leader.label} leads by ${number(result.marginVotes)} votes (${(result.margin * 100).toFixed(1)} percentage points).`
+      ? `${leader.label} won by ${number(result.marginVotes)} votes (${(result.margin * 100).toFixed(1)} percentage points).`
       : result.status === "tie"
         ? "Tied for the lead."
         : messages[result.status] || messages.missing;
@@ -113,7 +113,7 @@ export function resultContent(
       const name = document.createElement("strong");
       name.textContent = leader.label;
       name.style.color = palettes[leader.palette].at(-1);
-      winnerLine.append(name, document.createTextNode(" leads by"));
+      winnerLine.append(name, document.createTextNode(" won by"));
       const marginLine = document.createElement("span");
       const margin = document.createElement("strong");
       margin.textContent = number(result.marginVotes);

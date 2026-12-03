@@ -15,6 +15,17 @@ const types = {
 };
 createServer(async (request, response) => {
   const pathname = new URL(request.url, "http://localhost").pathname;
+  if (pathname === "/newspack-embed-test") {
+    let snippet = (await readFile("deployment/newspack-embed.html", "utf8")).replace(
+      "https://projects.montanafreepress.org/elections/2026/precincts/index.html",
+      "http://127.0.0.1:4176/elections/2026/precincts/index.html",
+    );
+    if (new URL(request.url, "http://localhost").searchParams.has("strip-styles"))
+      snippet = snippet.replace(/^<style>[\s\S]*?<\/style>/m, "");
+    response.setHeader("Content-Type", "text/html");
+    response.end(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}main{max-width:677px;margin:auto}main iframe.mtfp-election-embed{height:850px!important;width:100%!important;max-width:100%!important;left:0!important;transform:none!important}</style><main>${snippet}</main>`);
+    return;
+  }
   if (pathname === "/article") {
     response.setHeader("Content-Type", "text/html");
     response.end(

@@ -23,8 +23,7 @@ select {
 }
 button,
 input,
-select,
-summary {
+select {
   min-height: 44px;
 }
 button,
@@ -318,15 +317,6 @@ footer {
 }
 footer p {
   margin: 6px 0;
-}
-summary {
-  padding: 10px 0;
-  cursor: pointer;
-  font-weight: 700;
-}
-#methodology {
-  max-width: 80ch;
-  font-size: 0.875rem;
 }
 #tooltip {
   position: absolute;

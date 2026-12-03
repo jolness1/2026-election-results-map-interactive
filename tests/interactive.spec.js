@@ -44,7 +44,8 @@ async function fixture(page) {
     }),
   );
 }
-async function openMap(page) {
+// Most interaction cases use the statewide Senate fixture explicitly.
+async function openMap(page, raceId = "us-senate") {
   await fixture(page);
   await page.goto("/");
   await expect
@@ -62,6 +63,7 @@ async function openMap(page) {
       page.evaluate(() => window.__testMap.isSourceLoaded("precincts")),
     )
     .toBe(true);
+  if (raceId) await change(page, raceId);
 }
 const counties = JSON.parse(
   readFileSync("public/data/counties.geojson", "utf8"),
@@ -194,14 +196,14 @@ test("actual map, default results and explicit palette are correct; initializes 
 }) => {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await openMap(page);
-  await expect(page.locator("#race")).toHaveValue("us-senate");
-  await expect(page.locator("#legend")).toContainText("SETH BODNAR");
+  await openMap(page, null);
+  await expect(page.locator("#race")).toHaveValue("us-house-west");
+  await expect(page.locator("#legend")).toContainText("SAM FORSTAG");
   await expect(page.locator("#legend")).toContainText("percentage points");
-  const id = Object.keys(senate.records)[0];
+  const id = Object.keys(readResults("us-house-west").records)[0];
   const expected = colorFor(
-    calculate(senate.records[id].votes),
-    race("us-senate"),
+    calculate(readResults("us-house-west").records[id].votes),
+    race("us-house-west"),
   );
   expect(
     await page.evaluate(
@@ -830,7 +832,7 @@ test("district geography loads only for relevant contests and reservation outlin
     loaded.some(
       (p) => p.endsWith("/districts.geojson") || p.endsWith("/psc.geojson"),
     ),
-  ).toBe(false);
+  ).toBe(true);
   await change(page, "us-house-west");
   await expect
     .poll(() => loaded.some((p) => p.endsWith("/districts.geojson")))
@@ -893,7 +895,7 @@ test("same-feature hover events are coalesced and tooltip content is reused", as
   expect(counts.mutations).toBe(counts.first);
 });
 
-async function hoverActualFeature(page, kind, feature) {
+async function hoverActualFeature(page, kind, feature, eligible = true) {
   const bounds = [Infinity, Infinity, -Infinity, -Infinity];
   const polygons =
     feature.geometry.type === "Polygon"
@@ -937,6 +939,10 @@ async function hoverActualFeature(page, kind, feature) {
   expect(target).not.toBeNull();
   const stage = await page.locator("#map").boundingBox();
   await page.mouse.move(stage.x + target.x, stage.y + target.y);
+  if (!eligible) {
+    await expect(page.locator("#tooltip")).toBeHidden();
+    return target;
+  }
   await expect(page.locator("#tooltip")).toBeVisible();
   const tooltip = await page.locator("#tooltip").boundingBox();
   const box = {
@@ -1055,7 +1061,7 @@ test("tooltip leaves the hovered county and precinct visible; hover outlines are
   await expect(page.locator("#close-details")).toBeHidden();
   await expect(page.locator("#reset-map")).toBeHidden();
   await expect(page.locator("#year")).toHaveValue("2026");
-  await expect(page.locator("#race")).toHaveValue("us-senate");
+  await expect(page.locator("#race")).toHaveValue("us-house-west");
   for (const layer of [
     "precinct-selected", "precinct-part-selected", "county-selected",
     "precinct-hover", "precinct-part-hover", "county-hover",
@@ -1352,9 +1358,7 @@ test("historical precinct selection uses historical votes, clears to county on y
       () => window.__testMap.getFilter("precinct-selected")[2],
     ),
   ).toBe("");
-  await expect(
-    page.locator('#methodology a[data-report="validation.json"]'),
-  ).toHaveAttribute("href", /data\/validation.json$/);
+  await expect(page.locator("#methodology")).toHaveCount(0);
 });
 
 test("rapid election changes cannot display a slower old year or cached candidate set", async ({
@@ -1583,14 +1587,14 @@ test("historical congressional portions are year-specific and clipping files loa
       requests.push(r.url());
   });
   await openMap(page);
-  expect(requests).toEqual([]);
+  expect(requests).toHaveLength(1);
   await changeYear(page, 2024);
-  expect(requests).toEqual([]);
+  expect(requests).toHaveLength(1);
   await change(page, "us-house-west");
   await frameSplit(page, 2024);
   await expect.poll(() => visiblePartAt(page, 2024, "1")).toEqual(["1"]);
   await change(page, "us-house-east");
-  expect(requests).toHaveLength(1);
+  expect(requests).toHaveLength(2);
   await changeYear(page, 2026);
   await frameSplit(page, 2026);
   await expect.poll(() => visiblePartAt(page, 2026, "2")).toEqual(["2"]);
@@ -1753,3 +1757,68 @@ for (const width of [390, 1200])
       for (let j = 0; j < 2; j++)
         expect(after.max[i][j]).toBeCloseTo(after.visible[i][j], 5);
   });
+
+
+for (const query of ["", "?strip-styles=1"])
+test(`Newspack embed sizes correctly with CMS overrides${query ? " and stripped styles" : ""}`, async ({ page }) => {
+  // Separate server ports exercise the production cross-origin messaging path.
+  await page.goto(`http://127.0.0.1:4177/newspack-embed-test${query}`);
+  const iframe = page.locator("iframe");
+  const graphic = page.frameLocator("iframe");
+  await expect(graphic.locator("#source-status")).toContainText("Final canvass");
+  await expect(graphic.locator("footer p").last()).toHaveText("Graphic: Jacob Olness / MTFP");
+  for (const width of [1200, 390, 1200]) {
+    await page.setViewportSize({ width, height: 844 });
+    await expect.poll(async () => {
+      const actual = (await iframe.boundingBox()).height;
+      const content = await graphic.locator("#app").evaluate((app) => Math.ceil(app.getBoundingClientRect().bottom + window.scrollY));
+      return Math.abs(actual - content);
+    }).toBeLessThanOrEqual(1);
+    await expect.poll(async () => (await iframe.boundingBox()).width)
+      .toBe(width >= 900 ? Math.min(1200, width - 32) : width);
+    const box = await iframe.boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+    expect(Math.abs(box.x + box.width / 2 - width / 2)).toBeLessThanOrEqual(1);
+    await expect.poll(() => graphic.locator("body").evaluate(() =>
+      document.documentElement.scrollHeight - document.documentElement.clientHeight,
+    )).toBeLessThanOrEqual(1);
+  }
+  await graphic.locator("#race").selectOption("us-senate");
+  await expect(graphic.locator("#legend")).toContainText("SETH BODNAR");
+  await expect.poll(async () => {
+    const actual = (await iframe.boundingBox()).height;
+    const content = await graphic.locator("#app").evaluate((app) => Math.ceil(app.getBoundingClientRect().bottom + window.scrollY));
+    return Math.abs(actual - content);
+  }).toBeLessThanOrEqual(1);
+});
+
+test("district tooltips hide outside counties and precincts and return for statewide contests", async ({ page }) => {
+  await openMap(page);
+  const county = counties.features.find((f) => f.properties.FIPS === "005");
+  await hoverActualFeature(page, "county", county);
+  await change(page, "us-house-west");
+  const insideCounty = counties.features.find((f) => f.properties.FIPS === "029");
+  await hoverActualFeature(page, "county", insideCounty);
+  expect(await page.evaluate(() => window.__testMap.getFilter("county-hover").at(-1)))
+    .toBe("029");
+  await hoverActualFeature(page, "county", county, false);
+  expect(await page.evaluate(() => window.__testMap.getFilter("county-hover").at(-1)))
+    .toBe("");
+  expect(await page.locator(".mapboxgl-canvas").evaluate((canvas) => canvas.style.cursor))
+    .toBe("");
+  await change(page, "us-senate");
+  await hoverActualFeature(page, "county", county);
+  expect(await page.evaluate(() => window.__testMap.getFilter("county-hover").at(-1)))
+    .toBe("005");
+
+  const feature = precincts.features.find((f) => f.id === "30005-000001");
+  await select(page, feature.id);
+  await hoverActualFeature(page, "precinct", feature);
+  await change(page, "us-house-west");
+  await hoverActualFeature(page, "precinct", feature, false);
+  await change(page, "psc-1");
+  await hoverActualFeature(page, "precinct", feature);
+  await change(page, "us-senate");
+  await hoverActualFeature(page, "precinct", feature);
+});

@@ -438,7 +438,9 @@ export function buildFinalData({ input = "sources/final-results", out }) {
     }
     validation.publishedContests = races.map((r) => r.id);
     const root = year === 2026 ? out : `${out}/history/${year}`;
-    const defaultRace = year === 2022 ? "us-house-west" : "us-senate";
+    const defaultRace = year === 2026
+      ? read("sources/election/editorial.json").defaultRace
+      : year === 2022 ? "us-house-west" : "us-senate";
     write(`${root}/races.json`, { schemaVersion: 1, year, defaultRace, races });
     write(`${root}/precincts.geojson`, geometry);
     write(`${root}/congressional-parts.geojson`, parts);
