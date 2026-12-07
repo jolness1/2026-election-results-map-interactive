@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 
@@ -22,6 +22,14 @@ if (apply && target.prefixApproved !== true)
     "Election destination has not been approved. Obtain explicit publication authorization and approve deployment/target.json first.",
   );
 const destinationURL = `https://${target.bucket}/${target.prefix}/index.html`;
+if (!existsSync("dist/.production-build.json")) {
+  console.error(
+    "No production build receipt found. Run npm run build:production before deployment. " +
+    "A regular npm run build replaces dist/ without creating the release receipt. " +
+    "Then rerun your deploy command. No files have been uploaded.",
+  );
+  process.exit(1);
+}
 const receipt = JSON.parse(readFileSync("dist/.production-build.json", "utf8"));
 if (apply && receipt.publishable !== true)
   throw new Error(

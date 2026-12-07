@@ -32,7 +32,10 @@
 <script>
   (() => {
     document.querySelectorAll("iframe.mtfp-election-embed").forEach((iframe) => {
-      const origin = new URL(iframe.src, document.baseURI).origin;
+      // Perfmatters/Newspack can move src to data-src before this runs.
+      const source = iframe.getAttribute("data-src") ||
+        iframe.getAttribute("data-lazy-src") || iframe.getAttribute("src");
+      const origin = new URL(source, document.baseURI).origin;
       // Apply these inline as well: Newspack may strip <style> or impose
       // more specific width/max-width rules on article iframes.
       const fitWidth = () => {

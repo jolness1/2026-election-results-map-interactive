@@ -22,6 +22,10 @@ createServer(async (request, response) => {
     );
     if (new URL(request.url, "http://localhost").searchParams.has("strip-styles"))
       snippet = snippet.replace(/^<style>[\s\S]*?<\/style>/m, "");
+    if (new URL(request.url, "http://localhost").searchParams.has("lazy")) {
+      snippet = snippet.replace('  src="http://127.0.0.1:4176/', '  data-src="http://127.0.0.1:4176/');
+      snippet += `<script>requestAnimationFrame(() => {const iframe = document.querySelector("iframe.mtfp-election-embed");iframe.src = iframe.dataset.src;});</script>`;
+    }
     response.setHeader("Content-Type", "text/html");
     response.end(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}main{max-width:677px;margin:auto}main iframe.mtfp-election-embed{height:850px!important;width:100%!important;max-width:100%!important;left:0!important;transform:none!important}</style><main>${snippet}</main>`);
     return;

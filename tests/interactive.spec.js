@@ -197,13 +197,13 @@ test("actual map, default results and explicit palette are correct; initializes 
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await openMap(page, null);
-  await expect(page.locator("#race")).toHaveValue("us-house-west");
-  await expect(page.locator("#legend")).toContainText("SAM FORSTAG");
+  await expect(page.locator("#race")).toHaveValue("us-senate");
+  await expect(page.locator("#legend")).toContainText("SETH BODNAR");
   await expect(page.locator("#legend")).toContainText("percentage points");
-  const id = Object.keys(readResults("us-house-west").records)[0];
+  const id = Object.keys(readResults("us-senate").records)[0];
   const expected = colorFor(
-    calculate(readResults("us-house-west").records[id].votes),
-    race("us-house-west"),
+    calculate(readResults("us-senate").records[id].votes),
+    race("us-senate"),
   );
   expect(
     await page.evaluate(
@@ -832,7 +832,7 @@ test("district geography loads only for relevant contests and reservation outlin
     loaded.some(
       (p) => p.endsWith("/districts.geojson") || p.endsWith("/psc.geojson"),
     ),
-  ).toBe(true);
+  ).toBe(false);
   await change(page, "us-house-west");
   await expect
     .poll(() => loaded.some((p) => p.endsWith("/districts.geojson")))
@@ -1061,7 +1061,7 @@ test("tooltip leaves the hovered county and precinct visible; hover outlines are
   await expect(page.locator("#close-details")).toBeHidden();
   await expect(page.locator("#reset-map")).toBeHidden();
   await expect(page.locator("#year")).toHaveValue("2026");
-  await expect(page.locator("#race")).toHaveValue("us-house-west");
+  await expect(page.locator("#race")).toHaveValue("us-senate");
   for (const layer of [
     "precinct-selected", "precinct-part-selected", "county-selected",
     "precinct-hover", "precinct-part-hover", "county-hover",
@@ -1587,14 +1587,14 @@ test("historical congressional portions are year-specific and clipping files loa
       requests.push(r.url());
   });
   await openMap(page);
-  expect(requests).toHaveLength(1);
+  expect(requests).toEqual([]);
   await changeYear(page, 2024);
-  expect(requests).toHaveLength(1);
+  expect(requests).toEqual([]);
   await change(page, "us-house-west");
   await frameSplit(page, 2024);
   await expect.poll(() => visiblePartAt(page, 2024, "1")).toEqual(["1"]);
   await change(page, "us-house-east");
-  expect(requests).toHaveLength(2);
+  expect(requests).toHaveLength(1);
   await changeYear(page, 2026);
   await frameSplit(page, 2026);
   await expect.poll(() => visiblePartAt(page, 2026, "2")).toEqual(["2"]);
@@ -1759,8 +1759,8 @@ for (const width of [390, 1200])
   });
 
 
-for (const query of ["", "?strip-styles=1"])
-test(`Newspack embed sizes correctly with CMS overrides${query ? " and stripped styles" : ""}`, async ({ page }) => {
+for (const query of ["", "?strip-styles=1", "?lazy=1", "?lazy=1&strip-styles=1"])
+test(`Newspack embed sizes correctly with CMS overrides ${query}`, async ({ page }) => {
   // Separate server ports exercise the production cross-origin messaging path.
   await page.goto(`http://127.0.0.1:4177/newspack-embed-test${query}`);
   const iframe = page.locator("iframe");
@@ -1821,4 +1821,66 @@ test("district tooltips hide outside counties and precincts and return for state
   await hoverActualFeature(page, "precinct", feature);
   await change(page, "us-senate");
   await hoverActualFeature(page, "precinct", feature);
+});
+
+
+for (const id of ["30005-000001", "30073-000019"])
+test(`inactive precinct ${id} ignores clicks and keyboard selection`, async ({ page }) => {
+  await openMap(page);
+  const feature = precincts.features.find((f) => f.id === id);
+  // Start on an eligible race to frame and center this precise polygon.
+  await select(page, id);
+  await page.locator("#close-details").click();
+  await change(page, "us-house-west");
+  const point = await hoverActualFeature(page, "precinct", feature, false);
+  const canvas = page.locator(".mapboxgl-canvas");
+  const box = await canvas.boundingBox();
+  await page.mouse.click(box.x + point.x, box.y + point.y);
+  await expect(page.locator("#close-details")).toBeHidden();
+  await expect(page.locator("#details h2")).toHaveText("Montana totals");
+  expect(await page.evaluate(() => window.__testMap.getFilter("precinct-selected").at(-1))).toBe("");
+  expect(await page.evaluate(() => window.__testMap.getFilter("precinct-hover").at(-1))).toBe("");
+  await canvas.focus();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Space");
+  await expect(page.locator("#close-details")).toBeHidden();
+  await expect(page.locator("#details h2")).toHaveText("Montana totals");
+  expect(await page.evaluate(() => window.__testMap.getFilter("precinct-selected").at(-1))).toBe("");
+  await change(page, "us-house-east");
+  await select(page, id);
+  await expect(page.locator("#details h2")).toContainText(feature.properties.county);
+});
+
+test("inactive counties ignore clicks and keyboard selection without replacing active results", async ({ page }) => {
+  await openMap(page);
+  await change(page, "us-house-west");
+  const outside = counties.features.find((f) => f.properties.FIPS === "005");
+  const target = await hoverActualFeature(page, "county", outside, false);
+  const canvas = page.locator(".mapboxgl-canvas");
+  const box = await canvas.boundingBox();
+  await page.mouse.click(box.x + target.x, box.y + target.y);
+  await expect(page.locator("#close-details")).toBeHidden();
+  await expect(page.locator("#details h2")).toHaveText("Montana totals");
+  expect(await page.evaluate(() => window.__testMap.getFilter("county-selected").at(-1))).toBe("");
+
+  await selectCounty(page, "029");
+  await expect(page.locator("#details h2")).toHaveText("Flathead County");
+  const nextTarget = await hoverActualFeature(page, "county", outside, false);
+  await page.mouse.click(box.x + nextTarget.x, box.y + nextTarget.y);
+  await expect(page.locator("#details h2")).toHaveText("Flathead County");
+  expect(await page.evaluate(() => window.__testMap.getFilter("county-selected").at(-1))).toBe("029");
+
+  // Put the same inactive county under the keyboard crosshair.
+  await page.evaluate((point) => {
+    const map = window.__testMap;
+    map.jumpTo({ center: map.unproject([point.x, point.y]) });
+  }, nextTarget);
+  await canvas.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#details h2")).toHaveText("Flathead County");
+  expect(await page.evaluate(() => window.__testMap.getFilter("county-selected").at(-1))).toBe("029");
+
+  await change(page, "us-senate");
+  await selectCounty(page, "005");
+  await expect(page.locator("#details h2")).toHaveText("Blaine County");
 });

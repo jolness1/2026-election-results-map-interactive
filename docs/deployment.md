@@ -17,7 +17,7 @@ BUILD_ROOT=dist node tests/serve-build.js
 
 Preview `http://127.0.0.1:4176/elections/2026/precincts/index.html` and `/elections/2026/precincts/embed.html`. Vite `base: './'` keeps application-owned asset/data URLs relative. No SPA rewrite is needed. A missing token still permits native text results, with an explicit map configuration message.
 
-A normal `npm run build` produces a working static local build without requiring production credentials. That build is not a release receipt. Browser tests replace only the Mapbox remote style with a local fixture and run the actual WebGL renderer against actual polygons/results; they do not validate a real production token or remote basemap availability. Live-token basemap QA remains a release check when an approved token is supplied.
+A normal `npm run build` produces a working static local build without requiring production credentials. It replaces `dist/` and removes any existing production receipt. If deployment reports a missing `dist/.production-build.json`, run `npm run build:production`, then rerun the deploy command. Browser tests replace only the Mapbox remote style with a local fixture and run the actual WebGL renderer against actual polygons/results; they do not validate a real production token or remote basemap availability. Live-token basemap QA remains a release check when an approved token is supplied.
 
 ## Concrete plan, approval, apply
 

@@ -62,6 +62,19 @@ function fixture(t) {
       }),
   };
 }
+test("missing production build gives a recovery command before any AWS call", (t) => {
+  for (const missing of ["dist/.production-build.json", "dist"]) {
+    const f = fixture(t);
+    rmSync(join(f.cwd, missing), { recursive: true });
+    for (const args of [[], ["--apply", "--invalidate"]]) {
+      const result = f.run(args);
+      assert.notEqual(result.status, 0);
+      assert.match(result.stderr, /npm run build:production/);
+      assert.doesNotMatch(result.stderr, /ENOENT/);
+      assert.throws(() => readFileSync(f.env.AWS_TEST_LOG));
+    }
+  }
+});
 test("plan is read-only, uploads entry last, preserves assets and assigns cache/MIME metadata", (t) => {
   const f = fixture(t);
   const result = f.run();

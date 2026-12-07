@@ -270,6 +270,12 @@ export function createElectionMap({
     if (piece)
       return { kind: "precinct", id: piece.properties.parentId, point };
     const f = hits[0];
+    // Share county eligibility across hover, pointer and keyboard selection.
+    if (kind === "county" && f && race?.district &&
+        !race.jurisdictionCounties.includes(f.properties.FIPS)) return null;
+    if (kind === "precinct" && f && race?.district &&
+        (!race.jurisdictionCounties.includes(f.properties.countyFips) ||
+          colors.get(f.id) === states.ineligible)) return null;
     // The opposite district's portion is ineligible for the selected contest.
     if (kind === "precinct" && f && partFor(f.id)) return null;
     return f
@@ -280,9 +286,7 @@ export function createElectionMap({
     hoverFrame = 0;
     if (!pendingPoint || map.isMoving() || !canHover.matches) return;
     const info = hit(pendingPoint);
-    const outsideDistrict = info?.kind === "county" && race?.district &&
-      !race.jurisdictionCounties.includes(info.id);
-    if (!info || outsideDistrict) {
+    if (!info) {
       clearHover();
       return;
     }
